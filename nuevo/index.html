@@ -164,6 +164,14 @@
   .about-body p:last-child { margin-bottom: 0; }
   .about-body .c { color: #c4c1bc; transition: color .25s; }
   .about-body .c.on { color: #111; }
+  /* Destacados: el naranjo entra de izquierda a derecha (línea por línea) y la letra pasa a blanco */
+  .about-body mark.hl {
+    color: inherit; padding: .06em .16em; margin: 0 -.16em; border-radius: .18em;
+    background: linear-gradient(var(--orange), var(--orange)) no-repeat 0 0 / 0% 100%;
+    transition: background-size var(--d, 600ms) cubic-bezier(.4,0,.6,1);
+  }
+  .about-body mark.hl.go { background-size: 100% 100%; }
+  .about-body mark.hl.go .c.on { color: #fff; transition-duration: .12s; }
   .about-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-top: 1.5vw; }
   .about-foot p { margin: 0; color: var(--orange); font-size: 1.25vw; line-height: 1.2; font-weight: 500; }
   .about-foot p a { color: inherit; font-weight: 700; text-decoration: none; }
@@ -260,7 +268,7 @@
     </div>
     <footer class="about-foot">
       <p>Si crees que podríamos coincidir, escríbeme a<br><a href="mailto:camiguajardo08@gmail.com">camiguajardo08@gmail.com</a>, me encantaría conversar!</p>
-      <a class="cv" href="../media/CV---Cami-Guajardo---Directora-de-Arte.pdf" target="_blank" rel="noopener">Currículum</a>
+      <a class="cv" href="../media/CV-Camila-Guajardo-Disenadora-Grafica.pdf" target="_blank" rel="noopener">Currículum</a>
     </footer>
   </section>
 
@@ -423,14 +431,45 @@ doll.querySelector('.bubble').addEventListener('pointerleave', hide);
 const page = document.querySelector('.page');
 const body = document.getElementById('aboutBody');
 const aboutView = document.getElementById('aboutView');
-// Cada letra del texto en su propio <span> para "escribirlo" en negro
+/* Frases que se destacan en naranjo al terminar de escribirse (en este orden) */
+const DESTACADOS = [
+  'ya sabía que esto era lo mío',
+  'grafista en la productora Sábado Time',
+  'desde el guion hasta la pantalla',
+  'gané oficio y rapidez',
+  'contar historias que importan',
+];
+// Cada letra del texto en su propio <span> para "escribirlo" en negro; los destacados van dentro de <mark>
 body.querySelectorAll('p').forEach(p => {
-  p.innerHTML = p.textContent.replace(/[^\s]|\s+/g, ch => /\s/.test(ch) ? ch : `<span class="c">${ch}</span>`);
+  let t = p.textContent;
+  DESTACADOS.forEach(f => { t = t.replace(f, '\u0001' + f + '\u0002'); });
+  p.innerHTML = t.replace(/\u0001|\u0002|[^\s]|\s+/g, ch =>
+    ch === '\u0001' ? '<mark class="hl">' : ch === '\u0002' ? '</mark>' :
+    /\s/.test(ch) ? ch : `<span class="c">${ch}</span>`);
 });
 const letters = [...body.querySelectorAll('.c')];
+const marks = DESTACADOS.map(f => [...body.querySelectorAll('mark.hl')].find(m => m.textContent === f)).filter(Boolean);
+let hlTimers = [];
+function resetHighlights() {
+  hlTimers.forEach(clearTimeout); hlTimers = [];
+  marks.forEach(m => { m.classList.remove('go'); m.querySelectorAll('.c').forEach(c => c.style.transitionDelay = ''); });
+}
+function runHighlights() {
+  let t = 350;
+  marks.forEach(m => {
+    const chars = [...m.querySelectorAll('.c')];
+    const dur = Math.max(450, m.textContent.length * 22);          // como un rotulador: más largo, más tiempo
+    hlTimers.push(setTimeout(() => {
+      m.style.setProperty('--d', dur + 'ms');
+      chars.forEach((c, i) => c.style.transitionDelay = (i / chars.length * dur * 0.9) + 'ms');
+      m.classList.add('go');
+    }, t));
+    t += dur + 300;
+  });
+}
 let typeRaf, typeStart;
 function startTyping(delay) {
-  cancelAnimationFrame(typeRaf);
+  cancelAnimationFrame(typeRaf); resetHighlights();
   letters.forEach(l => l.classList.remove('on'));
   typeStart = performance.now() + delay;
   const perSec = 260;   // letras por segundo
@@ -438,6 +477,7 @@ function startTyping(delay) {
     const n = Math.floor(Math.max(0, now - typeStart) / 1000 * perSec);
     for (let i = 0; i < Math.min(n, letters.length); i++) letters[i].classList.add('on');
     if (n < letters.length) typeRaf = requestAnimationFrame(step);
+    else runHighlights();
   })(performance.now());
 }
 window.aboutOpen = false;
@@ -464,7 +504,7 @@ function closeAbout() {
   page.classList.remove('no-anim');
   page.classList.remove('about-mode'); aboutView.setAttribute('aria-hidden', 'true');
   setTimeout(() => window.dispatchEvent(new Event('doll-still')), 1350);
-  cancelAnimationFrame(typeRaf);
+  cancelAnimationFrame(typeRaf); resetHighlights();
   if (location.hash === '#sobre-mi') history.pushState(null, '', location.pathname);
 }
 hit.addEventListener('click', () => openAbout());
