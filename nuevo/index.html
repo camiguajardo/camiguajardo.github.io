@@ -81,6 +81,11 @@
     height: 52.4vh; height: 52.4dvh; transform: translateX(-50%);
     z-index: 2;
   }
+  .doll { transition: left 1.1s cubic-bezier(.65,0,.35,1), top 1.1s cubic-bezier(.65,0,.35,1), height 1.1s cubic-bezier(.65,0,.35,1); }
+  .doll .grow, .doll .float { height: 100%; }
+  .doll .grow { transform-origin: 50% 80%; transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
+  .doll.show .grow { transform: scale(1.05); }
+  .doll.show .bubble { transform: translate(-50%, -1.6vh) scale(1) !important; }
   .doll .tilt { height: 100%; perspective: 900px; }
   .doll.has3d .tilt { visibility: hidden; }
   .doll3d { position: absolute; left: -70%; right: -70%; top: -12%; bottom: 0; pointer-events: none; }
@@ -108,6 +113,47 @@
   }
   .doll.show .bubble { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
 
+  /* ---------- Transición a "Quién soy" ---------- */
+  .head { transition: opacity .45s; }
+  .stage { transition: opacity .6s, transform 1.1s cubic-bezier(.65,0,.35,1); }
+  .about-mode .head, .about-mode .stage { opacity: 0; pointer-events: none; }
+  .about-mode .stage { transform: scale(1.3); }
+  .about-mode .doll { left: 18vw; top: 8vh; top: 8dvh; height: 82vh; height: 82dvh; }
+  .about-mode .doll .hit, .about-mode .doll .bubble { display: none; }
+  .about-mode .doll .float { animation: bob 4.5s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.6vh); } }
+  .no-anim, .no-anim * { transition: none !important; }
+
+  /* ---------- Vista "Quién soy" ---------- */
+  .about-view {
+    position: absolute; left: 36.8vw; right: 5.2vw; top: 7vh; bottom: 6vh;
+    display: flex; flex-direction: column; z-index: 4;
+    opacity: 0; transform: translateX(2vw); pointer-events: none;
+    transition: opacity .5s, transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .about-mode .about-view { opacity: 1; transform: none; pointer-events: auto; transition-delay: .55s; }
+  .about-head { display: flex; justify-content: space-between; align-items: flex-end; }
+  .about-head h1 { margin: 0; line-height: 0; }
+  .about-head h1 img { width: 29.6vw; height: auto; }
+  .about-head .social { margin: 0 0 .6vw; }
+  .about-body {
+    columns: 2; column-gap: 2.1vw; margin-top: 1.6vw;
+    font-size: 1.2vw; line-height: 1.32; text-align: justify; hyphens: none;
+  }
+  .about-body p { margin: 0 0 1.32em; break-inside: auto; }
+  .about-body p:last-child { margin-bottom: 0; }
+  .about-body .c { color: #c4c1bc; transition: color .25s; }
+  .about-body .c.on { color: #111; }
+  .about-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-top: 1.5vw; }
+  .about-foot p { margin: 0; color: var(--orange); font-size: 1.45vw; line-height: 1.2; font-weight: 500; }
+  .about-foot p a { color: inherit; font-weight: 700; text-decoration: none; }
+  .about-foot p a:hover { text-decoration: underline; }
+  .cv {
+    background: var(--orange); color: #fff; text-decoration: none; font-weight: 700;
+    font-size: 1.3vw; padding: .75em 2.4em; border-radius: 2em; transition: transform .2s, background .2s;
+  }
+  .cv:hover { transform: translateY(-2px); background: #a94810; }
+
   /* ---------- Móvil ---------- */
   @media (max-aspect-ratio: 1/1) {
     .head { flex-direction: column; align-items: center; top: 6vh; gap: 3vw; text-align: left; }
@@ -122,6 +168,14 @@
     .card .big { font-size: 5vw; }
     .ring { top: 55%; }
     .doll { top: 66vh; top: 66dvh; height: 42vh; height: 42dvh; }
+    .about-mode .doll { left: 50%; top: 5vh; top: 5dvh; height: 30vh; height: 30dvh; }
+    .about-view { left: 7vw; right: 7vw; top: 38vh; top: 38dvh; bottom: 0; overflow-y: auto; padding-bottom: 6vh; }
+    .about-head h1 img { width: 58vw; }
+    .about-head .social { margin-bottom: 1.5vw; }
+    .about-body { columns: 1; font-size: 3.9vw; margin-top: 4vw; }
+    .about-foot { flex-direction: column; align-items: flex-start; gap: 4vw; padding-top: 5vw; }
+    .about-foot p { font-size: 4.2vw; }
+    .cv { font-size: 4vw; }
   }
 </style>
 </head>
@@ -140,9 +194,6 @@
         <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail">
           <svg viewBox="0 4 24 16"><path d="M2.5 4h19A2.5 2.5 0 0 1 24 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 0 17.5v-11A2.5 2.5 0 0 1 2.5 4zm.4 2.2 9.1 6.6 9.1-6.6H2.9zM22 8.1l-9.4 6.8a1 1 0 0 1-1.2 0L2 8.1v9.4c0 .28.22.5.5.5h19a.5.5 0 0 0 .5-.5V8.1z"/></svg>
         </a>
-        <a href="https://wa.me/34663408411" target="_blank" rel="noopener" aria-label="WhatsApp">
-          <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41z"/></svg>
-        </a>
       </nav>
     </div>
   </header>
@@ -152,11 +203,38 @@
   </section>
 
   <div class="doll" id="doll">
-    <div class="doll3d" id="doll3d"></div>
-    <div class="tilt"><img src="../media/muneca-3d.webp" alt="Cami en 3D" width="780" height="1268"></div>
-    <div class="hit" id="dollHit"></div>
-    <a class="bubble" href="../es/sobre-mi/">¿Quién soy?</a>
+    <div class="grow"><div class="float">
+      <div class="doll3d" id="doll3d"></div>
+      <div class="tilt"><img src="../media/muneca-3d.webp" alt="Cami en 3D" width="780" height="1268"></div>
+    </div></div>
+    <div class="hit" id="dollHit" role="button" tabindex="0" aria-label="¿Quién soy?"></div>
+    <a class="bubble" href="#sobre-mi">¿Quién soy?</a>
   </div>
+
+  <!-- ===== Vista "Quién soy" ===== -->
+  <section class="about-view" id="aboutView" aria-hidden="true">
+    <header class="about-head">
+      <h1><img src="../media/hola-soy-camila.webp" alt="hola! soy camila" width="572" height="230"></h1>
+      <nav class="social" aria-label="Contacto">
+        <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail">
+          <svg viewBox="0 4 24 16"><path d="M2.5 4h19A2.5 2.5 0 0 1 24 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 0 17.5v-11A2.5 2.5 0 0 1 2.5 4zm.4 2.2 9.1 6.6 9.1-6.6H2.9zM22 8.1l-9.4 6.8a1 1 0 0 1-1.2 0L2 8.1v9.4c0 .28.22.5.5.5h19a.5.5 0 0 0 .5-.5V8.1z"/></svg>
+        </a>
+      </nav>
+    </header>
+    <div class="about-body" id="aboutBody">
+      <p>Cuando tenía 8 años diseñé un logo para animar a mi abuela a dar clases de costura (spoiler: nunca las dio, pero todavía guarda mi creación). A los 10 ya tenía un pequeño “negocio” embelleciendo las presentaciones de trabajo de las amigas de mi mamá. No conocía las palabras “publicidad” ni “diseño gráfico”, pero ya sabía que esto era lo mío. Hoy sigo sintiendo lo mismo: me apasiona cómo una imagen puede evocar emociones y contar una historia antes de que nadie diga una palabra.</p>
+      <p>Actualmente soy grafista en la productora Sábado Time, en Barcelona, donde disfruto acompañando proyectos de cine y audiovisuales desde el guion hasta la pantalla. Diseño los dossieres y presentaciones de la etapa de desarrollo, me encargo de los requerimientos gráficos del departamento de arte durante el rodaje y creo los grafismos de postproducción y los materiales promocionales para el estreno y la difusión.</p>
+      <p>Llegué al cine después de varios años en agencias de publicidad y equipos in-house, donde gané oficio y rapidez trabajando en dirección de arte, diseño gráfico digital e impreso, motion graphics, edición de video y generación de imágenes y video con IA para marcas de alimentación, automoción, belleza, turismo y agrotech.</p>
+      <p>Soy publicista con minor en Ciencias Sociales y diplomado en Estudios de Género. Esa mirada me acompaña siempre: creo en lo visual como una herramienta para contar historias que importan y, al final, impulsar cambios reales.</p>
+    </div>
+    <footer class="about-foot">
+      <p>Si crees que podríamos coincidir, escríbeme a<br><a href="mailto:camiguajardo08@gmail.com">camiguajardo08@gmail.com</a>, me encantaría conversar!</p>
+      <a class="cv" href="../media/CV---Cami-Guajardo---Directora-de-Arte.pdf" download="CV Cami Guajardo.pdf">Currículum</a>
+    </footer>
+  </section>
 
 </main>
 
@@ -237,7 +315,7 @@ function edgeScroll(dt) {
   const zone = W * 0.12, band = cardH * 1.1;
   const cy = ring.getBoundingClientRect().top;
   let v = 0;
-  if (!dragging && px >= 0 && Math.abs(py - cy) < band) {
+  if (!dragging && !window.aboutOpen && px >= 0 && Math.abs(py - cy) < band) {
     if (px < zone) v = (1 - px / zone);
     else if (px > W - zone) v = -(1 - (W - px) / zone);
   }
@@ -254,6 +332,7 @@ function tick() {
 
 /* Scroll (rueda o trackpad, vertical u horizontal) */
 addEventListener('wheel', e => {
+  if (window.aboutOpen) return;
   e.preventDefault();
   const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
   target -= delta * 0.06;
@@ -292,6 +371,7 @@ ring.addEventListener('click', e => e.preventDefault());   // la navegación la 
 
 /* Teclado */
 addEventListener('keydown', e => {
+  if (window.aboutOpen) return;
   if (e.key === 'ArrowRight') { target -= STEP; snap(); }
   if (e.key === 'ArrowLeft')  { target += STEP; snap(); }
 });
@@ -327,7 +407,50 @@ hit.addEventListener('pointerenter', show);
 hit.addEventListener('pointerleave', hide);
 doll.querySelector('.bubble').addEventListener('pointerenter', show);
 doll.querySelector('.bubble').addEventListener('pointerleave', hide);
-hit.addEventListener('click', () => location.href = '../es/sobre-mi/');  // en móvil el toque lleva directo
+/* ===== Abrir / cerrar "Quién soy" ===== */
+const page = document.querySelector('.page');
+const body = document.getElementById('aboutBody');
+const aboutView = document.getElementById('aboutView');
+// Cada letra del texto en su propio <span> para "escribirlo" en negro
+body.querySelectorAll('p').forEach(p => {
+  p.innerHTML = p.textContent.replace(/[^\s]|\s+/g, ch => /\s/.test(ch) ? ch : `<span class="c">${ch}</span>`);
+});
+const letters = [...body.querySelectorAll('.c')];
+let typeRaf, typeStart;
+function startTyping(delay) {
+  cancelAnimationFrame(typeRaf);
+  letters.forEach(l => l.classList.remove('on'));
+  typeStart = performance.now() + delay;
+  const perSec = 260;   // letras por segundo
+  (function step(now) {
+    const n = Math.floor(Math.max(0, now - typeStart) / 1000 * perSec);
+    for (let i = 0; i < Math.min(n, letters.length); i++) letters[i].classList.add('on');
+    if (n < letters.length) typeRaf = requestAnimationFrame(step);
+  })(performance.now());
+}
+window.aboutOpen = false;
+function openAbout(instant) {
+  if (window.aboutOpen) return;
+  window.aboutOpen = true;
+  doll.classList.remove('show');
+  if (instant) { page.classList.add('no-anim'); requestAnimationFrame(() => requestAnimationFrame(() => page.classList.remove('no-anim'))); }
+  page.classList.add('about-mode'); aboutView.setAttribute('aria-hidden', 'false');
+  if (location.hash !== '#sobre-mi') history.pushState(null, '', '#sobre-mi');
+  startTyping(instant ? 200 : 1100);
+}
+function closeAbout() {
+  if (!window.aboutOpen) return;
+  window.aboutOpen = false;
+  page.classList.remove('about-mode'); aboutView.setAttribute('aria-hidden', 'true');
+  cancelAnimationFrame(typeRaf);
+  if (location.hash === '#sobre-mi') history.pushState(null, '', location.pathname);
+}
+hit.addEventListener('click', () => openAbout());
+hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAbout(); } });
+doll.querySelector('.bubble').addEventListener('click', e => { e.preventDefault(); openAbout(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeAbout(); });
+addEventListener('popstate', () => { location.hash === '#sobre-mi' ? openAbout() : closeAbout(); });
+if (location.hash === '#sobre-mi') openAbout(true);
 </script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
