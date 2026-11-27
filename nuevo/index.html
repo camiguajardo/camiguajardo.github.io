@@ -114,11 +114,18 @@
   .doll.show .bubble { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
 
   /* ---------- Transición a "Quién soy" ---------- */
-  .head { transition: opacity .45s; }
-  .stage { transition: opacity .6s, transform 1.1s cubic-bezier(.65,0,.35,1); }
+  /* Una sola escena: la "cámara" se acerca a la muñeca.
+     El mundo (cabecera + carrusel) se escala y se desplaza exactamente igual que la muñeca,
+     que pasa de (centro 50vw, arriba 58vh, alto 52.4vh) a (centro 18vw, arriba 8vh, alto 82vh).
+     Escala = 82 / 52.4 = 1.565 · desplazamiento = destino − origen × escala. */
+  :root { --zs: 1.565; --zx: -60.25vw; --zy: -82.8vh; }
+  .world { position: absolute; inset: 0; transform-origin: 0 0;
+           transition: transform 1.3s cubic-bezier(.65,0,.35,1); }
+  .doll { transition-duration: 1.3s !important; }
+  .head, .stage { transition: opacity .75s ease-in; }
+  .about-mode .world { transform: translate(var(--zx), var(--zy)) scale(var(--zs)); }
   .about-mode .head, .about-mode .stage { opacity: 0; pointer-events: none; }
-  .about-mode .stage { transform: scale(1.3); }
-  .about-mode .doll { left: 18vw; top: 8vh; top: 8dvh; height: 82vh; height: 82dvh; }
+  .about-mode .doll { left: 18vw; top: 8vh; height: 82vh; }
   .about-mode .doll .hit, .about-mode .doll .bubble { display: none; }
   .about-mode .doll .float { animation: bob 4.5s ease-in-out infinite; }
   @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.6vh); } }
@@ -131,7 +138,7 @@
     opacity: 0; transform: translateX(2vw); pointer-events: none;
     transition: opacity .5s, transform .7s cubic-bezier(.2,.8,.2,1);
   }
-  .about-mode .about-view { opacity: 1; transform: none; pointer-events: auto; transition-delay: .55s; }
+  .about-mode .about-view { opacity: 1; transform: none; pointer-events: auto; transition-delay: .9s; }
   .about-head { display: flex; justify-content: space-between; align-items: flex-end; }
   .about-head h1 { margin: 0; line-height: 0; }
   .about-head h1 img { width: 29.6vw; height: auto; }
@@ -168,8 +175,9 @@
     .card .big { font-size: 5vw; }
     .ring { top: 55%; }
     .doll { top: 66vh; top: 66dvh; height: 42vh; height: 42dvh; }
-    .about-mode .doll { left: 50%; top: 5vh; top: 5dvh; height: 30vh; height: 30dvh; }
-    .about-view { left: 7vw; right: 7vw; top: 38vh; top: 38dvh; bottom: 0; overflow-y: auto; padding-bottom: 6vh; }
+    :root { --zs: 1; --zx: 0vw; --zy: -62vh; }   /* en móvil la cámara sube sin acercarse */
+    .about-mode .doll { left: 50%; top: 4vh; height: 42vh; }
+    .about-view { left: 7vw; right: 7vw; top: 48vh; top: 48dvh; bottom: 0; overflow-y: auto; padding-bottom: 6vh; }
     .about-head h1 img { width: 58vw; }
     .about-head .social { margin-bottom: 1.5vw; }
     .about-body { columns: 1; font-size: 3.9vw; margin-top: 4vw; }
@@ -182,6 +190,7 @@
 <body>
 <main class="page">
 
+  <div class="world" id="world">
   <header class="head">
     <img class="logo" src="../media/logo-cami-guajardo.webp" alt="Cami Guajardo" width="1169" height="527">
     <div class="about">
@@ -201,6 +210,7 @@
   <section class="stage" id="stage" aria-label="Categorías de trabajos (arrastra o haz scroll)">
     <div class="ring" id="ring"></div>
   </section>
+  </div>
 
   <div class="doll" id="doll">
     <div class="grow"><div class="float">
@@ -436,7 +446,7 @@ function openAbout(instant) {
   if (instant) { page.classList.add('no-anim'); requestAnimationFrame(() => requestAnimationFrame(() => page.classList.remove('no-anim'))); }
   page.classList.add('about-mode'); aboutView.setAttribute('aria-hidden', 'false');
   if (location.hash !== '#sobre-mi') history.pushState(null, '', '#sobre-mi');
-  startTyping(instant ? 200 : 1100);
+  startTyping(instant ? 200 : 1500);
 }
 function closeAbout() {
   if (!window.aboutOpen) return;
