@@ -94,7 +94,7 @@
   .doll .grow { transform-origin: 50% 80%; transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
   .doll.show .grow { transform: scale(1.05); }
   .doll.show .bubble { transform: translate(-50%, -1.6vh) scale(1) !important; }
-  .doll3d { position: absolute; left: -70%; right: -70%; top: -12%; bottom: 0; pointer-events: none; }
+  .doll3d { position: absolute; left: -70%; right: -70%; top: -12%; bottom: -12%; pointer-events: none; }
   .doll3d canvas { display: block; width: 100%; height: 100%; }
   .doll img { user-select: none; -webkit-user-drag: none; pointer-events: none; }
   .doll .hit { position: absolute; left: 15%; right: 15%; top: 0; height: 62%; cursor: pointer; border-radius: 40%; }
@@ -118,25 +118,35 @@
   /* ---------- Transición a "Quién soy" ---------- */
   /* Una sola escena: la "cámara" se acerca a la muñeca.
      El mundo (cabecera + carrusel) se escala y se desplaza exactamente igual que la muñeca,
-     que pasa de (centro 50vw, arriba 58vh, alto 52.4vh) a (centro 18vw, arriba 8vh, alto 82vh).
-     Escala = 82 / 52.4 = 1.565 · desplazamiento = destino − origen × escala. */
-  :root { --zs: 1.565; --zx: -60.25vw; --zy: -82.8vh; }
+     que pasa de (centro 50vw, arriba 58vh, alto 52.4vh) a (centro 20vw, arriba 12vh, alto 70vh).
+     Escala = 70 / 52.4 = 1.336 · desplazamiento = destino − origen × escala. */
+  :root { --zs: 1.3359; --zx: -46.79vw; --zy: -65.48vh; }
   .world { position: absolute; inset: 0; transform-origin: 0 0;
            transition: transform 1.3s cubic-bezier(.65,0,.35,1); }
   .head, .stage { transition: opacity .75s ease-in; }
   .about-mode .world { transform: translate(var(--zx), var(--zy)) scale(var(--zs)); }
   .about-mode .head, .about-mode .stage { opacity: 0; pointer-events: none; }
-  /* destino: centro 18vw, arriba 8vh, alto 82vh  →  escala 1.565 */
-  .about-mode .doll { transform: translate(calc(-32vw - 25.22vh), -50vh) scale(1.565); }
-  .about-mode.settled .doll { left: 18vw; top: 8vh; height: 82vh; --dh: -25.22vh; transform: translate(var(--dh), 0) scale(1); transition: none; }
+  /* destino: centro 20vw, arriba 12vh, alto 70vh  →  escala 1.336 */
+  .about-mode .doll { transform: translate(calc(-30vw - 21.53vh), -46vh) scale(1.3359); }
+  .about-mode.settled .doll { left: 20vw; top: 12vh; height: 70vh; --dh: -21.53vh; transform: translate(var(--dh), 0) scale(1); transition: none; }
   .about-mode .doll .hit, .about-mode .doll .bubble { display: none; }
   .about-mode .doll .float { animation: bob 4.5s ease-in-out infinite; }
   @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.6vh); } }
   .no-anim, .no-anim * { transition: none !important; }
 
+  /* ---------- Flecha para volver ---------- */
+  .back {
+    position: absolute; left: 3.2vw; top: 4.5vh; z-index: 6; color: var(--orange);
+    width: 3.2vw; min-width: 34px; padding: .6vw 0; line-height: 0;
+    opacity: 0; pointer-events: none; transition: opacity .4s, transform .25s;
+  }
+  .back svg { width: 100%; height: auto; display: block; }
+  .back:hover { transform: translateX(-4px); }
+  .about-mode .back { opacity: .85; pointer-events: auto; transition-delay: 1s, 0s; }
+
   /* ---------- Vista "Quién soy" ---------- */
   .about-view {
-    position: absolute; left: 36.8vw; right: 5.2vw; top: 7vh; bottom: 6vh;
+    position: absolute; left: 37.5vw; right: 9vw; top: 12vh; bottom: 11vh;
     display: flex; flex-direction: column; z-index: 4;
     opacity: 0; transform: translateX(2vw); pointer-events: none;
     transition: opacity .5s, transform .7s cubic-bezier(.2,.8,.2,1);
@@ -144,23 +154,23 @@
   .about-mode .about-view { opacity: 1; transform: none; pointer-events: auto; transition-delay: .9s; }
   .about-head { display: flex; justify-content: space-between; align-items: flex-end; }
   .about-head h1 { margin: 0; line-height: 0; }
-  .about-head h1 img { width: 29.6vw; height: auto; }
+  .about-head h1 img { width: 25vw; height: auto; }
   .about-head .social { margin: 0 0 .6vw; }
   .about-body {
-    columns: 2; column-gap: 2.1vw; margin-top: 1.6vw;
-    font-size: 1.2vw; line-height: 1.32; text-align: justify; hyphens: none;
+    columns: 2; column-gap: 1.9vw; margin-top: 1.4vw;
+    font-size: 1.04vw; line-height: 1.32; text-align: justify; hyphens: none;
   }
   .about-body p { margin: 0 0 1.32em; break-inside: auto; }
   .about-body p:last-child { margin-bottom: 0; }
   .about-body .c { color: #c4c1bc; transition: color .25s; }
   .about-body .c.on { color: #111; }
   .about-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-top: 1.5vw; }
-  .about-foot p { margin: 0; color: var(--orange); font-size: 1.45vw; line-height: 1.2; font-weight: 500; }
+  .about-foot p { margin: 0; color: var(--orange); font-size: 1.25vw; line-height: 1.2; font-weight: 500; }
   .about-foot p a { color: inherit; font-weight: 700; text-decoration: none; }
   .about-foot p a:hover { text-decoration: underline; }
   .cv {
     background: var(--orange); color: #fff; text-decoration: none; font-weight: 700;
-    font-size: 1.3vw; padding: .75em 2.4em; border-radius: 2em; transition: transform .2s, background .2s;
+    font-size: 1.12vw; padding: .75em 2.4em; border-radius: 2em; transition: transform .2s, background .2s;
   }
   .cv:hover { transform: translateY(-2px); background: #a94810; }
 
@@ -181,6 +191,7 @@
     :root { --zs: 1; --zx: 0vw; --zy: -62vh; }   /* en móvil la cámara sube sin acercarse */
     .about-mode .doll { transform: translate(var(--dh), -62vh) scale(1); }
     .about-mode.settled .doll { left: 50%; top: 4vh; height: 42vh; --dh: -12.915vh; }
+    .back { left: 5vw; top: 2.5vh; width: 9vw; }
     .about-view { left: 7vw; right: 7vw; top: 48vh; top: 48dvh; bottom: 0; overflow-y: auto; padding-bottom: 6vh; }
     .about-head h1 img { width: 58vw; }
     .about-head .social { margin-bottom: 1.5vw; }
@@ -224,6 +235,10 @@
     <a class="bubble" href="#sobre-mi">¿Quién soy?</a>
   </div>
 
+  <a class="back" id="back" href="./" aria-label="Volver">
+    <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M39 8H1.5M8 1.5 1.5 8 8 14.5"/></svg>
+  </a>
+
   <!-- ===== Vista "Quién soy" ===== -->
   <section class="about-view" id="aboutView" aria-hidden="true">
     <header class="about-head">
@@ -245,7 +260,7 @@
     </div>
     <footer class="about-foot">
       <p>Si crees que podríamos coincidir, escríbeme a<br><a href="mailto:camiguajardo08@gmail.com">camiguajardo08@gmail.com</a>, me encantaría conversar!</p>
-      <a class="cv" href="../media/CV---Cami-Guajardo---Directora-de-Arte.pdf" download="CV Cami Guajardo.pdf">Currículum</a>
+      <a class="cv" href="../media/CV---Cami-Guajardo---Directora-de-Arte.pdf" target="_blank" rel="noopener">Currículum</a>
     </footer>
   </section>
 
@@ -456,6 +471,7 @@ hit.addEventListener('click', () => openAbout());
 hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAbout(); } });
 doll.querySelector('.bubble').addEventListener('click', e => { e.preventDefault(); openAbout(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeAbout(); });
+document.getElementById('back').addEventListener('click', e => { e.preventDefault(); closeAbout(); });
 addEventListener('popstate', () => { location.hash === '#sobre-mi' ? openAbout() : closeAbout(); });
 if (location.hash === '#sobre-mi') openAbout(true);
 </script>
@@ -469,7 +485,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-const MODELO = '../media/cami3d/cami.glb';
+const MODELO = new URLSearchParams(location.search).get('modelo') || '../media/cami3d/cami.glb';
 const doll = document.getElementById('doll');
 const box = document.getElementById('doll3d');
 
@@ -615,8 +631,8 @@ function resize(){
   renderer.setPixelRatio(Math.min(devicePixelRatio * boost, 3));
   renderer.setSize(w, h, false); camera.aspect = w / h;
   const modelH = fit.top - fit.bot;
-  const span = modelH * 1.12;                       // la caja empieza un 12% por encima del pelo
-  const cy = fit.bot + span / 2;
+  const span = modelH * 1.24;                       // la caja sobra un 12% arriba y un 12% abajo (base redondeada completa)
+  const cy = fit.bot - modelH * 0.12 + span / 2;
   const d = (span / 2) / Math.tan(camera.fov * Math.PI / 360);
   camera.position.set(fit.c.x, cy, fit.c.z - d);
   camera.lookAt(fit.c.x, cy, fit.c.z);
