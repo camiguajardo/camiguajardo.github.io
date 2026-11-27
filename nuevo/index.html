@@ -451,20 +451,16 @@ const marks = DESTACADOS.map(f => [...body.querySelectorAll('mark.hl')].find(m =
 let hlTimers = [];
 function resetHighlights() {
   hlTimers.forEach(clearTimeout); hlTimers = [];
-  marks.forEach(m => { m.classList.remove('go'); m.querySelectorAll('.c').forEach(c => c.style.transitionDelay = ''); });
+  marks.forEach(m => { m.classList.remove('go'); delete m.dataset.queued; m.querySelectorAll('.c').forEach(c => c.style.transitionDelay = ''); });
 }
-function runHighlights() {
-  let t = 350;
-  marks.forEach(m => {
-    const chars = [...m.querySelectorAll('.c')];
-    const dur = Math.max(450, m.textContent.length * 22);          // como un rotulador: más largo, más tiempo
-    hlTimers.push(setTimeout(() => {
-      m.style.setProperty('--d', dur + 'ms');
-      chars.forEach((c, i) => c.style.transitionDelay = (i / chars.length * dur * 0.9) + 'ms');
-      m.classList.add('go');
-    }, t));
-    t += dur + 300;
-  });
+// Índice de la última letra de cada destacado: cuando la escritura llega ahí, se destaca
+const markEnd = marks.map(m => letters.indexOf([...m.querySelectorAll('.c')].pop()));
+function highlight(m) {
+  const chars = [...m.querySelectorAll('.c')];
+  const dur = Math.max(450, m.textContent.length * 22);          // como un rotulador: más largo, más tiempo
+  m.style.setProperty('--d', dur + 'ms');
+  chars.forEach((c, i) => c.style.transitionDelay = (i / chars.length * dur * 0.9) + 'ms');
+  m.classList.add('go');
 }
 let typeRaf, typeStart;
 function startTyping(delay) {
@@ -472,11 +468,16 @@ function startTyping(delay) {
   letters.forEach(l => l.classList.remove('on'));
   typeStart = performance.now() + delay;
   const perSec = 260;   // letras por segundo
+  let done = 0;
   (function step(now) {
     const n = Math.floor(Math.max(0, now - typeStart) / 1000 * perSec);
-    for (let i = 0; i < Math.min(n, letters.length); i++) letters[i].classList.add('on');
+    for (let i = done; i < Math.min(n, letters.length); i++) letters[i].classList.add('on');
+    done = Math.max(done, Math.min(n, letters.length));
+    // en cuanto se termina de escribir una frase destacada, entra su rotulador (un poquito después)
+    marks.forEach((m, k) => {
+      if (n > markEnd[k] && !m.dataset.queued) { m.dataset.queued = 1; hlTimers.push(setTimeout(() => highlight(m), 120)); }
+    });
     if (n < letters.length) typeRaf = requestAnimationFrame(step);
-    else runHighlights();
   })(performance.now());
 }
 window.aboutOpen = false;
