@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cami Guajardo — Diseño gráfico, dirección de arte y motion graphics</title>
+<meta name="description" content="Diseño gráfico, dirección de arte, edición de video y motion graphics en cine, audiovisual y publicidad.">
+<!-- Versión provisoria: que Google no la indexe hasta moverla a la raíz -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.webp">
+<style>
+  :root {
+    --bg: #f9f7f4;          /* blanco crudo */
+    --orange: #c05618;      /* naranjo del logo */
+    --ink: #111;
+    --font: "neue-haas-grotesk-text", "Neue Haas Grotesk Text", "Neue Haas Grotesk",
+            "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font); letter-spacing: -0.02em;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  .page { position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; }
+
+  /* ---------- Cabecera ---------- */
+  .head {
+    position: absolute; left: 0; right: 0; top: 8vh;
+    display: flex; justify-content: center; align-items: flex-start; gap: 2.4vw;
+    z-index: 3; pointer-events: none;
+  }
+  .head > * { pointer-events: auto; }
+  .logo { width: 28.5vw; height: auto; display: block; margin-left: -6vw; }
+  .about { padding-top: .2vw; }
+  .about p { margin: 0; }
+  .roles { color: var(--orange); font-size: 1.75vw; line-height: 1.08; font-weight: 500; }
+  .fields { font-size: 1.32vw; margin-top: .55vw !important; font-weight: 500; }
+  .social { display: flex; gap: .7vw; margin-top: 1.4vw; }
+  .social a { display: block; width: 2.1vw; height: 2.1vw; color: var(--orange); transition: transform .2s; }
+  .social a:hover { transform: translateY(-2px); }
+  .social svg { width: 100%; height: 100%; display: block; fill: currentColor; }
+
+  /* ---------- Carrusel circular ---------- */
+  .stage {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    z-index: 1; cursor: grab; touch-action: pan-y;
+  }
+  .stage.dragging { cursor: grabbing; }
+  .ring { position: absolute; left: 50%; top: 49%; transform-style: preserve-3d; width: 0; height: 0; }
+  .card {
+    position: absolute; left: 0; top: 0;
+    border-radius: 1.6vw; overflow: hidden; background: #000;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: block; text-decoration: none; color: #fff;
+    user-select: none; -webkit-user-drag: none;
+  }
+  .card img, .card video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .card .tag {
+    position: absolute; left: 1.1em; bottom: .9em; max-width: 70%;
+    font-size: max(11px, .85vw); font-weight: 500; line-height: 1.15; color: #fff;
+    text-shadow: 0 1px 6px rgba(0,0,0,.45); transition: opacity .2s;
+  }
+  .card .big {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 0 8%; text-align: center; color: #fff;
+    font-size: max(18px, 2.3vw); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em;
+    background: rgba(192, 86, 24, .88);
+    opacity: 0; transition: opacity .25s;
+  }
+  .card:hover .big, .card:focus-visible .big { opacity: 1; }
+  .card:hover .tag, .card:focus-visible .tag { opacity: 0; }
+
+  /* ---------- Muñeca ---------- */
+  .doll {
+    position: absolute; left: 50%; top: 58vh; top: 58dvh;
+    height: 52.4vh; height: 52.4dvh; transform: translateX(-50%);
+    z-index: 2; perspective: 900px;
+  }
+  .doll img {
+    height: 100%; width: auto; display: block;
+    transform-origin: 50% 70%; will-change: transform;
+    user-select: none; -webkit-user-drag: none; pointer-events: none;
+  }
+  .doll .hit { position: absolute; left: 15%; right: 15%; top: 0; height: 62%; cursor: pointer; border-radius: 40%; }
+  .bubble {
+    position: absolute; left: 50%; bottom: calc(100% + 1.2vh);
+    transform: translate(-50%, 6px) scale(.9); opacity: 0;
+    background: var(--orange); color: #fff; text-decoration: none;
+    font-size: max(14px, 1.3vw); font-weight: 500; white-space: nowrap;
+    padding: .45em 1em; border-radius: 1em;
+    transition: opacity .2s, transform .25s cubic-bezier(.3,1.6,.5,1);
+    pointer-events: none;
+  }
+  .bubble::after {
+    content: ""; position: absolute; left: 18%; top: 100%;
+    border: .45em solid transparent; border-top-color: var(--orange); border-left-color: var(--orange);
+    border-bottom: 0; border-right-width: .2em;
+  }
+  .doll.show .bubble { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
+
+  /* ---------- Móvil ---------- */
+  @media (max-aspect-ratio: 1/1) {
+    .head { flex-direction: column; align-items: center; top: 6vh; gap: 3vw; text-align: left; }
+    .logo { width: 62vw; margin-left: 0; }
+    .about { width: 62vw; }
+    .roles { font-size: 4.3vw; }
+    .fields { font-size: 3.4vw; margin-top: 1.2vw !important; }
+    .social { gap: 2vw; margin-top: 3vw; }
+    .social a { width: 6vw; height: 6vw; }
+    .card { border-radius: 3.5vw; }
+    .card .tag { font-size: 2.6vw; }
+    .card .big { font-size: 5vw; }
+    .ring { top: 55%; }
+    .doll { top: 66vh; top: 66dvh; height: 42vh; height: 42dvh; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="head">
+    <img class="logo" src="../media/logo-cami-guajardo.webp" alt="Cami Guajardo" width="1169" height="527">
+    <div class="about">
+      <p class="roles">Diseño gráfico, dirección<br>de arte, edición de video<br>y motion graphics</p>
+      <p class="fields">en cine, audiovisual y publicidad</p>
+      <nav class="social" aria-label="Contacto">
+        <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail">
+          <svg viewBox="0 0 24 24"><path d="M2.5 4h19A2.5 2.5 0 0 1 24 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 0 17.5v-11A2.5 2.5 0 0 1 2.5 4zm.4 2.2 9.1 6.6 9.1-6.6H2.9zM22 8.1l-9.4 6.8a1 1 0 0 1-1.2 0L2 8.1v9.4c0 .28.22.5.5.5h19a.5.5 0 0 0 .5-.5V8.1z"/></svg>
+        </a>
+        <a href="https://wa.me/34663408411" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41z"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="stage" id="stage" aria-label="Categorías de trabajos (arrastra o haz scroll)">
+    <div class="ring" id="ring"></div>
+  </section>
+
+  <div class="doll" id="doll">
+    <img src="../media/muneca-3d.webp" alt="Cami en 3D" width="780" height="1268">
+    <div class="hit" id="dollHit"></div>
+    <a class="bubble" href="../es/sobre-mi/">¿Quién soy?</a>
+  </div>
+
+</main>
+
+<script>
+/* ===== Categorías: portada, título y enlace =====
+   Para cambiar una portada, cambia "media" (imagen .webp o video .mp4). */
+const CATEGORIAS = [
+  { titulo: "Diseño publicitario digital",                enlace: "", media: "../media/portadas/diseno-publicitario-digital.webp" },
+  { titulo: "Dirección de arte y producción de contenido", enlace: "", media: "../media/portadas/direccion-de-arte.webp" },
+  { titulo: "Diseño publicitario impreso",                enlace: "", media: "../media/portadas/diseno-publicitario-impreso.webp" },
+  { titulo: "El director",                                enlace: "", media: "../media/portadas/el-director.webp" },
+  { titulo: "La superviviente",                           enlace: "", media: "../media/portadas/la-superviviente.webp" },
+  { titulo: "A fuego",                                    enlace: "", media: "../media/portadas/a-fuego.webp" },
+  { titulo: "Sucia",                                      enlace: "", media: "../media/portadas/sucia.webp" },
+];
+
+const stage = document.getElementById('stage');
+const ring  = document.getElementById('ring');
+
+/* Repetimos las categorías hasta completar el círculo (mín. 12 tarjetas) */
+const reps = Math.max(2, Math.ceil(12 / CATEGORIAS.length));
+const N = CATEGORIAS.length * reps;
+const STEP = 360 / N;
+const cards = [];
+for (let i = 0; i < N; i++) {
+  const c = CATEGORIAS[i % CATEGORIAS.length];
+  const a = document.createElement('a');
+  a.className = 'card'; a.href = c.enlace || '#'; a.draggable = false;
+  if (i >= CATEGORIAS.length) a.tabIndex = -1;
+  const isVideo = /\.mp4$/i.test(c.media);
+  a.innerHTML = (isVideo
+      ? `<video src="${c.media}" muted loop playsinline autoplay preload="metadata"></video>`
+      : `<img src="${c.media}" alt="" loading="lazy" draggable="false">`)
+    + `<span class="tag">${c.titulo}</span><span class="big">${c.titulo}</span>`;
+  ring.appendChild(a);
+  cards.push(a);
+}
+
+let W, H, cardW, cardH, R, P, SHIFT;
+function layout() {
+  W = innerWidth; H = innerHeight;
+  const portrait = W / H <= 1;
+  cardW = portrait ? W * 0.62 : W * 0.30;
+  cardH = cardW * 0.62;
+  const maxH = H * (portrait ? 0.22 : 0.36);
+  if (cardH > maxH) { cardH = maxH; cardW = cardH / 0.62; }
+  R = (cardW * 1.035) / (2 * Math.sin(STEP * Math.PI / 360));
+  P = 2 * R;
+  SHIFT = 0.4 * R;
+  ring.style.perspective = '';
+  stage.style.perspective = P + 'px';
+  stage.style.perspectiveOrigin = `50% ${portrait ? 55 : 49}%`;
+  cards.forEach(c => { c.style.width = cardW + 'px'; c.style.height = cardH + 'px';
+                       c.style.marginLeft = -cardW / 2 + 'px'; c.style.marginTop = -cardH / 2 + 'px'; });
+  render();
+}
+
+/* ===== Rotación con inercia y "imán" a la tarjeta más cercana ===== */
+let rot = STEP / 2, target = STEP / 2;
+function render() {
+  for (let i = 0; i < N; i++) {
+    let a = ((i * STEP + rot) % 360 + 540) % 360 - 180;   // -180..180
+    const visible = Math.cos(a * Math.PI / 180) > -0.02;
+    const el = cards[i];
+    el.style.visibility = visible ? 'visible' : 'hidden';
+    if (visible) el.style.transform = `translateZ(${SHIFT}px) rotateY(${-a}deg) translateZ(${-R}px)`;
+    const v = el.firstElementChild;
+    if (v.tagName === 'VIDEO') { if (visible && v.paused) v.play().catch(()=>{}); else if (!visible && !v.paused) v.pause(); }
+  }
+}
+function snap() { target = Math.round((target - STEP / 2) / STEP) * STEP + STEP / 2; }
+let snapTimer;
+function tick() {
+  const d = target - rot;
+  if (Math.abs(d) > 0.01) { rot += d * 0.1; render(); }
+  requestAnimationFrame(tick);
+}
+
+/* Scroll (rueda o trackpad, vertical u horizontal) */
+addEventListener('wheel', e => {
+  e.preventDefault();
+  const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  target -= delta * 0.06;
+  clearTimeout(snapTimer); snapTimer = setTimeout(snap, 160);
+}, { passive: false });
+
+/* Arrastrar con mouse o dedo */
+let dragging = false, startX = 0, startTarget = 0, moved = 0, lastX = 0, vel = 0, lastT = 0;
+stage.addEventListener('pointerdown', e => {
+  dragging = true; moved = 0; startX = lastX = e.clientX; startTarget = target; lastT = performance.now(); vel = 0;
+  stage.setPointerCapture(e.pointerId); stage.classList.add('dragging');
+});
+stage.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx));
+  target = startTarget + dx * (STEP / (cardW * 0.8));
+  const now = performance.now(); vel = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
+});
+function endDrag() {
+  if (!dragging) return; dragging = false; stage.classList.remove('dragging');
+  target += vel * 120 * (STEP / (cardW * 0.8)) * 4; snap();
+}
+stage.addEventListener('pointerup', e => {
+  const wasClick = moved < 6;
+  endDrag();
+  if (wasClick) {  // al soltar sin arrastrar, abrimos la tarjeta que esté debajo
+    stage.style.pointerEvents = 'none';
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    stage.style.pointerEvents = '';
+    const card = el && el.closest('.card');
+    if (card && card.getAttribute('href') !== '#') location.href = card.href;   // por ahora no llevan a nada
+  }
+});
+stage.addEventListener('pointercancel', endDrag);
+ring.addEventListener('click', e => e.preventDefault());   // la navegación la maneja pointerup
+
+/* Teclado */
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { target -= STEP; snap(); }
+  if (e.key === 'ArrowLeft')  { target += STEP; snap(); }
+});
+
+addEventListener('resize', layout);
+layout(); tick();
+
+/* ===== Muñeca que sigue el cursor ===== */
+const doll = document.getElementById('doll');
+const dollImg = doll.querySelector('img');
+const hit = document.getElementById('dollHit');
+let lx = 0, ly = 0, cx = 0, cy = 0;
+addEventListener('pointermove', e => {
+  const r = doll.getBoundingClientRect();
+  const hx = r.left + r.width / 2, hy = r.top + r.height * 0.35;   // centro de la cara
+  lx = Math.max(-1, Math.min(1, (e.clientX - hx) / (W * 0.45)));
+  ly = Math.max(-1, Math.min(1, (e.clientY - hy) / (H * 0.5)));
+});
+document.addEventListener('pointerleave', () => { lx = 0; ly = 0; });
+(function follow() {
+  cx += (lx - cx) * 0.08; cy += (ly - cy) * 0.08;
+  dollImg.style.transform =
+    `translateX(${cx * 2}%) rotateY(${cx * 16}deg) rotateX(${-cy * 10}deg) rotateZ(${cx * 2}deg)`;
+  requestAnimationFrame(follow);
+})();
+
+/* Globo "¿Quién soy?" */
+let hideTimer;
+const show = () => { clearTimeout(hideTimer); doll.classList.add('show'); };
+const hide = () => { hideTimer = setTimeout(() => doll.classList.remove('show'), 250); };
+hit.addEventListener('pointerenter', show);
+hit.addEventListener('pointerleave', hide);
+doll.querySelector('.bubble').addEventListener('pointerenter', show);
+doll.querySelector('.bubble').addEventListener('pointerleave', hide);
+hit.addEventListener('click', () => location.href = '../es/sobre-mi/');  // en móvil el toque lleva directo
+</script>
+</body>
+</html>
