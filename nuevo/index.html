@@ -76,25 +76,27 @@
   .card:hover .tag, .card:focus-visible .tag { opacity: 0; }
 
   /* ---------- Muñeca ---------- */
+  /* La muñeca se mueve SOLO con transform durante el acercamiento (el lienzo 3D no cambia de tamaño
+     a mitad de la animación, así no parpadea). Al terminar, se recoloca en su sitio final y se re-renderiza nítida. */
   .doll {
-    position: absolute; left: 50%; top: 58vh; top: 58dvh;
-    height: 52.4vh; height: 52.4dvh; transform: translateX(-50%);
+    position: absolute; left: 50%; top: 58vh;
+    height: 52.4vh; aspect-ratio: 780 / 1268;
+    --dh: -16.115vh;                      /* -mitad del ancho (para centrar) */
+    transform: translate(var(--dh), 0) scale(1); transform-origin: 0 0;
+    transition: transform 1.3s cubic-bezier(.65,0,.35,1);
     z-index: 2;
   }
-  .doll { transition: left 1.1s cubic-bezier(.65,0,.35,1), top 1.1s cubic-bezier(.65,0,.35,1), height 1.1s cubic-bezier(.65,0,.35,1); }
+  .doll .poster { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .35s; }
+  .doll.has3d .poster { opacity: 0; }
+  .doll3d canvas { opacity: 0; transition: opacity .35s; }
+  .doll.has3d .doll3d canvas { opacity: 1; }
   .doll .grow, .doll .float { height: 100%; }
   .doll .grow { transform-origin: 50% 80%; transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
   .doll.show .grow { transform: scale(1.05); }
   .doll.show .bubble { transform: translate(-50%, -1.6vh) scale(1) !important; }
-  .doll .tilt { height: 100%; perspective: 900px; }
-  .doll.has3d .tilt { visibility: hidden; }
   .doll3d { position: absolute; left: -70%; right: -70%; top: -12%; bottom: 0; pointer-events: none; }
   .doll3d canvas { display: block; width: 100%; height: 100%; }
-  .doll img {
-    height: 100%; width: auto; display: block;
-    transform-origin: 50% 70%; will-change: transform;
-    user-select: none; -webkit-user-drag: none; pointer-events: none;
-  }
+  .doll img { user-select: none; -webkit-user-drag: none; pointer-events: none; }
   .doll .hit { position: absolute; left: 15%; right: 15%; top: 0; height: 62%; cursor: pointer; border-radius: 40%; }
   .bubble {
     position: absolute; left: 50%; bottom: calc(100% + 1.2vh);
@@ -121,11 +123,12 @@
   :root { --zs: 1.565; --zx: -60.25vw; --zy: -82.8vh; }
   .world { position: absolute; inset: 0; transform-origin: 0 0;
            transition: transform 1.3s cubic-bezier(.65,0,.35,1); }
-  .doll { transition-duration: 1.3s !important; }
   .head, .stage { transition: opacity .75s ease-in; }
   .about-mode .world { transform: translate(var(--zx), var(--zy)) scale(var(--zs)); }
   .about-mode .head, .about-mode .stage { opacity: 0; pointer-events: none; }
-  .about-mode .doll { left: 18vw; top: 8vh; height: 82vh; }
+  /* destino: centro 18vw, arriba 8vh, alto 82vh  →  escala 1.565 */
+  .about-mode .doll { transform: translate(calc(-32vw - 25.22vh), -50vh) scale(1.565); }
+  .about-mode.settled .doll { left: 18vw; top: 8vh; height: 82vh; --dh: -25.22vh; transform: translate(var(--dh), 0) scale(1); transition: none; }
   .about-mode .doll .hit, .about-mode .doll .bubble { display: none; }
   .about-mode .doll .float { animation: bob 4.5s ease-in-out infinite; }
   @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.6vh); } }
@@ -174,9 +177,10 @@
     .card .tag { font-size: 2.6vw; }
     .card .big { font-size: 5vw; }
     .ring { top: 55%; }
-    .doll { top: 66vh; top: 66dvh; height: 42vh; height: 42dvh; }
+    .doll { top: 66vh; height: 42vh; --dh: -12.915vh; }
     :root { --zs: 1; --zx: 0vw; --zy: -62vh; }   /* en móvil la cámara sube sin acercarse */
-    .about-mode .doll { left: 50%; top: 4vh; height: 42vh; }
+    .about-mode .doll { transform: translate(var(--dh), -62vh) scale(1); }
+    .about-mode.settled .doll { left: 50%; top: 4vh; height: 42vh; --dh: -12.915vh; }
     .about-view { left: 7vw; right: 7vw; top: 48vh; top: 48dvh; bottom: 0; overflow-y: auto; padding-bottom: 6vh; }
     .about-head h1 img { width: 58vw; }
     .about-head .social { margin-bottom: 1.5vw; }
@@ -214,8 +218,7 @@
 
   <div class="doll" id="doll">
     <div class="grow"><div class="float">
-      <div class="doll3d" id="doll3d"></div>
-      <div class="tilt"><img src="../media/muneca-3d.webp" alt="Cami en 3D" width="780" height="1268"></div>
+      <div class="doll3d" id="doll3d"><img class="poster" src="../media/cami3d/poster.webp" alt="Cami en 3D"></div>
     </div></div>
     <div class="hit" id="dollHit" role="button" tabindex="0" aria-label="¿Quién soy?"></div>
     <a class="bubble" href="#sobre-mi">¿Quién soy?</a>
@@ -391,23 +394,7 @@ layout(); tick();
 
 /* ===== Muñeca que sigue el cursor ===== */
 const doll = document.getElementById('doll');
-const dollImg = doll.querySelector('img');
 const hit = document.getElementById('dollHit');
-let lx = 0, ly = 0, cx = 0, cy = 0;
-addEventListener('pointermove', e => {
-  const r = doll.getBoundingClientRect();
-  const hx = r.left + r.width / 2, hy = r.top + r.height * 0.35;   // centro de la cara
-  lx = Math.max(-1, Math.min(1, (e.clientX - hx) / (W * 0.45)));
-  ly = Math.max(-1, Math.min(1, (e.clientY - hy) / (H * 0.5)));
-});
-document.addEventListener('pointerleave', () => { lx = 0; ly = 0; });
-(function follow() {
-  if (doll.classList.contains('has3d')) return;   // con el modelo 3D esto ya no hace falta
-  cx += (lx - cx) * 0.08; cy += (ly - cy) * 0.08;
-  dollImg.style.transform =
-    `translateX(${cx * 2}%) rotateY(${cx * 16}deg) rotateX(${-cy * 10}deg) rotateZ(${cx * 2}deg)`;
-  requestAnimationFrame(follow);
-})();
 
 /* Globo "¿Quién soy?" */
 let hideTimer;
@@ -439,19 +426,29 @@ function startTyping(delay) {
   })(performance.now());
 }
 window.aboutOpen = false;
+let settleTimer;
+function settle() { if (!window.aboutOpen) return; page.classList.add('settled'); window.dispatchEvent(new Event('doll-still')); }
 function openAbout(instant) {
   if (window.aboutOpen) return;
   window.aboutOpen = true;
   doll.classList.remove('show');
   if (instant) { page.classList.add('no-anim'); requestAnimationFrame(() => requestAnimationFrame(() => page.classList.remove('no-anim'))); }
+  window.dispatchEvent(new Event('doll-moving'));
   page.classList.add('about-mode'); aboutView.setAttribute('aria-hidden', 'false');
+  if (instant) settle(); else settleTimer = setTimeout(settle, 1350);
   if (location.hash !== '#sobre-mi') history.pushState(null, '', '#sobre-mi');
   startTyping(instant ? 200 : 1500);
 }
 function closeAbout() {
   if (!window.aboutOpen) return;
   window.aboutOpen = false;
+  clearTimeout(settleTimer);
+  window.dispatchEvent(new Event('doll-moving'));
+  // volver al estado "transformado" sin que se note, y desde ahí animar de vuelta
+  page.classList.add('no-anim'); page.classList.remove('settled'); void doll.offsetWidth;
+  page.classList.remove('no-anim');
   page.classList.remove('about-mode'); aboutView.setAttribute('aria-hidden', 'true');
+  setTimeout(() => window.dispatchEvent(new Event('doll-still')), 1350);
   cancelAnimationFrame(typeRaf);
   if (location.hash === '#sobre-mi') history.pushState(null, '', location.pathname);
 }
@@ -463,11 +460,11 @@ addEventListener('popstate', () => { location.hash === '#sobre-mi' ? openAbout()
 if (location.hash === '#sobre-mi') openAbout(true);
 </script>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}
 </script>
 <script type="module">
 /* ===== Muñeca 3D (modelo .glb) =====
-   Si el modelo no está o falla, se queda la imagen que se inclina hacia el cursor. */
+   Mientras carga (o si falla) se ve poster.webp: una foto del mismo modelo en pose neutra. */
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -607,11 +604,15 @@ new GLTFLoader().load(MODELO, g => {
   resize(); ready = true;
   doll.classList.add('has3d');
   requestAnimationFrame(frame);
-}, undefined, e => console.warn('Modelo 3D no disponible, se usa la imagen', e));
+}, undefined, e => console.warn('Modelo 3D no disponible, se queda el póster', e));
 
 const fit = {};
+let boost = 1;   // más resolución mientras la muñeca se agranda con transform
+addEventListener('doll-moving', () => { boost = 1.6; resize(); });
+addEventListener('doll-still',  () => { boost = 1;   resize(); });
 function resize(){
   const w = box.clientWidth, h = box.clientHeight; if (!w || !h || !fit.c) return;
+  renderer.setPixelRatio(Math.min(devicePixelRatio * boost, 3));
   renderer.setSize(w, h, false); camera.aspect = w / h;
   const modelH = fit.top - fit.bot;
   const span = modelH * 1.12;                       // la caja empieza un 12% por encima del pelo
@@ -620,7 +621,17 @@ function resize(){
   camera.position.set(fit.c.x, cy, fit.c.z - d);
   camera.lookAt(fit.c.x, cy, fit.c.z);
   camera.updateProjectionMatrix();
+  if (ready) renderer.render(scene, camera);   // redibujar al instante: sin cuadros en blanco
 }
+// Para generar el póster (pose neutra): window.camiPoster(ancho)
+window.camiPoster = (wpx) => {
+  const w = box.clientWidth, h = box.clientHeight, hp = Math.round(wpx * h / w);
+  for (const k of ['uHead','uBody','uEyeL','uEyeR']) U[k].value.set(0, 0);
+  renderer.setPixelRatio(1); renderer.setSize(wpx, hp, false); camera.aspect = wpx / hp; camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+  const url = renderer.domElement.toDataURL('image/png');
+  resize(); return url;
+};
 new ResizeObserver(resize).observe(box);
 
 // Seguimiento del cursor
