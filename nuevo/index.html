@@ -467,7 +467,8 @@ new GLTFLoader().load(MODELO, g => {
   });
   scene.add(root);
   // Encuadre: el busto ocupa la caja de la muñeca (arriba el pelo, abajo se corta con la página)
-  const bb = new THREE.Box3().setFromObject(root);
+  const bb = new THREE.Box3();                      // sin el eyeliner, que trae vértices sueltos
+  root.traverse(o => { if (o.isMesh && !/eyeliner/i.test(o.name)) bb.expandByObject(o); });
   fit.c = bb.getCenter(new THREE.Vector3()); fit.top = bb.max.y; fit.bot = bb.min.y;
   box.appendChild(renderer.domElement);
   resize(); ready = true;
