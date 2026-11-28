@@ -415,7 +415,7 @@ const CATEGORIAS = [
   { titulo: "El director", id: "el-director", enlace: "", media: "../media/portadas/el-director.webp" },
   { titulo: "Sucia",                                      enlace: "", media: "../media/portadas/sucia.webp" },
   { titulo: "La superviviente",                           enlace: "", media: "../media/portadas/la-superviviente.webp" },
-  { titulo: "A fuego",                                    enlace: "", media: "../media/portadas/a-fuego.webp" },
+  { titulo: "A fuego", id: "a-fuego", enlace: "", media: "../media/portadas/a-fuego.webp" },
   { titulo: "Diseño publicitario digital", id: "diseno-publicitario-digital", enlace: "", media: "../media/portadas/diseno-publicitario-digital.webp" },
   { titulo: "Diseño publicitario impreso", id: "diseno-publicitario-impreso", enlace: "", media: "../media/portadas/diseno-publicitario-impreso.webp" },
   { titulo: "Dirección de arte y producción de contenido", id: "direccion-de-arte", enlace: "", media: "../media/portadas/direccion-de-arte.webp" },
@@ -710,6 +710,31 @@ const CONTENIDO = {
       ]},
     ],
     lateral: { texto: 'Diseño de créditos finales', src: 'el-director/creditos-finales' },
+  },
+
+  'a-fuego': {
+    portada: '../media/portadas/a-fuego.webp',
+    titulo: 'A fuego',
+    logo: '../media/categorias/a-fuego/logo-a-fuego.webp',
+    intro: [
+      'Diseño gráfico de material promocional para la película A fuego, largometraje dirigido por Estel Díaz y producido por Atresmedia Cine, Sábado Time y A Contracorriente Films, estrenado en agosto 2026.',
+    ],
+    destacados: ['Diseño gráfico de material promocional'],
+    filas: [
+      { etiqueta: 'Cartela', piezas: [
+        { tipo: 'slides', r: 2.387, texto: 'Cartela de estreno en cines', carpeta: 'a-fuego', imgs: ['cartela-cines'] },
+      ]},
+      { etiqueta: 'Invitación', piezas: [
+        { tipo: 'slides', r: 1.777, texto: 'Invitación al pase especial', carpeta: 'a-fuego', imgs: ['invitacion-pase'] },
+      ]},
+      { etiqueta: 'Post', piezas: [
+        { tipo: 'slides', r: 1, texto: 'Post para redes', carpeta: 'a-fuego', imgs: ['post-ruslana'] },
+      ]},
+      { etiqueta: 'Newsletter', piezas: [
+        { tipo: 'slides', r: 1.139, texto: 'Newsletter promocional', carpeta: 'a-fuego', imgs: ['newsletter'] },
+      ]},
+    ],
+    lateral: { texto: 'Diseño de one page para prensa', src: 'a-fuego/onepage' },
   },
 
   'diseno-publicitario-impreso': {
