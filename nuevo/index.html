@@ -667,12 +667,17 @@ const CONTENIDO = {
       'En los spots de TV gestioné la preproducción junto a la productora externa, supervisé el casting, el vestuario, las actuaciones y el rodaje, y creé el bumper animado de cierre. Así pude acompañar el proceso de principio a fin y asegurar un resultado visual coherente.',
       'En redes sociales trabajé en la preproducción y la postproducción de sesiones de foto y video internas, en rodajes exteriores para TikTok y Reels, y en contenido producido externamente, como podcasts y las piezas derivadas de cada episodio.',
     ],
+    destacados: ['dirección de arte de producciones para redes sociales y spots de TV', 'acompañar el proceso de principio a fin'],
     filas: [
-      { etiqueta: 'Spot de TV y redes', piezas: [
+      { etiqueta: 'Spot de TV', piezas: [
         { tipo: 'video', r: 1.777, texto: 'Dirección de arte de spot de TV para marca automotriz', src: 'direccion-de-arte/spot-derco-dias-0km' },
         { tipo: 'slides', r: 0.5625, texto: 'Detrás de cámaras del rodaje', carpeta: 'direccion-de-arte', imgs: ['rodaje-1','rodaje-2','rodaje-3'] },
-        { tipo: 'video', r: 0.5625, texto: 'Rodaje exterior para TikTok y Reels', src: 'direccion-de-arte/duelo-de-envoltorios' },
+      ]},
+      { etiqueta: 'Contenido para redes', piezas: [
+        { tipo: 'video', r: 0.5625, texto: 'Creación de contenido para TikTok y Reels', src: 'direccion-de-arte/duelo-de-envoltorios' },
         { tipo: 'video', r: 0.5625, texto: 'Piezas derivadas de podcast', src: 'direccion-de-arte/podcast-greener-ep10' },
+        { tipo: 'video', r: 0.5625, texto: 'Edición de clips y doblaje con IA', src: 'direccion-de-arte/podcast-clip-doblaje-ia' },
+        { tipo: 'slides', r: 1, texto: 'Sesión de fotos para marca de helados', carpeta: 'direccion-de-arte', imgs: ['helados-1','helados-2','helados-3','helados-4','helados-5','helados-6'] },
       ]},
     ],
   },
@@ -689,7 +694,7 @@ const CONTENIDO = {
     let h = `<header class="cat-head"><h1 class="cat-title">${c.titulo.replace(/\n/g, '<br>')}</h1><div class="cat-intro">${c.intro.map(p => `<p>${(c.destacados || []).reduce((t, f) => t.replace(f, `<strong>${f}</strong>`), p)}</p>`).join('')}</div></header>`;
     c.filas.forEach(f => {
       const sum = f.piezas.reduce((a, p) => a + p.r, 0), gaps = f.piezas.length - 1;
-      h += `<section class="cat-row" aria-label="${f.etiqueta}"><div class="cat-pieces" style="max-width: calc(${sum} * 32vw + ${gaps} * 1.1vw)">`;
+      h += `<section class="cat-row" aria-label="${f.etiqueta}"><div class="cat-pieces" style="max-width: calc(${sum} * 36vw + ${gaps} * 1.1vw)">`;
       f.piezas.forEach((pz, k) => {
         const cls = ['piece', pz.contain ? 'contain' : '', pz.wide ? 'wide' : ''].join(' ');
         let media;
