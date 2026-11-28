@@ -391,7 +391,7 @@ const CATEGORIAS = [
   { titulo: "La superviviente",                           enlace: "", media: "../media/portadas/la-superviviente.webp" },
   { titulo: "A fuego",                                    enlace: "", media: "../media/portadas/a-fuego.webp" },
   { titulo: "Diseño publicitario digital", id: "diseno-publicitario-digital", enlace: "", media: "../media/portadas/diseno-publicitario-digital.webp" },
-  { titulo: "Diseño publicitario impreso",                enlace: "", media: "../media/portadas/diseno-publicitario-impreso.webp" },
+  { titulo: "Diseño publicitario impreso", id: "diseno-publicitario-impreso", enlace: "", media: "../media/portadas/diseno-publicitario-impreso.webp" },
   { titulo: "Dirección de arte y producción de contenido", id: "direccion-de-arte", enlace: "", media: "../media/portadas/direccion-de-arte.webp" },
 ];
 
@@ -659,6 +659,26 @@ const CONTENIDO = {
     ],
   },
 
+  'diseno-publicitario-impreso': {
+    portada: '../media/portadas/diseno-publicitario-impreso.webp',
+    titulo: 'Diseño\npublicitario\nimpreso',
+    intro: [
+      'He diseñado y preparado artes finales para todo tipo de materiales impresos: desde folletos y piezas editoriales hasta publicidad exterior de gran formato, como vallas publicitarias.',
+      'Entre los proyectos de mayor escala están el vinilado completo de un tranvía del TRAM de Barcelona y el conjunto de piezas para un stand en una feria de alimentación, formatos en los que cada detalle técnico cuenta para que la pieza funcione al tamaño real y se imprima con la máxima calidad e impacto visual.',
+    ],
+    destacados: ['todo tipo de materiales impresos', 'cada detalle técnico cuenta'],
+    filas: [
+      { etiqueta: 'Exterior', piezas: [
+        { tipo: 'slides', r: 1.777, texto: 'Vinilado completo de tranvía del TRAM de Barcelona', carpeta: 'diseno-publicitario-impreso', imgs: ['tranvia-tram'] },
+        { tipo: 'slides', r: 1, texto: 'Mupis para campaña de lanzamiento', carpeta: 'diseno-publicitario-impreso', imgs: ['mupi-1','mupi-2','mupi-3'] },
+      ]},
+      { etiqueta: 'Stand y editorial', piezas: [
+        { tipo: 'slides', r: 1.7, texto: 'Stand para feria de alimentación', carpeta: 'diseno-publicitario-impreso', imgs: ['stand-1','stand-2','stand-3','stand-4'] },
+        { tipo: 'slides', r: 1.5, texto: 'Folletos y dípticos', carpeta: 'diseno-publicitario-impreso', imgs: ['folleto-1','folleto-2'] },
+      ]},
+    ],
+  },
+
   'direccion-de-arte': {
     portada: '../media/portadas/direccion-de-arte.webp',
     titulo: 'Dirección de arte\ny producción\nde contenido',
@@ -701,9 +721,9 @@ const CONTENIDO = {
         if (pz.tipo === 'video') {
           media = `<video data-src="${M + pz.src}.mp4" poster="${M + pz.src}.webp" muted loop playsinline preload="none"></video>`;
         } else {
-          media = `<div class="slides">${pz.imgs.map((im, i) => `<img src="${M + pz.carpeta}/${im}.webp" alt="" loading="lazy" class="${i ? '' : 'on'}">`).join('')}</div>
+          media = `<div class="slides">${pz.imgs.map((im, i) => `<img src="${M + pz.carpeta}/${im}.webp" alt="" loading="lazy" class="${i ? '' : 'on'}">`).join('')}</div>` + (pz.imgs.length < 2 ? '' : `
                    <div class="dots">${pz.imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
-                   <button class="sl-arrow sl-prev" aria-label="Anterior"></button><button class="sl-arrow sl-next" aria-label="Siguiente"></button>`;
+                   <button class="sl-arrow sl-prev" aria-label="Anterior"></button><button class="sl-arrow sl-next" aria-label="Siguiente"></button>`);
         }
         h += `<figure class="${cls}" style="--r:${pz.r}"><div class="media" data-f="${c.filas.indexOf(f)}" data-k="${k}">${media}</div><figcaption>${pz.texto.charAt(0).toUpperCase() + pz.texto.slice(1)}</figcaption></figure>`;
       });
@@ -713,6 +733,7 @@ const CONTENIDO = {
     // Recuadros que van cambiando de imagen (desfasados entre sí)
     inner.querySelectorAll('.slides').forEach((sl, n) => {
       const imgs = sl.querySelectorAll('img'), box = sl.parentElement, dots = box.querySelectorAll('.dots i');
+      if (imgs.length < 2) return;
       let i = 0, timer = null;
       const go = j => {
         imgs[i].classList.remove('on'); dots[i].classList.remove('on');
