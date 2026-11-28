@@ -413,7 +413,7 @@
    Para cambiar una portada, cambia "media" (imagen .webp o video .mp4). */
 const CATEGORIAS = [
   { titulo: "El director", id: "el-director", enlace: "", media: "../media/portadas/el-director.webp" },
-  { titulo: "Sucia",                                      enlace: "", media: "../media/portadas/sucia.webp" },
+  { titulo: "Sucia", id: "sucia", enlace: "", media: "../media/portadas/sucia.webp" },
   { titulo: "La superviviente",                           enlace: "", media: "../media/portadas/la-superviviente.webp" },
   { titulo: "A fuego", id: "a-fuego", enlace: "", media: "../media/portadas/a-fuego.webp" },
   { titulo: "Diseño publicitario digital", id: "diseno-publicitario-digital", enlace: "", media: "../media/portadas/diseno-publicitario-digital.webp" },
@@ -736,6 +736,28 @@ const CONTENIDO = {
       ]},
     ],
     lateral: { texto: 'Diseño de one page para prensa', src: 'a-fuego/onepage' },
+  },
+
+  'sucia': {
+    portada: '../media/portadas/sucia.webp',
+    titulo: 'Sucia',
+    logo: '../media/categorias/sucia/logo-sucia.webp',
+    intro: [
+      'Diseño gráfico de material promocional para la película Sucia, documental dirigido por Barbara Mestanza y Marc Pujolar y producido por Indiana Films, Sábado Time y 3Cat, estrenado en noviembre 2026.',
+    ],
+    nota: 'Póster y Title Treatment no son de mi autoría.',
+    destacados: ['Diseño gráfico de material promocional'],
+    filas: [
+      { etiqueta: 'Banner', piezas: [
+        { tipo: 'video', r: 4.8, texto: 'Banner animado para web', src: 'sucia/banner-web' },
+      ]},
+      { etiqueta: 'Photocall y redes', piezas: [
+        { tipo: 'slides', r: 1.329, texto: 'Photocall: diseño y resultado', carpeta: 'sucia', imgs: ['photocall-diseno','photocall-resultado'] },
+        { tipo: 'slides', r: 0.75, texto: 'Posts para redes', carpeta: 'sucia', imgs: ['post-1','post-2','post-3','post-4'] },
+        { tipo: 'video', r: 0.75, texto: 'Post animado', src: 'sucia/post-animado' },
+        { tipo: 'slides', r: 0.5625, texto: 'Story con datos', carpeta: 'sucia', imgs: ['story-datos'] },
+      ]},
+    ],
   },
 
   'diseno-publicitario-impreso': {
