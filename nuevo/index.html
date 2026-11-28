@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cami Guajardo — Diseño gráfico, dirección de arte y motion graphics</title>
-<meta name="description" content="Diseño gráfico, dirección de arte, edición de video y motion graphics en cine, audiovisual y publicidad.">
+<title>Cami Guajardo</title>
+<meta name="description" content="Diseño gráfico, dirección de arte, edición de video y motion graphics para cine y publicidad.">
 <!-- Versión provisoria: que Google no la indexe hasta moverla a la raíz -->
 <meta name="robots" content="noindex">
 <!-- Vista previa al compartir el link (WhatsApp, LinkedIn, etc.). Las rutas tienen que ser absolutas -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cami Guajardo">
-<meta property="og:title" content="Cami Guajardo — Diseño gráfico y dirección de arte">
-<meta property="og:description" content="Diseño gráfico, dirección de arte, edición de video y motion graphics en cine, audiovisual y publicidad.">
+<meta property="og:title" content="Cami Guajardo">
+<meta property="og:description" content="Diseño gráfico, dirección de arte, edición de video y motion graphics para cine y publicidad.">
 <meta property="og:url" content="https://camiguajardo.github.io/nuevo/">
-<meta property="og:image" content="https://camiguajardo.github.io/media/og-cami-guajardo.jpg">
+<meta property="og:image" content="https://camiguajardo.github.io/media/og-cami-guajardo-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Estadísticas de visitas sin cookies (GoatCounter). Panel: https://camiguajardo.goatcounter.com -->
-<script data-goatcounter="https://camiguajardo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- Estadísticas (GoatCounter, sin cookies): en pausa. Para activarlas, crear la cuenta "camiguajardo" y descomentar:
+<script data-goatcounter="https://camiguajardo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
 <link rel="icon" type="image/png" sizes="32x32" href="../media/favicon-c-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../media/favicon-c.png">
 <link rel="apple-touch-icon" href="../media/favicon-c.png">
@@ -127,9 +127,6 @@
     pointer-events: none;
   }
   .bubble { z-index: 5; }
-  /* en "Quién soy", clic en la cara = guiño */
-  .wink-hit { display: none; }
-  .about-mode.settled .doll .wink-hit { display: block; position: absolute; left: 20%; right: 20%; top: 4%; height: 50%; cursor: pointer; pointer-events: auto; }
   /* Pantalla de carga */
   .loader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; transition: opacity .6s ease, visibility .6s; }
   .loader.fuera { opacity: 0; visibility: hidden; }
@@ -404,7 +401,7 @@
     <picture><source media="(max-aspect-ratio: 1/1)" srcset="../media/logo-cami-guajardo-movil.webp"><img class="logo" src="../media/logo-cami-guajardo.webp" alt="Cami Guajardo" width="1169" height="527"></picture>
     <div class="about">
       <p class="roles">Diseño gráfico, dirección<br class="d"> de arte,<br class="m"> edición de video<br class="d"> y motion graphics</p>
-      <p class="fields">en cine, audiovisual y publicidad</p>
+      <p class="fields">para cine y publicidad</p>
       <nav class="social" aria-label="Contacto">
         <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico" style="--i:url(../media/iconos/linkedin.png)"></span></a>
         <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail"><span class="ico" style="--i:url(../media/iconos/mail.png)"></span></a>
@@ -433,7 +430,6 @@
     </div></div>
     <div class="hit" id="dollHit" role="button" tabindex="0" aria-label="¿Quién soy?"></div>
     <a class="bubble" href="#sobre-mi">¿Quién soy?</a>
-    <div class="wink-hit" id="winkHit" aria-hidden="true"></div>
   </div>
 
   <a class="back" id="back" href="./" aria-label="Volver">
@@ -1343,9 +1339,11 @@ function resize(){
   if (ready) renderer.render(scene, camera);   // redibujar al instante: sin cuadros en blanco
 }
 // Para generar el póster (pose neutra): window.camiPoster(ancho)
-window.camiPoster = (wpx) => {
+window.camiPoster = (wpx, pose = {}) => {   // pose opcional: {head:[giro, inclinación], eyes:[giro, inclinación]} en radianes
   const w = box.clientWidth, h = box.clientHeight, hp = Math.round(wpx * h / w);
   for (const k of ['uHead','uBody','uEyeL','uEyeR']) U[k].value.set(0, 0);
+  if (pose.head) { U.uHead.value.set(...pose.head); U.uBody.value.set(pose.head[0]*.22, pose.head[1]*.1); }
+  if (pose.eyes) { U.uEyeL.value.set(...pose.eyes); U.uEyeR.value.set(...pose.eyes); }
   renderer.setPixelRatio(1); renderer.setSize(wpx, hp, false); camera.aspect = wpx / hp; camera.updateProjectionMatrix();
   renderer.render(scene, camera);
   const url = renderer.domElement.toDataURL('image/png');
@@ -1371,10 +1369,8 @@ addEventListener('deviceorientation', e => {
 });
 const pedirMovimiento = () => { const D = window.DeviceOrientationEvent; if (D && typeof D.requestPermission === 'function') D.requestPermission().catch(() => {}); };
 document.getElementById('dollHit').addEventListener('click', pedirMovimiento, {once:true});
-document.getElementById('winkHit').addEventListener('click', pedirMovimiento, {once:true});
-// parpadea sola de vez en cuando; guiña si le haces clic en "Quién soy"
-let proxParpadeo = performance.now() + 2500, parpadeo = -1, guino = -1;
-document.getElementById('winkHit').addEventListener('click', () => { guino = performance.now(); });
+// parpadea sola de vez en cuando
+let proxParpadeo = performance.now() + 2500, parpadeo = -1;
 const cerrado = (t, dur) => { if (t < 0 || t > dur) return 1; const x = t / dur; return 1 - .97 * Math.sin(Math.PI * Math.min(1, x * 1.15)) ** .6; };
 // saluda al entrar: asiente con la cabeza y dice "¡Hola!"
 let saludo = -1;
@@ -1420,8 +1416,8 @@ function frame(now){
     if (t < 1.3) U.uHead.value.y -= Math.sin(t * Math.PI * 2 / .65) * .16 * (1 - t / 1.3); else saludo = -1;
   }
   if (now > proxParpadeo) { parpadeo = now; proxParpadeo = now + 2600 + Math.random() * 3800; }
-  const b = cerrado(now - parpadeo, 170), w = cerrado(now - guino, 480);
-  U.uBlink.value.set(b, Math.min(b, w));             // el guiño, con el ojo derecho de ella
+  const b = cerrado(now - parpadeo, 170);
+  U.uBlink.value.set(b, b);
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
