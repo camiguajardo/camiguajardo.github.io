@@ -7,6 +7,19 @@
 <meta name="description" content="Diseño gráfico, dirección de arte, edición de video y motion graphics en cine, audiovisual y publicidad.">
 <!-- Versión provisoria: que Google no la indexe hasta moverla a la raíz -->
 <meta name="robots" content="noindex">
+<!-- Vista previa al compartir el link (WhatsApp, LinkedIn, etc.). Las rutas tienen que ser absolutas -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cami Guajardo">
+<meta property="og:title" content="Cami Guajardo — Diseño gráfico y dirección de arte">
+<meta property="og:description" content="Diseño gráfico, dirección de arte, edición de video y motion graphics en cine, audiovisual y publicidad.">
+<meta property="og:url" content="https://camiguajardo.github.io/nuevo/">
+<meta property="og:image" content="https://camiguajardo.github.io/media/og-cami-guajardo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Estadísticas de visitas sin cookies (GoatCounter). Panel: https://camiguajardo.goatcounter.com -->
+<script data-goatcounter="https://camiguajardo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="icon" type="image/png" sizes="32x32" href="../media/favicon-c-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../media/favicon-c.png">
 <link rel="apple-touch-icon" href="../media/favicon-c.png">
@@ -114,6 +127,31 @@
     pointer-events: none;
   }
   .bubble { z-index: 5; }
+  /* en "Quién soy", clic en la cara = guiño */
+  .wink-hit { display: none; }
+  .about-mode.settled .doll .wink-hit { display: block; position: absolute; left: 20%; right: 20%; top: 4%; height: 50%; cursor: pointer; pointer-events: auto; }
+  /* Pantalla de carga */
+  .loader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; transition: opacity .6s ease, visibility .6s; }
+  .loader.fuera { opacity: 0; visibility: hidden; }
+  .ld-logo { position: relative; width: 30vw; }
+  .ld-logo img { display: block; width: 100%; height: auto; }
+  .ld-gris { filter: grayscale(1) brightness(1.55) contrast(.55); opacity: .55; }
+  .ld-logo picture + picture { position: absolute; inset: 0; }
+  .ld-color { clip-path: inset(calc((1 - var(--p, 0)) * 100%) 0 0 0); }   /* se llena de abajo hacia arriba */
+  /* Pie de cada ficha: contacto y siguiente proyecto */
+  .cat-foot { display: flex; justify-content: space-between; align-items: center; gap: 2vw; margin-top: 6vw; padding: 1.6vw 0 .4vw;
+    border-top: 1px solid rgba(0,0,0,.12); font-size: .95vw; }
+  .cf-contact { display: flex; align-items: center; gap: 1vw; }
+  .cf-contact a { color: inherit; text-decoration: none; }
+  .cf-contact .ico { display: block; width: 1.6vw; height: 1.6vw; background: var(--orange); -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+  .cf-mail:hover, .cf-next:hover b { text-decoration: underline; text-underline-offset: .2em; }
+  .cf-next { color: rgba(0,0,0,.5); text-decoration: none; white-space: nowrap; }
+  .cf-next b { color: var(--orange); font-weight: 500; }
+  .cf-next i { font-style: normal; display: inline-block; margin-left: .4em; color: var(--orange); transition: transform .25s; }
+  .cf-next:hover i { transform: translateX(.35em); }
+  .cat-view:not(.claro) .cat-foot { border-color: rgba(255,255,255,.18); }
+  .cat-view:not(.claro) .cf-next { color: rgba(255,255,255,.55); }
+  .cat-inner.cambio { opacity: 0; transition: opacity .25s; }
   .bubble::after {   /* puntita */
     content: ""; position: absolute; left: 20%; top: calc(100% - 1px);
     width: .75em; height: .6em; background: var(--orange);
@@ -340,7 +378,12 @@
     .cat-intro { columns: 1; font-size: 3.8vw; margin-top: 0; text-align: left; }
     .cat-row { margin-top: 3vw; }
     .cat-row:first-of-type { margin-top: 10vw; }
-    .cat-pieces { gap: 3vw; max-width: none !important; }   /* una pieza debajo de otra; verticales de a dos */
+    .cat-pieces { gap: 3vw; max-width: none !important; }
+    .ld-logo { width: 70vw; }
+    .cat-foot { flex-direction: column; align-items: flex-start; gap: 4vw; font-size: 3.6vw; padding-top: 5vw; margin-top: 12vw; }
+    .cf-contact { gap: 3vw; }
+    .cf-contact .ico { width: 6.5vw; height: 6.5vw; }
+    .cf-next { align-self: flex-end; }   /* una pieza debajo de otra; verticales de a dos */
     .piece .media { border-radius: 2vw; }
     .piece figcaption { font-size: 3vw; margin-top: 1.5vw; }
     .sl-arrow::before { width: 2.4vw; height: 2.4vw; }
@@ -376,12 +419,21 @@
   </section>
   </div>
 
+  <!-- Pantalla de carga: el logo en gris se va llenando de naranjo según carga la muñeca -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="ld-logo">
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="../media/logo-cami-guajardo-movil.webp"><img class="ld-gris" src="../media/logo-cami-guajardo.webp" alt=""></picture>
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="../media/logo-cami-guajardo-movil.webp"><img class="ld-color" src="../media/logo-cami-guajardo.webp" alt=""></picture>
+    </div>
+  </div>
+
   <div class="doll" id="doll">
     <div class="grow"><div class="float">
       <div class="doll3d" id="doll3d"><img class="poster" src="../media/cami3d/poster.webp" alt="Cami en 3D"></div>
     </div></div>
     <div class="hit" id="dollHit" role="button" tabindex="0" aria-label="¿Quién soy?"></div>
     <a class="bubble" href="#sobre-mi">¿Quién soy?</a>
+    <div class="wink-hit" id="winkHit" aria-hidden="true"></div>
   </div>
 
   <a class="back" id="back" href="./" aria-label="Volver">
@@ -442,6 +494,18 @@ const stage = document.getElementById('stage');
 const ring  = document.getElementById('ring');
 
 const esMovil = () => matchMedia('(max-aspect-ratio: 1/1)').matches;
+/* Estadísticas (GoatCounter, sin cookies): cada ficha y "Quién soy" cuentan como una página; clics en CV/mail/LinkedIn como eventos */
+function contar(id, evento) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(evento
+    ? { path: id, title: id, event: true }
+    : { path: location.pathname + '#' + id, title: id }); } catch (e) {}
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  if (a.href.includes('CV-Camila')) contar('clic-curriculum', true);
+  else if (a.href.startsWith('mailto:')) contar('clic-mail', true);
+  else if (a.href.includes('linkedin.com')) contar('clic-linkedin', true);
+});
 /* Repetimos las categorías hasta completar el círculo (mín. 12 tarjetas) */
 const reps = Math.max(2, Math.ceil(12 / CATEGORIAS.length));
 const N = CATEGORIAS.length * reps;
@@ -639,7 +703,7 @@ let settleTimer;
 function settle() { if (!window.aboutOpen) return; page.classList.add('settled'); window.dispatchEvent(new Event('doll-still')); }
 function openAbout(instant) {
   if (window.aboutOpen) return;
-  window.aboutOpen = true;
+  window.aboutOpen = true; contar('sobre-mi');
   doll.classList.remove('show');
   if (instant) { page.classList.add('no-anim'); requestAnimationFrame(() => requestAnimationFrame(() => page.classList.remove('no-anim'))); }
   window.dispatchEvent(new Event('doll-moving'));
@@ -919,7 +983,19 @@ const CONTENIDO = {
         `<div class="cat-split"><div class="cat-left">${filasHtml}</div>
          <figure class="piece cat-right"><div class="media larga" data-lateral="1"><img src="${M + c.lateral.src}.webp" alt="" loading="lazy"></div><figcaption>${c.lateral.texto}</figcaption></figure></div>`;
     }
+    // pie: contacto y siguiente proyecto (en el orden del carrusel)
+    const ids = CATEGORIAS.filter(k => k.id && CONTENIDO[k.id]).map(k => k.id);
+    const sig = CATEGORIAS.find(k => k.id === ids[(ids.indexOf(id) + 1) % ids.length]);
+    h += `<footer class="cat-foot">
+      <div class="cf-contact">
+        <a class="cf-mail" href="mailto:camiguajardo08@gmail.com">camiguajardo08@gmail.com</a>
+        <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico" style="--i:url(../media/iconos/linkedin.png)"></span></a>
+        <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail"><span class="ico" style="--i:url(../media/iconos/mail.png)"></span></a>
+      </div>
+      <a class="cf-next" href="#${sig.id}" data-next="${sig.id}">Siguiente proyecto: <b>${sig.titulo}</b><i>→</i></a>
+    </footer>`;
     inner.innerHTML = h;
+    inner.querySelector('.cf-next').addEventListener('click', e => { e.preventDefault(); cambiarA(e.currentTarget.dataset.next); });
     // columna izquierda "pegajosa": baja normal hasta que su final toca el borde de abajo y ahí se queda
     const left = inner.querySelector('.cat-left');
     if (left) { const fit = () => { left.style.top = Math.min(innerHeight * .12, innerHeight - left.offsetHeight - 40) + 'px'; };
@@ -988,11 +1064,23 @@ const CONTENIDO = {
     return best;
   }
 
+  // Pasar directo a otra ficha (desde "Siguiente proyecto"), con un fundido corto
+  function cambiarA(id) {
+    if (!CONTENIDO[id]) return;
+    inner.classList.add('cambio');
+    setTimeout(() => {
+      teardown(); current = id;
+      view.classList.toggle('claro', CONTENIDO[id].tema !== 'oscuro');
+      render(id); view.scrollTop = 0;
+      history.pushState(null, '', '#' + id); contar(id);
+      requestAnimationFrame(() => inner.classList.remove('cambio'));
+    }, 260);
+  }
   window.openCategory = (id, fromEl, instant) => {
     if (!CONTENIDO[id] || window.catOpen) return;
     window.catOpen = true; current = id;
     view.classList.toggle('claro', CONTENIDO[id].tema !== 'oscuro');   // tema claro por defecto (tema: 'oscuro' para volver a negro)
-    render(id); view.scrollTop = 0; view.setAttribute('aria-hidden', 'false');
+    render(id); view.scrollTop = 0; view.setAttribute('aria-hidden', 'false'); contar(id);
     if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     if (instant || !fromEl) { view.classList.add('open'); return; }
     const ex = makeExpander(portadaDe(id), fromEl.getBoundingClientRect());
@@ -1078,7 +1166,25 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-const MODELO = new URLSearchParams(location.search).get('modelo') || '../media/cami3d/cami.glb';
+// en móvil, una versión más liviana del modelo (4,7 MB en vez de 12 MB)
+const MOVIL = matchMedia('(max-aspect-ratio: 1/1)').matches;
+const MODELO = new URLSearchParams(location.search).get('modelo') || (MOVIL ? '../media/cami3d/cami-movil.glb' : '../media/cami3d/cami.glb');
+const PESO = MOVIL ? 4736908 : 11894916;   // por si el servidor no informa el tamaño
+
+/* ---- Pantalla de carga: el logo se llena de naranjo con el avance real de la descarga ---- */
+const loaderEl = document.getElementById('loader'), ldLogo = loaderEl.querySelector('.ld-logo');
+let cargaReal = 0, cargaVista = 0, cargaFin = false; const t0 = performance.now();
+(function animarCarga(now){
+  const objetivo = cargaFin ? 1 : Math.min(cargaReal, .96);
+  cargaVista += (objetivo - cargaVista) * .08;
+  ldLogo.style.setProperty('--p', cargaVista.toFixed(4));
+  if (cargaFin && cargaVista > .995 && now - t0 > 900) {
+    loaderEl.classList.add('fuera'); setTimeout(() => { loaderEl.remove(); dispatchEvent(new Event('carga-lista')); }, 650); return;
+  }
+  requestAnimationFrame(animarCarga);
+})(t0);
+const terminarCarga = () => { cargaFin = true; };
+setTimeout(terminarCarga, 12000);   // si la red va muy lenta, no dejar a nadie esperando: se queda el póster
 const doll = document.getElementById('doll');
 const box = document.getElementById('doll3d');
 
@@ -1111,7 +1217,9 @@ const U = {
   uPivot:{value:new THREE.Vector3(-3,345,-18)},
   uEyeL:{value:new THREE.Vector2()}, uEyeR:{value:new THREE.Vector2()},
   uEyeCL:{value:new THREE.Vector3(-50,459.3,-80.5)}, uEyeCR:{value:new THREE.Vector3(44.8,459.3,-80.5)},
+  uBlink:{value:new THREE.Vector2(1,1)},
 };
+window.__U = U;
 const loader = new THREE.TextureLoader();
 function pattern(url){const t=loader.load(url);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.NoColorSpace;t.anisotropy=8;return t;}
 const knitTex = pattern('../media/cami3d/knit.png'), hairTex = pattern('../media/cami3d/hair.png');
@@ -1119,7 +1227,7 @@ const knitTex = pattern('../media/cami3d/knit.png'), hairTex = pattern('../media
 const VERT_PARS = `
 uniform vec2 uHead; uniform vec2 uBody; uniform vec3 uPivot;
 uniform vec2 uEyeL; uniform vec2 uEyeR; uniform vec3 uEyeCL; uniform vec3 uEyeCR;
-uniform float uRigid; uniform float uIsEye; uniform vec2 uW;
+uniform float uRigid; uniform float uIsEye; uniform vec2 uW; uniform vec2 uBlink;
 varying vec3 vObj;
 mat3 rotYX(vec2 a){float cy=cos(a.x),sy=sin(a.x),cp=cos(a.y),sp=sin(a.y);
  return mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy)*mat3(1.,0.,0., 0.,cp,sp, 0.,-sp,cp);}
@@ -1135,7 +1243,7 @@ function patchVertex(sh, withNormal){
   sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n'+VERT_PARS);
   const body = `
  vObj = position; vec3 p_ = position;
- if(uIsEye>0.5){ vec3 c_ = left_ ? uEyeCL : uEyeCR; p_ = c_ + E_*(p_-c_); }
+ if(uIsEye>0.5){ vec3 c_ = left_ ? uEyeCL : uEyeCR; vec3 d_ = p_-c_; d_.y *= left_ ? uBlink.x : uBlink.y; p_ = c_ + E_*d_; }
  transformed = uPivot + R_*(p_-uPivot);`;
   if (withNormal){
     sh.vertexShader = sh.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n'+DEFORM+' objectNormal = R_*(E_*objectNormal);');
@@ -1213,7 +1321,9 @@ new GLTFLoader().load(MODELO, g => {
   resize(); ready = true;
   doll.classList.add('has3d');
   requestAnimationFrame(frame);
-}, undefined, e => console.warn('Modelo 3D no disponible, se queda el póster', e));
+  terminarCarga();
+}, x => { cargaReal = x.loaded / (x.lengthComputable && x.total ? x.total : PESO); },
+   e => { console.warn('Modelo 3D no disponible, se queda el póster', e); terminarCarga(); });
 
 const fit = {};
 let boost = 1;   // más resolución mientras la muñeca se agranda con transform
@@ -1249,6 +1359,33 @@ function setPointer(x, y){ const r = box.getBoundingClientRect(); pointer.set(((
 addEventListener('pointermove', e => setPointer(e.clientX, e.clientY));
 addEventListener('touchmove', e => { const t = e.touches[0]; if (t) setPointer(t.clientX, t.clientY); }, {passive:true});
 
+/* ---- Reacciones ---- */
+// mira la portada que tiene el cursor encima
+let portada = null;
+document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const c = e.target.closest && e.target.closest('.card'); portada = c && !window.aboutOpen ? c : null; });
+// en el móvil sigue la inclinación del teléfono (en iPhone pide permiso al tocar la muñeca)
+const incl = new THREE.Vector2(); let lastIncl = -1e9;
+addEventListener('deviceorientation', e => {
+  if (e.gamma == null || e.beta == null) return;
+  incl.set(clamp(e.gamma / 28, 1), clamp(-(e.beta - 55) / 28, 1)); lastIncl = performance.now();
+});
+const pedirMovimiento = () => { const D = window.DeviceOrientationEvent; if (D && typeof D.requestPermission === 'function') D.requestPermission().catch(() => {}); };
+document.getElementById('dollHit').addEventListener('click', pedirMovimiento, {once:true});
+document.getElementById('winkHit').addEventListener('click', pedirMovimiento, {once:true});
+// parpadea sola de vez en cuando; guiña si le haces clic en "Quién soy"
+let proxParpadeo = performance.now() + 2500, parpadeo = -1, guino = -1;
+document.getElementById('winkHit').addEventListener('click', () => { guino = performance.now(); });
+const cerrado = (t, dur) => { if (t < 0 || t > dur) return 1; const x = t / dur; return 1 - .97 * Math.sin(Math.PI * Math.min(1, x * 1.15)) ** .6; };
+// saluda al entrar: asiente con la cabeza y dice "¡Hola!"
+let saludo = -1;
+addEventListener('carga-lista', () => {
+  if (window.aboutOpen || window.catOpen) return;
+  saludo = performance.now();
+  const bubble = doll.querySelector('.bubble'), txt = bubble.textContent;
+  bubble.textContent = '¡Hola!'; doll.classList.add('show');
+  setTimeout(() => { doll.classList.remove('show'); setTimeout(() => { bubble.textContent = txt; }, 300); }, 2300);
+});
+
 const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0,0,1), 700);
 const target = new THREE.Vector3(), headC = new THREE.Vector3(-3,450,-20);
 const head = new THREE.Vector2(), body = new THREE.Vector2(), eyeL = new THREE.Vector2(), eyeR = new THREE.Vector2();
@@ -1260,6 +1397,11 @@ function frame(now){
   const dt = Math.min(.05, (now-prev)/1000); prev = now;
   let p = pointer;
   if (now - lastMove > 4000) p = new THREE.Vector2(Math.sin(now/2100)*.45, Math.sin(now/3300)*.2+.1);  // deambula sola
+  if (now - lastIncl < 1500 && now - lastMove > 1200) p = incl;                                          // teléfono inclinado
+  if (portada && !window.aboutOpen && !window.catOpen) {                                                   // portada con el cursor encima
+    const r = portada.getBoundingClientRect(), b = box.getBoundingClientRect();
+    p = new THREE.Vector2(((r.left + r.width/2 - b.left)/b.width)*2-1, -((r.top + r.height*.4 - b.top)/b.height)*2+1);
+  }
   ray.setFromCamera(p, camera); ray.ray.intersectPlane(plane, target);
   const a = anglesTo(headC, target);
   const hy = clamp(a.x, 50*D), hp = clamp(a.y*.95, 28*D);
@@ -1273,6 +1415,13 @@ function frame(now){
     v.x += (clamp(ea.x,24*D)-v.x)*ke; v.y += (clamp(ea.y,16*D)-v.y)*ke;
   }
   U.uHead.value.copy(head); U.uBody.value.copy(body); U.uEyeL.value.copy(eyeL); U.uEyeR.value.copy(eyeR);
+  if (saludo > 0) {                                   // dos cabeceos de "hola"
+    const t = (now - saludo) / 1000;
+    if (t < 1.3) U.uHead.value.y -= Math.sin(t * Math.PI * 2 / .65) * .16 * (1 - t / 1.3); else saludo = -1;
+  }
+  if (now > proxParpadeo) { parpadeo = now; proxParpadeo = now + 2600 + Math.random() * 3800; }
+  const b = cerrado(now - parpadeo, 170), w = cerrado(now - guino, 480);
+  U.uBlink.value.set(b, Math.min(b, w));             // el guiño, con el ojo derecho de ella
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }

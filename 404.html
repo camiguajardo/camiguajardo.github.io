@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada — Cami Guajardo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-c-32.png">
+<!-- GitHub Pages muestra esta página para cualquier dirección que no existe: rutas absolutas (/media/...) -->
+<style>
+  :root { --bg: #f9f7f4; --orange: #c05618; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: #1a1a1a; font-family: "neue-haas-grotesk-text", "Neue Haas Grotesk Text", "Neue Haas Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.02em;
+    display: flex; align-items: center; justify-content: center; gap: 5vw; padding: 6vh 6vw; overflow: hidden; }
+  .logo { position: fixed; top: 4.5vh; left: 4vw; width: 13vw; min-width: 120px; }
+  .logo img { width: 100%; display: block; }
+  .muneca { position: relative; width: min(34vw, 52vh); flex: none; }
+  .muneca img { width: 100%; display: block; transform-origin: 50% 85%; animation: duda 3.2s ease-in-out infinite; }
+  @keyframes duda { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(6deg) translateY(-1.5%); } }
+  .q { position: absolute; color: var(--orange); font-weight: 700; line-height: 1; opacity: 0; animation: sube 2.8s ease-out infinite; }
+  .q1 { left: 8%;  top: 6%;  font-size: min(6vw, 9vh); animation-delay: 0s; }
+  .q2 { right: 6%; top: 0;   font-size: min(4vw, 6vh); animation-delay: .9s; }
+  .q3 { right: 20%; top: 18%; font-size: min(3vw, 4.5vh); animation-delay: 1.8s; }
+  @keyframes sube { 0% { opacity: 0; transform: translateY(20%) scale(.7) rotate(-10deg); } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-60%) scale(1) rotate(10deg); } }
+  .texto { max-width: 30vw; }
+  h1 { color: var(--orange); font-size: min(5.2vw, 8vh); line-height: .95; letter-spacing: -0.05em; font-weight: 700; }
+  p { margin-top: 1.4em; font-size: min(1.3vw, 2.2vh); line-height: 1.45; }
+  .btn { display: inline-block; margin-top: 2em; background: var(--orange); color: #fff; text-decoration: none; font-size: min(1.12vw, 2vh);
+    padding: .75em 2.2em; border-radius: 2em; transition: transform .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  @media (max-aspect-ratio: 1/1) {
+    body { flex-direction: column; justify-content: center; gap: 4vh; text-align: center; }
+    .logo { width: 34vw; left: 50%; transform: translateX(-50%); }
+    .muneca { width: 62vw; }
+    .texto { max-width: 84vw; }
+    h1 { font-size: 10vw; }
+    p { font-size: 4vw; }
+    .btn { font-size: 4vw; }
+  }
+</style>
+</head>
+<body>
+  <a class="logo" href="/nuevo/"><img src="/media/logo-cami-guajardo.webp" alt="Cami Guajardo"></a>
+  <div class="muneca">
+    <img src="/media/cami3d/poster.webp" alt="Cami confundida">
+    <span class="q q1">?</span><span class="q q2">?</span><span class="q q3">?</span>
+  </div>
+  <div class="texto">
+    <h1>Uy, esta página no existe</h1>
+    <p>Parece que este link se perdió en postproducción. Puede que la dirección esté mal escrita o que la página ya no esté.</p>
+    <a class="btn" href="/nuevo/">Volver al inicio</a>
+  </div>
+</body>
+</html>
