@@ -224,7 +224,7 @@
   .dots { position: absolute; left: 0; right: 0; bottom: .7vw; display: flex; gap: .35vw; justify-content: center; pointer-events: none; }
   .dots i { width: .38vw; height: .38vw; min-width: 5px; min-height: 5px; border-radius: 50%; background: rgba(255,255,255,.45); transition: background .3s; }
   .dots i.on { background: #fff; }
-  .piece figcaption { margin-top: .65vw; font-size: .84vw; line-height: 1.3; color: #fff; }
+  .piece figcaption { margin-top: .65vw; font-size: .76vw; line-height: 1.3; color: #fff; }
   /* triangulitos de los recuadros que cambian */
   .sl-arrow {
     position: absolute; top: 50%; width: 2.4vw; height: 3.4vw; min-width: 28px; min-height: 40px;
@@ -232,24 +232,18 @@
     opacity: .45; transition: opacity .25s, transform .25s;
   }
   .sl-arrow::before {
-    content: ""; position: absolute; left: 50%; top: 50%; width: 0; height: 0;
-    border-top: .42vw solid transparent; border-bottom: .42vw solid transparent;
-    filter: drop-shadow(0 0 3px rgba(0,0,0,.45)); transform: translate(-50%, -50%);
+    content: ""; position: absolute; left: 50%; top: 50%; width: .6vw; height: .6vw; min-width: 8px; min-height: 8px;
+    border: solid #fff; border-width: 1.5px 1.5px 0 0;
+    filter: drop-shadow(0 0 2px rgba(0,0,0,.5));
   }
   .sl-prev { left: .3vw; } .sl-next { right: .3vw; }
-  .sl-prev::before { border-right: .55vw solid #fff; }
-  .sl-next::before { border-left: .55vw solid #fff; }
+  .sl-prev::before { transform: translate(-30%, -50%) rotate(-135deg); }
+  .sl-next::before { transform: translate(-70%, -50%) rotate(45deg); }
   .piece .media:hover .sl-arrow { opacity: .85; }
   .sl-arrow:hover { opacity: 1 !important; }
   .sl-prev:hover { transform: translateX(-2px); } .sl-next:hover { transform: translateX(2px); }
-  .piece.contain .sl-arrow::before { filter: drop-shadow(0 0 2px rgba(0,0,0,.6)); }
-  /* destacados del texto de categoría: fondo blanco, letra naranja */
-  .cat-intro mark.chl {
-    color: inherit; padding: .05em .15em; margin: 0 -.15em; border-radius: .15em;
-    background: linear-gradient(#fff, #fff) no-repeat 0 0 / 0% 100%;
-    transition: background-size var(--d, 600ms) cubic-bezier(.4,0,.6,1), color .2s;
-  }
-  .cat-intro mark.chl.go { background-size: 100% 100%; color: var(--orange); transition-delay: 0s, calc(var(--d) * .35); }
+  .piece.contain .sl-arrow::before { border-color: #333; filter: none; }
+  .cat-intro strong { color: #fff; font-weight: 700; }
   /* Portada que se expande al abrir */
   .expander { position: fixed; z-index: 40; overflow: hidden; pointer-events: none;
     transition: left .75s cubic-bezier(.65,0,.35,1), top .75s cubic-bezier(.65,0,.35,1),
@@ -300,8 +294,7 @@
     .piece.wide, .piece:has(.slides) { flex-basis: 100%; }
     .piece .media { border-radius: 2vw; }
     .piece figcaption { font-size: 3vw; margin-top: 1.5vw; }
-    .sl-arrow::before { border-top-width: 1.6vw; border-bottom-width: 1.6vw; }
-    .sl-prev::before { border-right-width: 2vw; } .sl-next::before { border-left-width: 2vw; }
+    .sl-arrow::before { width: 2.4vw; height: 2.4vw; }
     .dots i { width: 6px; height: 6px; }
     .about-head .social { margin-bottom: 1.5vw; }
     .about-body { columns: 1; font-size: 3.9vw; margin-top: 4vw; }
@@ -648,16 +641,16 @@ const CONTENIDO = {
     filas: [
       { etiqueta: 'Alimentación', piezas: [
         { tipo: 'slides', r: 1, texto: 'Posts para marcas de alimentación', carpeta: 'diseno-publicitario-digital', imgs: ['alimentacion-1','alimentacion-2','alimentacion-3','alimentacion-4','alimentacion-5'] },
-        { tipo: 'video', r: 0.5625, texto: 'Motion Graphics para Panrico', src: 'diseno-publicitario-digital/panrico-sandwich-league' },
-        { tipo: 'video', r: 0.5625, texto: 'Motion Graphics para Chocolinas', src: 'diseno-publicitario-digital/chocolinas-navidad' },
-        { tipo: 'video', r: 0.5625, texto: 'Motion Graphics para campaña Día del Niño', src: 'diseno-publicitario-digital/trendy-concurso-dia-del-nino' },
-        { tipo: 'video', r: 0.6857, texto: 'Motion Graphics para campaña Día de la Madre', src: 'diseno-publicitario-digital/trendy-recetas-dia-de-la-madre' },
+        { tipo: 'video', r: 0.5625, texto: 'motion graphics para Panrico', src: 'diseno-publicitario-digital/panrico-sandwich-league' },
+        { tipo: 'video', r: 0.5625, texto: 'motion graphics para Chocolinas', src: 'diseno-publicitario-digital/chocolinas-navidad' },
+        { tipo: 'video', r: 0.5625, texto: 'motion graphics campaña Día del Niño', src: 'diseno-publicitario-digital/trendy-concurso-dia-del-nino' },
+        { tipo: 'video', r: 0.6857, texto: 'motion graphics campaña Día de la Madre', src: 'diseno-publicitario-digital/trendy-recetas-dia-de-la-madre' },
       ]},
       { etiqueta: 'Agro', piezas: [
         { tipo: 'slides', r: 1, contain: true, texto: 'IA generativa y fotomontaje para 3D de nuevo producto', carpeta: 'diseno-publicitario-digital', imgs: ['basf-1','basf-2','basf-3'] },
-        { tipo: 'video', r: 0.5625, texto: 'Motion Graphics para marca agrotech', src: 'diseno-publicitario-digital/selectis-folpetis' },
-        { tipo: 'video', r: 0.5625, texto: 'Motion Graphics para marca agrotech', src: 'diseno-publicitario-digital/bayasant' },
-        { tipo: 'video', r: 0.5625, texto: 'IA generativa y Motion Graphics para marca agrotech', src: 'diseno-publicitario-digital/dekalb-ficha-producto' },
+        { tipo: 'video', r: 0.5625, texto: 'motion graphics para marca agrotech', src: 'diseno-publicitario-digital/selectis-folpetis' },
+        { tipo: 'video', r: 0.5625, texto: 'motion graphics para marca agrotech', src: 'diseno-publicitario-digital/bayasant' },
+        { tipo: 'video', r: 0.5625, texto: 'IA y motion graphics para marca agrotech', src: 'diseno-publicitario-digital/dekalb-ficha-producto' },
       ]},
       { etiqueta: 'Automoción y turismo', piezas: [
         { tipo: 'slides', r: 1, texto: 'Posts para marca automotriz', carpeta: 'diseno-publicitario-digital', imgs: ['automocion-1','automocion-2','automocion-3','automocion-4'] },
@@ -675,7 +668,7 @@ const CONTENIDO = {
 
   function render(id) {
     const c = CONTENIDO[id];
-    let h = `<header class="cat-head"><h1 class="cat-title">${c.titulo.replace(/\n/g, '<br>')}</h1><div class="cat-intro">${c.intro.map(p => `<p>${(c.destacados || []).reduce((t, f) => t.replace(f, `<mark class="chl">${f}</mark>`), p)}</p>`).join('')}</div></header>`;
+    let h = `<header class="cat-head"><h1 class="cat-title">${c.titulo.replace(/\n/g, '<br>')}</h1><div class="cat-intro">${c.intro.map(p => `<p>${(c.destacados || []).reduce((t, f) => t.replace(f, `<strong>${f}</strong>`), p)}</p>`).join('')}</div></header>`;
     c.filas.forEach(f => {
       h += `<section class="cat-row" aria-label="${f.etiqueta}"><div class="cat-pieces">`;
       f.piezas.forEach((pz, k) => {
@@ -688,7 +681,7 @@ const CONTENIDO = {
                    <div class="dots">${pz.imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
                    <button class="sl-arrow sl-prev" aria-label="Anterior"></button><button class="sl-arrow sl-next" aria-label="Siguiente"></button>`;
         }
-        h += `<figure class="${cls}" style="--r:${pz.r}"><div class="media" data-f="${c.filas.indexOf(f)}" data-k="${k}">${media}</div><figcaption>${pz.texto}</figcaption></figure>`;
+        h += `<figure class="${cls}" style="--r:${pz.r}"><div class="media" data-f="${c.filas.indexOf(f)}" data-k="${k}">${media}</div><figcaption>${pz.texto.charAt(0).toUpperCase() + pz.texto.slice(1)}</figcaption></figure>`;
       });
       h += `</div></section>`;
     });
@@ -707,11 +700,6 @@ const CONTENIDO = {
       // triangulitos: avanzan a mano (y el cambio automático vuelve a contar desde cero)
       box.querySelector('.sl-prev').addEventListener('click', e => { e.stopPropagation(); go(i - 1); start(); });
       box.querySelector('.sl-next').addEventListener('click', e => { e.stopPropagation(); go(i + 1); start(); });
-    });
-    // destacados del texto: rotulador blanco, de a uno, cuando ya se ve la página
-    inner.querySelectorAll('mark.chl').forEach((m, k) => {
-      m.style.setProperty('--d', Math.max(500, m.textContent.length * 22) + 'ms');
-      slideTimers.push(setTimeout(() => m.classList.add('go'), 1500 + k * 1300));
     });
     // Videos: se cargan y reproducen solo cuando se ven
     io = new IntersectionObserver(es => es.forEach(e => {
