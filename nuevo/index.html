@@ -209,7 +209,7 @@
   .cat-intro p { margin: 0 0 1em; }
   .cat-row { margin-top: 1.4vw; }
   .cat-row:first-of-type { margin-top: 5vw; }
-  .cat-pieces { display: flex; gap: 1.1vw; align-items: flex-start; }
+  .cat-pieces { display: flex; gap: 1.1vw; align-items: flex-start; margin: 0 auto; }
   .piece { flex: var(--r) 1 0; min-width: 0; margin: 0; }
   .piece .media {
     position: relative; aspect-ratio: var(--r); border-radius: .7vw; overflow: hidden;
@@ -289,7 +289,7 @@
     .cat-intro { columns: 1; font-size: 3.8vw; margin-top: 0; text-align: left; }
     .cat-row { margin-top: 3vw; }
     .cat-row:first-of-type { margin-top: 10vw; }
-    .cat-pieces { flex-wrap: wrap; gap: 3vw; }
+    .cat-pieces { flex-wrap: wrap; gap: 3vw; max-width: none !important; }
     .piece { flex: 0 0 calc(50% - 1.5vw); }
     .piece.wide, .piece:has(.slides) { flex-basis: 100%; }
     .piece .media { border-radius: 2vw; }
@@ -392,7 +392,7 @@ const CATEGORIAS = [
   { titulo: "A fuego",                                    enlace: "", media: "../media/portadas/a-fuego.webp" },
   { titulo: "Diseño publicitario digital", id: "diseno-publicitario-digital", enlace: "", media: "../media/portadas/diseno-publicitario-digital.webp" },
   { titulo: "Diseño publicitario impreso",                enlace: "", media: "../media/portadas/diseno-publicitario-impreso.webp" },
-  { titulo: "Dirección de arte y producción de contenido", enlace: "", media: "../media/portadas/direccion-de-arte.webp" },
+  { titulo: "Dirección de arte y producción de contenido", id: "direccion-de-arte", enlace: "", media: "../media/portadas/direccion-de-arte.webp" },
 ];
 
 const stage = document.getElementById('stage');
@@ -658,6 +658,24 @@ const CONTENIDO = {
       ]},
     ],
   },
+
+  'direccion-de-arte': {
+    portada: '../media/portadas/direccion-de-arte.webp',
+    titulo: 'Dirección de arte\ny producción\nde contenido',
+    intro: [
+      'He liderado la dirección de arte de producciones para redes sociales y spots de TV: desarrollé conceptos, ideas y guiones cuando hacía falta, diseñé y ambienté los sets, dirigí las sesiones de fotos y me encargué del retoque.',
+      'En los spots de TV gestioné la preproducción junto a la productora externa, supervisé el casting, el vestuario, las actuaciones y el rodaje, y creé el bumper animado de cierre. Así pude acompañar el proceso de principio a fin y asegurar un resultado visual coherente.',
+      'En redes sociales trabajé en la preproducción y la postproducción de sesiones de foto y video internas, en rodajes exteriores para TikTok y Reels, y en contenido producido externamente, como podcasts y las piezas derivadas de cada episodio.',
+    ],
+    filas: [
+      { etiqueta: 'Spot de TV y redes', piezas: [
+        { tipo: 'video', r: 1.777, texto: 'Dirección de arte de spot de TV para marca automotriz', src: 'direccion-de-arte/spot-derco-dias-0km' },
+        { tipo: 'slides', r: 0.5625, texto: 'Detrás de cámaras del rodaje', carpeta: 'direccion-de-arte', imgs: ['rodaje-1','rodaje-2','rodaje-3'] },
+        { tipo: 'video', r: 0.5625, texto: 'Rodaje exterior para TikTok y Reels', src: 'direccion-de-arte/duelo-de-envoltorios' },
+        { tipo: 'video', r: 0.5625, texto: 'Piezas derivadas de podcast', src: 'direccion-de-arte/podcast-greener-ep10' },
+      ]},
+    ],
+  },
 };
 
 (() => {
@@ -670,7 +688,8 @@ const CONTENIDO = {
     const c = CONTENIDO[id];
     let h = `<header class="cat-head"><h1 class="cat-title">${c.titulo.replace(/\n/g, '<br>')}</h1><div class="cat-intro">${c.intro.map(p => `<p>${(c.destacados || []).reduce((t, f) => t.replace(f, `<strong>${f}</strong>`), p)}</p>`).join('')}</div></header>`;
     c.filas.forEach(f => {
-      h += `<section class="cat-row" aria-label="${f.etiqueta}"><div class="cat-pieces">`;
+      const sum = f.piezas.reduce((a, p) => a + p.r, 0), gaps = f.piezas.length - 1;
+      h += `<section class="cat-row" aria-label="${f.etiqueta}"><div class="cat-pieces" style="max-width: calc(${sum} * 32vw + ${gaps} * 1.1vw)">`;
       f.piezas.forEach((pz, k) => {
         const cls = ['piece', pz.contain ? 'contain' : '', pz.wide ? 'wide' : ''].join(' ');
         let media;
