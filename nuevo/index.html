@@ -43,6 +43,10 @@
   .social { display: flex; align-items: center; gap: 1.15vw; margin-top: 1.5vw; }
   .social a { display: block; color: var(--orange); transition: transform .2s; line-height: 0; }
   .social a:hover { transform: translateY(-2px); }
+  .lang { margin-left: auto; display: flex; align-items: center; gap: .55vw; color: var(--orange); font-size: 1.1vw; font-weight: 500; letter-spacing: .02em; line-height: 1; }
+  .lang b { font-weight: 700; }
+  .lang span { opacity: .55; cursor: default; }
+  .lang i { font-style: normal; font-weight: 300; opacity: .55; }
   .social .ico { display: block; width: 1.75vw; height: 1.75vw; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
 
   /* ---------- Carrusel circular ---------- */
@@ -304,6 +308,7 @@
     .fields { font-size: 3.4vw; margin-top: 1.2vw !important; }
     .social { gap: 3.4vw; margin-top: 3vw; }
     .social .ico { width: 5.6vw; height: 5.6vw; }
+    .lang { font-size: 3.4vw; gap: 1.6vw; }
     .card { border-radius: 3.5vw; }
     .card .tag { font-size: 2.6vw; }
     .card .big { font-size: 5vw; }
@@ -354,6 +359,8 @@
       <nav class="social" aria-label="Contacto">
         <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico" style="--i:url(../media/iconos/linkedin.png)"></span></a>
         <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail"><span class="ico" style="--i:url(../media/iconos/mail.png)"></span></a>
+        <!-- idiomas: por ahora solo visual (sin traducción) -->
+        <span class="lang" aria-label="Idioma"><b>ES</b><i>|</i><span>EN</span><i>|</i><span>CAT</span></span>
       </nav>
     </div>
   </header>
