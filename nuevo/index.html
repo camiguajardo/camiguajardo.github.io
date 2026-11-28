@@ -418,7 +418,7 @@
 const CATEGORIAS = [
   { titulo: "El director", id: "el-director", enlace: "", media: "../media/portadas/el-director.webp" },
   { titulo: "Sucia", id: "sucia", enlace: "", media: "../media/portadas/sucia.webp" },
-  { titulo: "La superviviente",                           enlace: "", media: "../media/portadas/la-superviviente.webp" },
+  { titulo: "La superviviente", id: "la-superviviente", enlace: "", media: "../media/portadas/la-superviviente.webp" },
   { titulo: "A fuego", id: "a-fuego", enlace: "", media: "../media/portadas/a-fuego.webp" },
   { titulo: "Diseño publicitario digital", id: "diseno-publicitario-digital", enlace: "", media: "../media/portadas/diseno-publicitario-digital.webp" },
   { titulo: "Diseño publicitario impreso", id: "diseno-publicitario-impreso", enlace: "", media: "../media/portadas/diseno-publicitario-impreso.webp" },
@@ -767,6 +767,30 @@ const CONTENIDO = {
         ],
       ]},
     ],
+  },
+
+  'la-superviviente': {
+    portada: '../media/portadas/la-superviviente.webp',
+    titulo: 'La Superviviente',
+    logo: '../media/categorias/la-superviviente/logo-la-superviviente.webp',
+    intro: [
+      'Grafismos para postproducción y diseño de material promocional para la película La Superviviente, documental dirigido por Kike Maíllo y producido por Filmin, Sábado Time, 3Cat y Borsalino.',
+    ],
+    nota: 'Póster y Title Treatment creados por Wildpony.',
+    destacados: ['Grafismos para postproducción y diseño de material promocional'],
+    filas: [
+      { etiqueta: 'Cartelas', piezas: [
+        { tipo: 'video', r: 2.008, texto: 'Diseño y animación de cartelas iniciales', src: 'la-superviviente/cartelas-iniciales' },
+      ]},
+      { etiqueta: 'Chyron animado', piezas: [
+        { tipo: 'video', r: 2.008, texto: 'Animación de rótulos para montaje en postproducción', src: 'la-superviviente/chyron-animado' },
+      ]},
+      { etiqueta: 'Chyrons y posts', piezas: [
+        { tipo: 'slides', r: 1.777, texto: 'Diseño de chyrons', carpeta: 'la-superviviente', imgs: ['chyron-1','chyron-2','chyron-3'] },
+        { tipo: 'slides', r: 0.75, texto: 'Posts para redes', carpeta: 'la-superviviente', imgs: ['post-1','post-2','post-3','post-4','post-5'] },
+      ]},
+    ],
+    lateral: { texto: 'Diseño de one page para prensa', src: 'la-superviviente/onepage' },
   },
 
   'diseno-publicitario-impreso': {
