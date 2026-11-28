@@ -188,6 +188,7 @@
     overflow-y: auto; overscroll-behavior: contain;
     opacity: 0; pointer-events: none; transition: opacity .35s;
   }
+  .cat-view { transition: opacity .6s ease; }
   .cat-view.open { opacity: 1; pointer-events: auto; }
   .cat-view .cat-back { position: fixed; opacity: 0; z-index: 31; }
   .cat-view.open .cat-back { opacity: .9; pointer-events: auto; transition-delay: .2s; }
@@ -272,7 +273,7 @@
   .cat-view.claro .cat-nota { color: #6b6660; }
   .cat-view.claro .piece figcaption { color: var(--orange); }
   /* Portada que se expande al abrir */
-  .expander { position: fixed; z-index: 40; overflow: hidden; pointer-events: none;
+  .expander { position: fixed; z-index: 29; overflow: hidden; pointer-events: none;
     transition: left .75s cubic-bezier(.65,0,.35,1), top .75s cubic-bezier(.65,0,.35,1),
                 width .75s cubic-bezier(.65,0,.35,1), height .75s cubic-bezier(.65,0,.35,1), border-radius .75s; }
   .expander img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -869,9 +870,9 @@ const CONTENIDO = {
     const ex = makeExpander(CONTENIDO[id].portada, fromEl.getBoundingClientRect());
     void ex.offsetWidth;
     Object.assign(ex.style, { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px', borderRadius: '0px' });
-    setTimeout(() => ex.style.setProperty('--shade', 1), 380);     // la portada se funde a negro al llegar
-    setTimeout(() => { view.classList.add('open'); }, 760);
-    setTimeout(() => ex.remove(), 1150);
+    // la página de la ficha aparece por encima de la portada mientras esta se agranda (fundido directo)
+    setTimeout(() => { view.classList.add('open'); }, 280);
+    setTimeout(() => ex.remove(), 1300);
   };
   window.closeCategory = () => {
     if (!window.catOpen) return;
@@ -882,14 +883,13 @@ const CONTENIDO = {
     setTimeout(teardown, 400);
     if (!card) return;
     const ex = makeExpander(CONTENIDO[id].portada, { left: 0, top: 0, width: innerWidth, height: innerHeight });
-    ex.style.borderRadius = '0px'; ex.style.setProperty('--shade', 1);
+    ex.style.borderRadius = '0px';
     void ex.offsetWidth;
-    setTimeout(() => ex.style.setProperty('--shade', 0), 120);
     setTimeout(() => {
       const r = card.getBoundingClientRect();
       Object.assign(ex.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(card).borderRadius });
-    }, 250);
-    setTimeout(() => { ex.style.transition = 'opacity .3s'; ex.style.opacity = 0; }, 1000);
+    }, 60);
+    setTimeout(() => { ex.style.transition = 'opacity .3s'; ex.style.opacity = 0; }, 850);
     setTimeout(() => ex.remove(), 1350);
   };
   document.getElementById('catBack').addEventListener('click', e => { e.preventDefault(); window.closeCategory(); });
