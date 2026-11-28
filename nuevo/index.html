@@ -182,6 +182,70 @@
   }
   .cv:hover { transform: translateY(-2px); background: #a94810; }
 
+  /* ================= Vista de categoría ================= */
+  .cat-view {
+    position: fixed; inset: 0; z-index: 30; background: #000; color: #e9e5df;
+    overflow-y: auto; overscroll-behavior: contain;
+    opacity: 0; pointer-events: none; transition: opacity .35s;
+  }
+  .cat-view.open { opacity: 1; pointer-events: auto; }
+  .cat-view .cat-back { position: fixed; opacity: 0; z-index: 31; }
+  .cat-view.open .cat-back { opacity: .9; pointer-events: auto; transition-delay: .2s; }
+  .cat-view:not(.open) .cat-back { opacity: 0 !important; pointer-events: none !important; }
+  .cat-inner { width: 84vw; margin: 0 auto; padding: 14vh 0 12vh; }
+  .cat-inner > * { opacity: 0; transform: translateY(2.5vh); transition: opacity .6s, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .cat-view.open .cat-inner > * { opacity: 1; transform: none; }
+  .cat-view.open .cat-inner > :nth-child(2) { transition-delay: .1s; }
+  .cat-view.open .cat-inner > :nth-child(n+3) { transition-delay: .2s; }
+  .cat-title {
+    margin: 0; color: var(--orange); font-weight: 800; font-size: 5.2vw;
+    line-height: .88; letter-spacing: -0.06em; text-transform: lowercase;
+  }
+  .cat-intro {
+    columns: 2; column-gap: 2.4vw; margin: 3vw 0 0; max-width: 72vw;
+    font-size: 1.04vw; line-height: 1.45; color: #cdc8c1; text-align: justify;
+  }
+  .cat-intro p { margin: 0 0 1em; }
+  .cat-row { margin-top: 5vw; }
+  .cat-row h3 { margin: 0 0 1vw; font-size: 1vw; font-weight: 600; color: var(--orange); letter-spacing: -0.01em; }
+  .cat-pieces { display: flex; gap: 1.1vw; align-items: flex-start; }
+  .piece { flex: var(--r) 1 0; min-width: 0; margin: 0; }
+  .piece .media {
+    position: relative; aspect-ratio: var(--r); border-radius: .7vw; overflow: hidden;
+    background: #111; cursor: zoom-in; transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .piece .media:hover { transform: scale(1.015); }
+  .piece.contain .media { background: #0d0d0d; }
+  .piece video, .piece img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .piece.contain img { object-fit: contain; padding: 6%; }
+  .piece .slides img { opacity: 0; transition: opacity .9s; }
+  .piece .slides img.on { opacity: 1; }
+  .dots { position: absolute; left: 0; right: 0; bottom: .7vw; display: flex; gap: .35vw; justify-content: center; pointer-events: none; }
+  .dots i { width: .38vw; height: .38vw; min-width: 5px; min-height: 5px; border-radius: 50%; background: rgba(255,255,255,.45); transition: background .3s; }
+  .dots i.on { background: #fff; }
+  .piece figcaption {
+    margin-top: .65vw; font-size: .84vw; line-height: 1.3; color: #8f8a83;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  /* Portada que se expande al abrir */
+  .expander { position: fixed; z-index: 40; overflow: hidden; pointer-events: none;
+    transition: left .75s cubic-bezier(.65,0,.35,1), top .75s cubic-bezier(.65,0,.35,1),
+                width .75s cubic-bezier(.65,0,.35,1), height .75s cubic-bezier(.65,0,.35,1), border-radius .75s; }
+  .expander img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .expander::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--shade, 0); transition: opacity .45s; }
+  /* Visor ampliado */
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.94); display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lb-stage { max-width: 84vw; max-height: 84vh; display: flex; }
+  .lb-stage img, .lb-stage video { max-width: 84vw; max-height: 84vh; display: block; border-radius: .5vw; }
+  .lb-cap { position: absolute; bottom: 3vh; left: 0; right: 0; text-align: center; margin: 0; color: #aaa49c; font-size: max(13px, .9vw); }
+  .lb-close, .lb-nav { position: absolute; background: none; border: 0; color: #e9e5df; cursor: pointer; font: 300 max(28px, 2.4vw)/1 var(--font); padding: 1vw; opacity: .8; }
+  .lb-close:hover, .lb-nav:hover { opacity: 1; color: var(--orange); }
+  .lb-close { top: 2vh; right: 2.5vw; }
+  .lb-prev { left: 2vw; } .lb-next { right: 2vw; }
+  .lightbox.single .lb-nav { display: none; }
+
   /* ---------- Móvil ---------- */
   @media (max-aspect-ratio: 1/1) {
     .head { flex-direction: column; align-items: center; top: 6vh; gap: 3vw; text-align: left; }
@@ -202,6 +266,17 @@
     .back { left: 5vw; top: 2.5vh; width: 9vw; }
     .about-view { left: 7vw; right: 7vw; top: 48vh; top: 48dvh; bottom: 0; overflow-y: auto; padding-bottom: 6vh; }
     .about-head h1 img { width: 58vw; }
+    .cat-inner { width: 88vw; padding-top: 10vh; }
+    .cat-title { font-size: 11vw; }
+    .cat-intro { columns: 1; font-size: 3.8vw; max-width: none; margin-top: 6vw; text-align: left; }
+    .cat-row { margin-top: 10vw; }
+    .cat-row h3 { font-size: 3.6vw; margin-bottom: 3vw; }
+    .cat-pieces { flex-wrap: wrap; gap: 3vw; }
+    .piece { flex: 0 0 calc(50% - 1.5vw); }
+    .piece.wide, .piece:has(.slides) { flex-basis: 100%; }
+    .piece .media { border-radius: 2vw; }
+    .piece figcaption { font-size: 3vw; white-space: normal; margin-top: 1.5vw; }
+    .dots i { width: 6px; height: 6px; }
     .about-head .social { margin-bottom: 1.5vw; }
     .about-body { columns: 1; font-size: 3.9vw; margin-top: 4vw; }
     .about-foot { flex-direction: column; align-items: flex-start; gap: 4vw; padding-top: 5vw; }
@@ -272,6 +347,20 @@
     </footer>
   </section>
 
+  <!-- ===== Vista de categoría (se rellena desde CONTENIDO) ===== -->
+  <section class="cat-view" id="catView" aria-hidden="true">
+    <a class="back cat-back" id="catBack" href="./" aria-label="Volver">
+      <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M39 8H1.5M8 1.5 1.5 8 8 14.5"/></svg>
+    </a>
+    <div class="cat-inner" id="catInner"></div>
+  </section>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Cerrar">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <div class="lb-stage" id="lbStage"></div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente">›</button>
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
 </main>
 
 <script>
@@ -282,7 +371,7 @@ const CATEGORIAS = [
   { titulo: "Sucia",                                      enlace: "", media: "../media/portadas/sucia.webp" },
   { titulo: "La superviviente",                           enlace: "", media: "../media/portadas/la-superviviente.webp" },
   { titulo: "A fuego",                                    enlace: "", media: "../media/portadas/a-fuego.webp" },
-  { titulo: "Diseño publicitario digital",                enlace: "", media: "../media/portadas/diseno-publicitario-digital.webp" },
+  { titulo: "Diseño publicitario digital", id: "diseno-publicitario-digital", enlace: "", media: "../media/portadas/diseno-publicitario-digital.webp" },
   { titulo: "Diseño publicitario impreso",                enlace: "", media: "../media/portadas/diseno-publicitario-impreso.webp" },
   { titulo: "Dirección de arte y producción de contenido", enlace: "", media: "../media/portadas/direccion-de-arte.webp" },
 ];
@@ -298,7 +387,8 @@ const cards = [];
 for (let i = 0; i < N; i++) {
   const c = CATEGORIAS[i % CATEGORIAS.length];
   const a = document.createElement('a');
-  a.className = 'card'; a.href = c.enlace || '#'; a.draggable = false;
+  a.className = 'card'; a.href = c.id ? '#' + c.id : (c.enlace || '#'); a.draggable = false;
+  if (c.id) a.dataset.cat = c.id;
   if (i >= CATEGORIAS.length) a.tabIndex = -1;
   const isVideo = /\.mp4$/i.test(c.media);
   a.innerHTML = (isVideo
@@ -351,7 +441,7 @@ function edgeScroll(dt) {
   const zone = W * 0.12, band = cardH * 1.1;
   const cy = ring.getBoundingClientRect().top;
   let v = 0;
-  if (!dragging && !window.aboutOpen && px >= 0 && Math.abs(py - cy) < band) {
+  if (!dragging && !window.aboutOpen && !window.catOpen && px >= 0 && Math.abs(py - cy) < band) {
     if (px < zone) v = (1 - px / zone);
     else if (px > W - zone) v = -(1 - (W - px) / zone);
   }
@@ -368,7 +458,7 @@ function tick() {
 
 /* Scroll (rueda o trackpad, vertical u horizontal) */
 addEventListener('wheel', e => {
-  if (window.aboutOpen) return;
+  if (window.aboutOpen || window.catOpen) return;
   e.preventDefault();
   const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
   target -= delta * 0.06;
@@ -395,11 +485,9 @@ stage.addEventListener('pointerup', e => {
   const wasClick = moved < 6;
   endDrag();
   if (wasClick) {  // al soltar sin arrastrar, abrimos la tarjeta que esté debajo
-    stage.style.pointerEvents = 'none';
     const el = document.elementFromPoint(e.clientX, e.clientY);
-    stage.style.pointerEvents = '';
     const card = el && el.closest('.card');
-    if (card && card.getAttribute('href') !== '#') location.href = card.href;   // por ahora no llevan a nada
+    if (card && card.dataset.cat && window.openCategory) window.openCategory(card.dataset.cat, card);   // las demás aún no llevan a nada
   }
 });
 stage.addEventListener('pointercancel', endDrag);
@@ -407,7 +495,7 @@ ring.addEventListener('click', e => e.preventDefault());   // la navegación la 
 
 /* Teclado */
 addEventListener('keydown', e => {
-  if (window.aboutOpen) return;
+  if (window.aboutOpen || window.catOpen) return;
   if (e.key === 'ArrowRight') { target -= STEP; snap(); }
   if (e.key === 'ArrowLeft')  { target += STEP; snap(); }
 });
@@ -510,10 +598,190 @@ function closeAbout() {
 hit.addEventListener('click', () => openAbout());
 hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAbout(); } });
 doll.querySelector('.bubble').addEventListener('click', e => { e.preventDefault(); openAbout(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') closeAbout(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !window.catOpen) closeAbout(); });
 document.getElementById('back').addEventListener('click', e => { e.preventDefault(); closeAbout(); });
-addEventListener('popstate', () => { location.hash === '#sobre-mi' ? openAbout() : closeAbout(); });
+addEventListener('popstate', () => { location.hash === '#sobre-mi' ? openAbout() : closeAbout(); window.routeCategory && window.routeCategory(); });
 if (location.hash === '#sobre-mi') openAbout(true);
+</script>
+<script>
+/* ================= CONTENIDO DE CADA CATEGORÍA =================
+   tipo "video": un video (se reproduce solo, en silencio; al clicarlo se ve grande y con sonido)
+   tipo "slides": varias imágenes que van cambiando dentro del mismo recuadro
+   r = proporción ancho/alto del recuadro (1 = cuadrado, 0.5625 = vertical 9:16, 1.777 = 16:9)
+   Las piezas de una fila comparten la altura y se reparten el ancho según su proporción. */
+const M = '../media/categorias/';
+const CONTENIDO = {
+  'diseno-publicitario-digital': {
+    portada: '../media/portadas/diseno-publicitario-digital.webp',
+    titulo: 'Diseño publicitario digital',
+    intro: [
+      'He creado contenido digital para redes sociales, tanto orgánico como de campañas pagadas, para marcas de industrias muy distintas: desde alimentos para niños, con un tono lúdico, hasta sectores más maduros como automoción y turismo. Eso me enseñó a adaptarme y a comunicar visualmente con públicos muy diversos.',
+      'Participo en todo el proceso creativo, desde el brainstorming mensual para potenciar el engagement hasta la ejecución semanal de posts, stories, reels y otros formatos. Diseño cada pieza desde cero con diseño gráfico, ilustración, composición y retoque, y luego le doy vida con motion graphics, principalmente en After Effects, para construir narrativas visuales que refuercen la voz y la personalidad de cada marca.',
+    ],
+    filas: [
+      { etiqueta: 'Alimentación', piezas: [
+        { tipo: 'slides', r: 1, texto: 'Posts para redes de helados, galletas y snacks', carpeta: 'diseno-publicitario-digital', imgs: ['alimentacion-1','alimentacion-2','alimentacion-3','alimentacion-4','alimentacion-5'] },
+        { tipo: 'video', r: 0.5625, texto: 'Reel Sandwich League · Panrico', src: 'diseno-publicitario-digital/panrico-sandwich-league' },
+        { tipo: 'video', r: 0.5625, texto: 'Reel navideño · Chocolinas', src: 'diseno-publicitario-digital/chocolinas-navidad' },
+        { tipo: 'video', r: 0.5625, texto: 'Concurso Día del Niño · Trendy', src: 'diseno-publicitario-digital/trendy-concurso-dia-del-nino' },
+        { tipo: 'video', r: 0.6857, texto: 'Recetas para el Día de la Madre · Trendy', src: 'diseno-publicitario-digital/trendy-recetas-dia-de-la-madre' },
+      ]},
+      { etiqueta: 'Agro', piezas: [
+        { tipo: 'slides', r: 1, contain: true, texto: 'Composiciones 3D de producto · BASF', carpeta: 'diseno-publicitario-digital', imgs: ['basf-1','basf-2','basf-3'] },
+        { tipo: 'video', r: 0.5625, texto: 'Lanzamiento Folpetis 50 · Selectis', src: 'diseno-publicitario-digital/selectis-folpetis' },
+        { tipo: 'video', r: 0.5625, texto: 'Presentación de producto · Bayasant', src: 'diseno-publicitario-digital/bayasant' },
+        { tipo: 'video', r: 0.5625, texto: 'Ficha de producto animada · Dekalb', src: 'diseno-publicitario-digital/dekalb-ficha-producto' },
+      ]},
+      { etiqueta: 'Automoción, turismo y entretenimiento', piezas: [
+        { tipo: 'slides', r: 1, texto: 'Posts para redes · Derco Center', carpeta: 'diseno-publicitario-digital', imgs: ['automocion-1','automocion-2','automocion-3','automocion-4'] },
+        { tipo: 'slides', r: 1.777, wide: true, texto: 'Pantallas de campaña para agencia de viajes', carpeta: 'diseno-publicitario-digital', imgs: ['turismo-1','turismo-2','turismo-3','turismo-4','turismo-5'] },
+        { tipo: 'video', r: 0.5625, texto: 'Teaser de la serie Época', src: 'diseno-publicitario-digital/epoca-serie' },
+      ]},
+    ],
+  },
+};
+
+(() => {
+  const view = document.getElementById('catView'), inner = document.getElementById('catInner');
+  const lb = document.getElementById('lightbox'), lbStage = document.getElementById('lbStage'), lbCap = document.getElementById('lbCap');
+  let current = null, slideTimers = [], io = null;
+  window.catOpen = false;
+
+  function render(id) {
+    const c = CONTENIDO[id];
+    let h = `<h1 class="cat-title">${c.titulo}</h1><div class="cat-intro">${c.intro.map(p => `<p>${p}</p>`).join('')}</div>`;
+    c.filas.forEach(f => {
+      h += `<section class="cat-row"><h3>${f.etiqueta}</h3><div class="cat-pieces">`;
+      f.piezas.forEach((pz, k) => {
+        const cls = ['piece', pz.contain ? 'contain' : '', pz.wide ? 'wide' : ''].join(' ');
+        let media;
+        if (pz.tipo === 'video') {
+          media = `<video data-src="${M + pz.src}.mp4" poster="${M + pz.src}.webp" muted loop playsinline preload="none"></video>`;
+        } else {
+          media = `<div class="slides">${pz.imgs.map((im, i) => `<img src="${M + pz.carpeta}/${im}.webp" alt="" loading="lazy" class="${i ? '' : 'on'}">`).join('')}</div>
+                   <div class="dots">${pz.imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
+        }
+        h += `<figure class="${cls}" style="--r:${pz.r}"><div class="media" data-f="${c.filas.indexOf(f)}" data-k="${k}">${media}</div><figcaption>${pz.texto}</figcaption></figure>`;
+      });
+      h += `</div></section>`;
+    });
+    inner.innerHTML = h;
+    // Recuadros que van cambiando de imagen (desfasados entre sí)
+    inner.querySelectorAll('.slides').forEach((sl, n) => {
+      const imgs = sl.querySelectorAll('img'), dots = sl.parentElement.querySelectorAll('.dots i');
+      let i = 0;
+      const t0 = setTimeout(() => slideTimers.push(setInterval(() => {
+        imgs[i].classList.remove('on'); dots[i].classList.remove('on');
+        i = (i + 1) % imgs.length;
+        imgs[i].classList.add('on'); dots[i].classList.add('on');
+        sl.dataset.i = i;
+      }, 3200)), n * 700);
+      slideTimers.push(t0);
+    });
+    // Videos: se cargan y reproducen solo cuando se ven
+    io = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+    }), { root: view, rootMargin: '200px' });
+    inner.querySelectorAll('video').forEach(v => io.observe(v));
+    inner.querySelectorAll('.media').forEach(m => m.addEventListener('click', () => openLightbox(c, +m.dataset.f, +m.dataset.k, m)));
+  }
+  function teardown() {
+    slideTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); slideTimers = [];
+    if (io) io.disconnect(); io = null;
+    inner.querySelectorAll('video').forEach(v => v.pause());
+  }
+  function makeExpander(src, r) {
+    const ex = document.createElement('div'); ex.className = 'expander';
+    ex.innerHTML = `<img src="${src}" alt="">`;
+    Object.assign(ex.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(document.querySelector('.card')).borderRadius });
+    document.body.appendChild(ex); return ex;
+  }
+  // Tarjeta del carrusel visible más centrada para una categoría
+  function cardFor(id) {
+    let best = null, bd = 1e9;
+    document.querySelectorAll(`.card[data-cat="${id}"]`).forEach(el => {
+      if (el.style.visibility === 'hidden') return;
+      const r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - innerWidth / 2);
+      if (d < bd) { bd = d; best = el; }
+    });
+    return best;
+  }
+
+  window.openCategory = (id, fromEl, instant) => {
+    if (!CONTENIDO[id] || window.catOpen) return;
+    window.catOpen = true; current = id;
+    render(id); view.scrollTop = 0; view.setAttribute('aria-hidden', 'false');
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    if (instant || !fromEl) { view.classList.add('open'); return; }
+    const ex = makeExpander(CONTENIDO[id].portada, fromEl.getBoundingClientRect());
+    void ex.offsetWidth;
+    Object.assign(ex.style, { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px', borderRadius: '0px' });
+    setTimeout(() => ex.style.setProperty('--shade', 1), 380);     // la portada se funde a negro al llegar
+    setTimeout(() => { view.classList.add('open'); }, 760);
+    setTimeout(() => ex.remove(), 1150);
+  };
+  window.closeCategory = () => {
+    if (!window.catOpen) return;
+    window.catOpen = false; closeLightbox();
+    const id = current, card = cardFor(id);
+    view.classList.remove('open'); view.setAttribute('aria-hidden', 'true');
+    if (location.hash === '#' + id) history.pushState(null, '', location.pathname);
+    setTimeout(teardown, 400);
+    if (!card) return;
+    const ex = makeExpander(CONTENIDO[id].portada, { left: 0, top: 0, width: innerWidth, height: innerHeight });
+    ex.style.borderRadius = '0px'; ex.style.setProperty('--shade', 1);
+    void ex.offsetWidth;
+    setTimeout(() => ex.style.setProperty('--shade', 0), 120);
+    setTimeout(() => {
+      const r = card.getBoundingClientRect();
+      Object.assign(ex.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(card).borderRadius });
+    }, 250);
+    setTimeout(() => { ex.style.transition = 'opacity .3s'; ex.style.opacity = 0; }, 1000);
+    setTimeout(() => ex.remove(), 1350);
+  };
+  document.getElementById('catBack').addEventListener('click', e => { e.preventDefault(); window.closeCategory(); });
+
+  /* ---------- Visor ampliado ---------- */
+  let lbItems = [], lbI = 0;
+  function openLightbox(c, f, k, mediaEl) {
+    const pz = c.filas[f].piezas[k];
+    if (pz.tipo === 'video') { lbItems = [{ v: M + pz.src + '.mp4', cap: pz.texto }]; lbI = 0; }
+    else { lbItems = pz.imgs.map(im => ({ i: `${M + pz.carpeta}/${im}.webp`, cap: pz.texto })); lbI = +(mediaEl.querySelector('.slides').dataset.i || 0); }
+    lb.classList.toggle('single', lbItems.length < 2);
+    showLb(); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+    inner.querySelectorAll('video').forEach(v => v.pause());
+  }
+  function showLb() {
+    const it = lbItems[lbI];
+    lbStage.innerHTML = it.v ? `<video src="${it.v}" controls autoplay playsinline></video>` : `<img src="${it.i}" alt="">`;
+    lbCap.textContent = it.cap + (lbItems.length > 1 ? `  ·  ${lbI + 1}/${lbItems.length}` : '');
+  }
+  function closeLightbox() {
+    if (!lb.classList.contains('open')) return;
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+    setTimeout(() => { lbStage.innerHTML = ''; }, 300);
+    if (io) inner.querySelectorAll('video').forEach(v => { io.unobserve(v); io.observe(v); });
+  }
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+  document.getElementById('lbPrev').addEventListener('click', () => { lbI = (lbI - 1 + lbItems.length) % lbItems.length; showLb(); });
+  document.getElementById('lbNext').addEventListener('click', () => { lbI = (lbI + 1) % lbItems.length; showLb(); });
+  addEventListener('keydown', e => {
+    if (lb.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight' && lbItems.length > 1) { lbI = (lbI + 1) % lbItems.length; showLb(); }
+      if (e.key === 'ArrowLeft' && lbItems.length > 1) { lbI = (lbI - 1 + lbItems.length) % lbItems.length; showLb(); }
+    } else if (e.key === 'Escape' && window.catOpen) window.closeCategory();
+  });
+
+  window.routeCategory = () => {
+    const id = location.hash.slice(1);
+    if (CONTENIDO[id]) window.openCategory(id, cardFor(id), !cardFor(id));
+    else if (window.catOpen) window.closeCategory();
+  };
+  if (CONTENIDO[location.hash.slice(1)]) window.openCategory(location.hash.slice(1), null, true);
+})();
 </script>
 <script type="importmap">
 {"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}
