@@ -197,17 +197,18 @@
   .cat-view.open .cat-inner > * { opacity: 1; transform: none; }
   .cat-view.open .cat-inner > :nth-child(2) { transition-delay: .1s; }
   .cat-view.open .cat-inner > :nth-child(n+3) { transition-delay: .2s; }
+  .cat-head { display: flex; align-items: flex-start; gap: 4vw; }
   .cat-title {
-    margin: 0; color: var(--orange); font-weight: 800; font-size: 5.2vw;
+    margin: 0; color: #fff; font-weight: 800; font-size: 4.6vw; flex: none;
     line-height: .88; letter-spacing: -0.06em; text-transform: lowercase;
   }
   .cat-intro {
-    columns: 2; column-gap: 2.4vw; margin: 3vw 0 0; max-width: 72vw;
+    columns: 2; column-gap: 2.2vw; margin: .3vw 0 0; flex: 1;
     font-size: 1.04vw; line-height: 1.45; color: #cdc8c1; text-align: justify;
   }
   .cat-intro p { margin: 0 0 1em; }
-  .cat-row { margin-top: 5vw; }
-  .cat-row h3 { margin: 0 0 1vw; font-size: 1vw; font-weight: 600; color: var(--orange); letter-spacing: -0.01em; }
+  .cat-row { margin-top: 1.4vw; }
+  .cat-row:first-of-type { margin-top: 5vw; }
   .cat-pieces { display: flex; gap: 1.1vw; align-items: flex-start; }
   .piece { flex: var(--r) 1 0; min-width: 0; margin: 0; }
   .piece .media {
@@ -215,7 +216,7 @@
     background: #111; cursor: zoom-in; transition: transform .35s cubic-bezier(.2,.8,.2,1);
   }
   .piece .media:hover { transform: scale(1.015); }
-  .piece.contain .media { background: #0d0d0d; }
+  .piece.contain .media { background: #fff; }
   .piece video, .piece img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .piece.contain img { object-fit: contain; padding: 6%; }
   .piece .slides img { opacity: 0; transition: opacity .9s; }
@@ -268,9 +269,10 @@
     .about-head h1 img { width: 58vw; }
     .cat-inner { width: 88vw; padding-top: 10vh; }
     .cat-title { font-size: 11vw; }
-    .cat-intro { columns: 1; font-size: 3.8vw; max-width: none; margin-top: 6vw; text-align: left; }
-    .cat-row { margin-top: 10vw; }
-    .cat-row h3 { font-size: 3.6vw; margin-bottom: 3vw; }
+    .cat-head { flex-direction: column; gap: 6vw; }
+    .cat-intro { columns: 1; font-size: 3.8vw; margin-top: 0; text-align: left; }
+    .cat-row { margin-top: 3vw; }
+    .cat-row:first-of-type { margin-top: 10vw; }
     .cat-pieces { flex-wrap: wrap; gap: 3vw; }
     .piece { flex: 0 0 calc(50% - 1.5vw); }
     .piece.wide, .piece:has(.slides) { flex-basis: 100%; }
@@ -613,7 +615,7 @@ const M = '../media/categorias/';
 const CONTENIDO = {
   'diseno-publicitario-digital': {
     portada: '../media/portadas/diseno-publicitario-digital.webp',
-    titulo: 'Diseño publicitario digital',
+    titulo: 'Diseño\npublicitario\ndigital',   // \n = salto de línea
     intro: [
       'He creado contenido digital para redes sociales, tanto orgánico como de campañas pagadas, para marcas de industrias muy distintas: desde alimentos para niños, con un tono lúdico, hasta sectores más maduros como automoción y turismo. Eso me enseñó a adaptarme y a comunicar visualmente con públicos muy diversos.',
       'Participo en todo el proceso creativo, desde el brainstorming mensual para potenciar el engagement hasta la ejecución semanal de posts, stories, reels y otros formatos. Diseño cada pieza desde cero con diseño gráfico, ilustración, composición y retoque, y luego le doy vida con motion graphics, principalmente en After Effects, para construir narrativas visuales que refuercen la voz y la personalidad de cada marca.',
@@ -632,10 +634,9 @@ const CONTENIDO = {
         { tipo: 'video', r: 0.5625, texto: 'Presentación de producto · Bayasant', src: 'diseno-publicitario-digital/bayasant' },
         { tipo: 'video', r: 0.5625, texto: 'Ficha de producto animada · Dekalb', src: 'diseno-publicitario-digital/dekalb-ficha-producto' },
       ]},
-      { etiqueta: 'Automoción, turismo y entretenimiento', piezas: [
+      { etiqueta: 'Automoción y turismo', piezas: [
         { tipo: 'slides', r: 1, texto: 'Posts para redes · Derco Center', carpeta: 'diseno-publicitario-digital', imgs: ['automocion-1','automocion-2','automocion-3','automocion-4'] },
         { tipo: 'slides', r: 1.777, wide: true, texto: 'Pantallas de campaña para agencia de viajes', carpeta: 'diseno-publicitario-digital', imgs: ['turismo-1','turismo-2','turismo-3','turismo-4','turismo-5'] },
-        { tipo: 'video', r: 0.5625, texto: 'Teaser de la serie Época', src: 'diseno-publicitario-digital/epoca-serie' },
       ]},
     ],
   },
@@ -649,9 +650,9 @@ const CONTENIDO = {
 
   function render(id) {
     const c = CONTENIDO[id];
-    let h = `<h1 class="cat-title">${c.titulo}</h1><div class="cat-intro">${c.intro.map(p => `<p>${p}</p>`).join('')}</div>`;
+    let h = `<header class="cat-head"><h1 class="cat-title">${c.titulo.replace(/\n/g, '<br>')}</h1><div class="cat-intro">${c.intro.map(p => `<p>${p}</p>`).join('')}</div></header>`;
     c.filas.forEach(f => {
-      h += `<section class="cat-row"><h3>${f.etiqueta}</h3><div class="cat-pieces">`;
+      h += `<section class="cat-row" aria-label="${f.etiqueta}"><div class="cat-pieces">`;
       f.piezas.forEach((pz, k) => {
         const cls = ['piece', pz.contain ? 'contain' : '', pz.wide ? 'wide' : ''].join(' ');
         let media;
