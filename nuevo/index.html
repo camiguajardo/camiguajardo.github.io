@@ -208,6 +208,9 @@
   }
   .cat-intro p { margin: 0 0 1em; }
   .cat-intro.single { columns: 1; max-width: 34vw; margin-left: auto; text-align: right; }
+  /* películas: logo y texto juntos, el conjunto centrado y el texto alineado a la izquierda */
+  .cat-head.peli { justify-content: center; align-items: center; gap: 3vw; }
+  .cat-head.peli .cat-intro.single { margin-left: 0; flex: 0 1 34vw; text-align: left; }
   .cat-nota { font-size: .82vw; color: #8f8a83; }
   .cat-logo { line-height: 0; }
   .cat-logo img { width: 30vw; height: auto; display: block; }
@@ -684,7 +687,7 @@ const CONTENIDO = {
     // Dos columnas: a la izquierda las filas, a la derecha `lateral` (imagen larga completa, sin animación)
     filas: [
       { etiqueta: 'Créditos iniciales', piezas: [
-        { tipo: 'video', r: 1.777, texto: 'Diseño y animación de cartelas y créditos iniciales', src: 'el-director/creditos-iniciales' },
+        { tipo: 'video', r: 1.777, texto: 'Diseño y animación de cartelas iniciales', src: 'el-director/creditos-iniciales' },
       ]},
       { etiqueta: 'Grafismo', piezas: [
         { tipo: 'video', r: 1.777, texto: 'Grafismo de pantalla de móvil para montaje en postproducción', src: 'el-director/grafismo-pantalla' },
@@ -694,7 +697,7 @@ const CONTENIDO = {
         { tipo: 'slides', r: 0.56, texto: 'Newsletter promocional', carpeta: 'el-director', imgs: ['newsletter'] },
       ]},
     ],
-    lateral: { texto: 'Diseño y animación de créditos finales', src: 'el-director/creditos-finales' },
+    lateral: { texto: 'Diseño de créditos finales', src: 'el-director/creditos-finales' },
   },
 
   'diseno-publicitario-impreso': {
@@ -751,7 +754,7 @@ const CONTENIDO = {
   function render(id) {
     const c = CONTENIDO[id];
     const tituloHtml = c.logo ? `<h1 class="cat-title cat-logo"><img src="${c.logo}" alt="${c.titulo}"></h1>` : `<h1 class="cat-title">${c.titulo.replace(/\n/g, '<br>')}</h1>`;
-    let h = `<header class="cat-head">${tituloHtml}<div class="cat-intro${c.intro.length < 2 ? ' single' : ''}">${c.intro.map(p => `<p>${(c.destacados || []).reduce((t, f) => t.replace(f, `<strong>${f}</strong>`), p)}</p>`).join('')}${c.nota ? `<p class="cat-nota">${c.nota}</p>` : ''}</div></header>`;
+    let h = `<header class="cat-head${c.logo ? ' peli' : ''}">${tituloHtml}<div class="cat-intro${c.intro.length < 2 ? ' single' : ''}">${c.intro.map(p => `<p>${(c.destacados || []).reduce((t, f) => t.replace(f, `<strong>${f}</strong>`), p)}</p>`).join('')}${c.nota ? `<p class="cat-nota">${c.nota}</p>` : ''}</div></header>`;
     c.filas.forEach(f => {
       const sum = f.piezas.reduce((a, p) => a + p.r, 0), gaps = f.piezas.length - 1;
       h += `<section class="cat-row" aria-label="${f.etiqueta}"><div class="cat-pieces" style="max-width: calc(${sum} * 36vw + ${gaps} * 1.1vw)">`;
