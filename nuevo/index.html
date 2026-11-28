@@ -35,6 +35,7 @@
     z-index: 3; pointer-events: none;
   }
   .head > * { pointer-events: auto; }
+  .head picture { display: block; }
   .logo { width: 28.5vw; height: auto; display: block; margin-left: -6vw; }
   .about { padding-top: .2vw; }
   .about p { margin: 0; }
@@ -59,7 +60,7 @@
   .ring { position: absolute; left: 50%; top: 49%; transform-style: preserve-3d; width: 0; height: 0; }
   .card {
     position: absolute; left: 0; top: 0;
-    border-radius: 1.6vw; overflow: hidden; background: #000;
+    border-radius: 1vw; overflow: hidden; background: #000;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
     display: block; text-decoration: none; color: #fff;
     user-select: none; -webkit-user-drag: none;
@@ -312,16 +313,18 @@
     .social { gap: 3.6vw; margin-top: 3.4vw; }
     .social .ico { width: 7vw; height: 7vw; }
     .lang { font-size: 4.1vw; gap: 1.8vw; }
-    .card { border-radius: 3.5vw; }
+    .card { border-radius: 2.2vw; }
     .card .tag { font-size: 2.6vw; }
     .card .big { font-size: 5vw; }
-    .ring { top: 61%; }
+    .ring { top: 64%; }
     .doll { top: 74vh; height: 32vh; --dh: -9.84vh; }
     :root { --zs: 1; --zx: 0vw; --zy: -70vh; }   /* en móvil la cámara sube sin acercarse */
     .about-mode .doll { transform: translate(var(--dh), -70vh) scale(1); }
     .about-mode.settled .doll { left: 50%; top: 4vh; height: 32vh; --dh: -9.84vh; }
     .back { left: 5vw; top: 2.5vh; width: 9vw; }
-    .about-view { left: 7vw; right: 7vw; top: 45vh; top: 45dvh; bottom: 0; overflow-y: auto; padding-bottom: 6vh; }
+    .about-view { left: 7vw; right: 7vw; top: 37vh; top: 37dvh; bottom: 0; overflow-y: auto; padding: 8vh 0 6vh;
+      /* el texto se desvanece suave arriba al hacer scroll */
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8vh); mask-image: linear-gradient(to bottom, transparent 0, #000 8vh); }
     .about-head h1 img { width: 58vw; }
     .cat-inner { width: 88vw; padding-top: 10vh; }
     .cat-title { font-size: 11vw; }
@@ -355,7 +358,7 @@
 
   <div class="world" id="world">
   <header class="head">
-    <img class="logo" src="../media/logo-cami-guajardo.webp" alt="Cami Guajardo" width="1169" height="527">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="../media/logo-cami-guajardo-movil.webp"><img class="logo" src="../media/logo-cami-guajardo.webp" alt="Cami Guajardo" width="1169" height="527"></picture>
     <div class="about">
       <p class="roles">Diseño gráfico, dirección<br class="d"> de arte,<br class="m"> edición de video<br class="d"> y motion graphics</p>
       <p class="fields">en cine, audiovisual y publicidad</p>
@@ -475,7 +478,7 @@ function layout() {
   SHIFT = 0.4 * R;
   ring.style.perspective = '';
   stage.style.perspective = P + 'px';
-  stage.style.perspectiveOrigin = `50% ${portrait ? 61 : 49}%`;
+  stage.style.perspectiveOrigin = `50% ${portrait ? 64 : 49}%`;
   cards.forEach(c => { c.style.width = cardW + 'px'; c.style.height = cardH + 'px';
                        c.style.marginLeft = -cardW / 2 + 'px'; c.style.marginTop = -cardH / 2 + 'px'; });
   render();
