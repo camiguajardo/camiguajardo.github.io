@@ -318,7 +318,7 @@
     .cat-inner { width: 88vw; padding-top: 10vh; }
     .cat-title { font-size: 11vw; }
     .cat-head { flex-direction: column; gap: 6vw; }
-    .cat-logo img { width: 70vw; }
+    .cat-logo img { width: 70vw !important; margin-top: 0 !important; }
     .cat-split { flex-direction: column; gap: 3vw; margin-top: 10vw; }
     .cat-left { position: static; flex-basis: auto; width: 100%; }
     .cat-intro.single { text-align: left; }
@@ -773,6 +773,8 @@ const CONTENIDO = {
     portada: '../media/portadas/la-superviviente.webp',
     titulo: 'La Superviviente',
     logo: '../media/categorias/la-superviviente/logo-la-superviviente.webp',
+    // la E final del logo mide lo mismo que el bloque de texto y empieza a su altura
+    logoCss: 'width:27.8vw;margin-top:-1.23vw',
     intro: [
       'Grafismos para postproducción y diseño de material promocional para la película La Superviviente, documental dirigido por Kike Maíllo y producido por Filmin, Sábado Time, 3Cat y Borsalino.',
     ],
@@ -783,10 +785,10 @@ const CONTENIDO = {
         { tipo: 'video', r: 2.008, texto: 'Diseño y animación de cartelas iniciales', src: 'la-superviviente/cartelas-iniciales' },
       ]},
       { etiqueta: 'Chyron animado', piezas: [
-        { tipo: 'video', r: 2.008, texto: 'Animación de rótulos para montaje en postproducción', src: 'la-superviviente/chyron-animado' },
+        { tipo: 'video', r: 2.008, texto: 'Animación de chyrons para montaje en postproducción', src: 'la-superviviente/chyron-animado' },
       ]},
       { etiqueta: 'Chyrons y posts', piezas: [
-        { tipo: 'slides', r: 1.777, texto: 'Diseño de chyrons', carpeta: 'la-superviviente', imgs: ['chyron-1','chyron-2','chyron-3'] },
+        { tipo: 'slides', r: 1.777, texto: 'Diseño de chyrons para montaje en postproducción', carpeta: 'la-superviviente', imgs: ['chyron-1','chyron-2','chyron-3'] },
         { tipo: 'slides', r: 0.75, texto: 'Posts para redes', carpeta: 'la-superviviente', imgs: ['post-1','post-2','post-3','post-4','post-5'] },
       ]},
     ],
@@ -846,8 +848,8 @@ const CONTENIDO = {
 
   function render(id) {
     const c = CONTENIDO[id];
-    const tituloHtml = c.logo ? `<h1 class="cat-title cat-logo"><img src="${c.logo}" alt="${c.titulo}"></h1>` : `<h1 class="cat-title">${c.titulo.replace(/\n/g, '<br>')}</h1>`;
-    let h = `<header class="cat-head${c.logo ? ' peli' : ''}">${tituloHtml}<div class="cat-intro${c.intro.length < 2 ? ' single' : ''}">${c.intro.map(p => `<p>${(c.destacados || []).reduce((t, f) => t.replace(f, `<strong>${f}</strong>`), p)}</p>`).join('')}${c.nota ? `<p class="cat-nota">${c.nota}</p>` : ''}</div></header>`;
+    const tituloHtml = c.logo ? `<h1 class="cat-title cat-logo"><img src="${c.logo}" alt="${c.titulo}"${c.logoCss ? ` style="${c.logoCss}"` : ''}></h1>` : `<h1 class="cat-title">${c.titulo.replace(/\n/g, '<br>')}</h1>`;
+    let h = `<header class="cat-head${c.logo ? ' peli' : ''}"${c.logoCss ? ' style="align-items:flex-start"' : ''}>${tituloHtml}<div class="cat-intro${c.intro.length < 2 ? ' single' : ''}">${c.intro.map(p => `<p>${(c.destacados || []).reduce((t, f) => t.replace(f, `<strong>${f}</strong>`), p)}</p>`).join('')}${c.nota ? `<p class="cat-nota">${c.nota}</p>` : ''}</div></header>`;
     const planas = [];   // todas las piezas en orden, para el visor
     const piezaHtml = pz => {
       const cls = ['piece', pz.contain ? 'contain' : '', pz.wide ? 'wide' : ''].join(' ');
