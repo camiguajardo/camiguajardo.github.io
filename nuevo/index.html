@@ -38,6 +38,7 @@
   .logo { width: 28.5vw; height: auto; display: block; margin-left: -6vw; }
   .about { padding-top: .2vw; }
   .about p { margin: 0; }
+  .roles br.m { display: none; }
   .roles { color: var(--orange); font-size: 1.75vw; line-height: 1.08; font-weight: 500; }
   .fields { font-size: 1.32vw; margin-top: .55vw !important; font-weight: 500; }
   .social { display: flex; align-items: center; gap: 1.15vw; margin-top: 1.5vw; }
@@ -301,28 +302,32 @@
 
   /* ---------- Móvil ---------- */
   @media (max-aspect-ratio: 1/1) {
-    .head { flex-direction: column; align-items: center; top: 6vh; gap: 3vw; text-align: left; }
-    .logo { width: 62vw; margin-left: 0; }
-    .about { width: 62vw; }
-    .roles { font-size: 4.3vw; }
-    .fields { font-size: 3.4vw; margin-top: 1.2vw !important; }
-    .social { gap: 3.4vw; margin-top: 3vw; }
-    .social .ico { width: 5.6vw; height: 5.6vw; }
-    .lang { font-size: 3.4vw; gap: 1.6vw; }
+    .head { flex-direction: column; align-items: center; top: 5vh; top: 5svh; gap: 3.5vw; text-align: left; }
+    .logo { width: 80vw; margin-left: 0; }
+    .about { width: 80vw; padding-top: 0; }
+    .roles { font-size: 4.9vw; line-height: 1.12; }
+    .roles br.d { display: none; }
+    .roles br.m { display: inline; }
+    .fields { font-size: 4.1vw; margin-top: 1.4vw !important; }
+    .social { gap: 3.6vw; margin-top: 3.4vw; }
+    .social .ico { width: 7vw; height: 7vw; }
+    .lang { font-size: 4.1vw; gap: 1.8vw; }
     .card { border-radius: 3.5vw; }
     .card .tag { font-size: 2.6vw; }
     .card .big { font-size: 5vw; }
-    .ring { top: 55%; }
-    .doll { top: 66vh; height: 42vh; --dh: -12.915vh; }
-    :root { --zs: 1; --zx: 0vw; --zy: -62vh; }   /* en móvil la cámara sube sin acercarse */
-    .about-mode .doll { transform: translate(var(--dh), -62vh) scale(1); }
-    .about-mode.settled .doll { left: 50%; top: 4vh; height: 42vh; --dh: -12.915vh; }
+    .ring { top: 61%; }
+    .doll { top: 74vh; height: 32vh; --dh: -9.84vh; }
+    :root { --zs: 1; --zx: 0vw; --zy: -70vh; }   /* en móvil la cámara sube sin acercarse */
+    .about-mode .doll { transform: translate(var(--dh), -70vh) scale(1); }
+    .about-mode.settled .doll { left: 50%; top: 4vh; height: 32vh; --dh: -9.84vh; }
     .back { left: 5vw; top: 2.5vh; width: 9vw; }
-    .about-view { left: 7vw; right: 7vw; top: 48vh; top: 48dvh; bottom: 0; overflow-y: auto; padding-bottom: 6vh; }
+    .about-view { left: 7vw; right: 7vw; top: 45vh; top: 45dvh; bottom: 0; overflow-y: auto; padding-bottom: 6vh; }
     .about-head h1 img { width: 58vw; }
     .cat-inner { width: 88vw; padding-top: 10vh; }
     .cat-title { font-size: 11vw; }
     .cat-head { flex-direction: column; gap: 6vw; }
+    .cat-head.peli { align-items: center !important; text-align: center; }
+    .cat-head.peli .cat-intro.single { text-align: center; flex: none; }
     .cat-logo img { width: 70vw !important; margin-top: 0 !important; }
     .cat-split { flex-direction: column; gap: 3vw; margin-top: 10vw; }
     .cat-left { position: static; flex-basis: auto; width: 100%; }
@@ -332,9 +337,7 @@
     .cat-intro { columns: 1; font-size: 3.8vw; margin-top: 0; text-align: left; }
     .cat-row { margin-top: 3vw; }
     .cat-row:first-of-type { margin-top: 10vw; }
-    .cat-pieces { flex-wrap: wrap; gap: 3vw; max-width: none !important; }
-    .piece { flex: 0 0 calc(50% - 1.5vw); }
-    .piece.wide, .piece:has(.slides) { flex-basis: 100%; }
+    .cat-pieces { gap: 3vw; max-width: none !important; }   /* una pieza debajo de otra; verticales de a dos */
     .piece .media { border-radius: 2vw; }
     .piece figcaption { font-size: 3vw; margin-top: 1.5vw; }
     .sl-arrow::before { width: 2.4vw; height: 2.4vw; }
@@ -354,7 +357,7 @@
   <header class="head">
     <img class="logo" src="../media/logo-cami-guajardo.webp" alt="Cami Guajardo" width="1169" height="527">
     <div class="about">
-      <p class="roles">Diseño gráfico, dirección<br>de arte, edición de video<br>y motion graphics</p>
+      <p class="roles">Diseño gráfico, dirección<br class="d"> de arte,<br class="m"> edición de video<br class="d"> y motion graphics</p>
       <p class="fields">en cine, audiovisual y publicidad</p>
       <nav class="social" aria-label="Contacto">
         <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico" style="--i:url(../media/iconos/linkedin.png)"></span></a>
@@ -423,18 +426,19 @@
 /* ===== Categorías: portada, título y enlace =====
    Para cambiar una portada, cambia "media" (imagen .webp o video .mp4). */
 const CATEGORIAS = [
-  { titulo: "El director", id: "el-director", enlace: "", media: "../media/portadas/el-director.webp" },
-  { titulo: "Sucia", id: "sucia", enlace: "", media: "../media/portadas/sucia.webp" },
-  { titulo: "La superviviente", id: "la-superviviente", enlace: "", media: "../media/portadas/la-superviviente.webp" },
-  { titulo: "A fuego", id: "a-fuego", enlace: "", media: "../media/portadas/a-fuego.webp" },
-  { titulo: "Diseño publicitario digital", id: "diseno-publicitario-digital", enlace: "", media: "../media/portadas/diseno-publicitario-digital.webp" },
-  { titulo: "Diseño publicitario impreso", id: "diseno-publicitario-impreso", enlace: "", media: "../media/portadas/diseno-publicitario-impreso.webp" },
-  { titulo: "Dirección de arte y producción de contenido", id: "direccion-de-arte", enlace: "", media: "../media/portadas/direccion-de-arte.webp" },
+  { titulo: "El director", id: "el-director", enlace: "", media: "../media/portadas/el-director.webp", movil: "../media/portadas/movil/el-director.webp" },
+  { titulo: "Sucia", id: "sucia", enlace: "", media: "../media/portadas/sucia.webp", movil: "../media/portadas/movil/sucia.webp" },
+  { titulo: "La superviviente", id: "la-superviviente", enlace: "", media: "../media/portadas/la-superviviente.webp", movil: "../media/portadas/movil/la-superviviente.webp" },
+  { titulo: "A fuego", id: "a-fuego", enlace: "", media: "../media/portadas/a-fuego.webp", movil: "../media/portadas/movil/a-fuego.webp" },
+  { titulo: "Diseño publicitario digital", id: "diseno-publicitario-digital", enlace: "", media: "../media/portadas/diseno-publicitario-digital.webp", movil: "../media/portadas/movil/diseno-publicitario-digital.webp" },
+  { titulo: "Diseño publicitario impreso", id: "diseno-publicitario-impreso", enlace: "", media: "../media/portadas/diseno-publicitario-impreso.webp", movil: "../media/portadas/movil/diseno-publicitario-impreso.webp" },
+  { titulo: "Dirección de arte y producción de contenido", id: "direccion-de-arte", enlace: "", media: "../media/portadas/direccion-de-arte.webp", movil: "../media/portadas/movil/direccion-de-arte.webp" },
 ];
 
 const stage = document.getElementById('stage');
 const ring  = document.getElementById('ring');
 
+const esMovil = () => matchMedia('(max-aspect-ratio: 1/1)').matches;
 /* Repetimos las categorías hasta completar el círculo (mín. 12 tarjetas) */
 const reps = Math.max(2, Math.ceil(12 / CATEGORIAS.length));
 const N = CATEGORIAS.length * reps;
@@ -449,7 +453,7 @@ for (let i = 0; i < N; i++) {
   const isVideo = /\.mp4$/i.test(c.media);
   a.innerHTML = (isVideo
       ? `<video src="${c.media}" muted loop playsinline autoplay preload="metadata"></video>`
-      : `<img src="${c.media}" alt="" loading="lazy" draggable="false">`)
+      : `<img src="${esMovil() && c.movil ? c.movil : c.media}" data-h="${c.media}" data-v="${c.movil || c.media}" alt="" loading="lazy" draggable="false">`)
     + `<span class="tag">${c.titulo}</span><span class="big">${c.titulo}</span>`;
   ring.appendChild(a);
   cards.push(a);
@@ -459,16 +463,19 @@ let W, H, cardW, cardH, R, P, SHIFT;
 function layout() {
   W = innerWidth; H = innerHeight;
   const portrait = W / H <= 1;
-  cardW = portrait ? W * 0.62 : W * 0.30;
-  cardH = cardW * 0.62;
-  const maxH = H * (portrait ? 0.22 : 0.36);
-  if (cardH > maxH) { cardH = maxH; cardW = cardH / 0.62; }
+  // en móvil, portadas verticales 9:16 y de a dos
+  const prop = portrait ? 16 / 9 : 0.62;
+  cardW = portrait ? W * 0.43 : W * 0.30;
+  cardH = cardW * prop;
+  const maxH = H * (portrait ? 0.40 : 0.36);
+  if (cardH > maxH) { cardH = maxH; cardW = cardH / prop; }
+  cards.forEach(c => { const im = c.querySelector('img'); if (im) { const src = portrait ? im.dataset.v : im.dataset.h; if (im.getAttribute('src') !== src) im.src = src; } });
   R = (cardW * 1.035) / (2 * Math.sin(STEP * Math.PI / 360));
   P = 2 * R;
   SHIFT = 0.4 * R;
   ring.style.perspective = '';
   stage.style.perspective = P + 'px';
-  stage.style.perspectiveOrigin = `50% ${portrait ? 55 : 49}%`;
+  stage.style.perspectiveOrigin = `50% ${portrait ? 61 : 49}%`;
   cards.forEach(c => { c.style.width = cardW + 'px'; c.style.height = cardH + 'px';
                        c.style.marginLeft = -cardW / 2 + 'px'; c.style.marginTop = -cardH / 2 + 'px'; });
   render();
@@ -758,20 +765,23 @@ const CONTENIDO = {
     ],
     nota: 'Póster y Title Treatment realizados por otro estudio.',
     destacados: ['Diseño gráfico de material promocional'],
-    // a la izquierda el banner (no muy grande) con las piezas de redes debajo; a la derecha el photocall
+    // arriba: a la izquierda el banner con los 4 posts debajo, a la derecha el diseño del photocall;
+    // abajo: post animado, gráfica y el photocall montado (debajo de su diseño)
     filas: [
       { etiqueta: 'Sucia', columnas: [
         [
           { piezas: [ { tipo: 'video', r: 4.8, texto: 'Diseño de banners para web', src: 'sucia/banner-web' } ] },
-          { piezas: [
-            { tipo: 'slides', r: 0.75, texto: 'Posts estáticos para redes', carpeta: 'sucia', imgs: ['post-1','post-2','post-3','post-4'] },
-            { tipo: 'video', r: 0.75, texto: 'Posts animados para redes', src: 'sucia/post-animado' },
-            { tipo: 'slides', r: 0.5625, texto: 'Gráfica de la encuesta del film', carpeta: 'sucia', imgs: ['story-datos'] },
-          ]},
+          { piezas: ['post-1','post-2','post-3','post-4'].map((im, i) =>
+            ({ tipo: 'slides', r: 0.75, texto: i ? '' : 'Posts estáticos para redes', carpeta: 'sucia', imgs: [im] })) },
         ],
         [
-          { piezas: [ { tipo: 'slides', r: 1.329, texto: 'Diseño de photocall para los pases de estreno', carpeta: 'sucia', imgs: ['photocall-diseno','photocall-resultado'] } ] },
+          { piezas: [ { tipo: 'slides', r: 1.329, texto: 'Diseño de photocall para los pases de estreno', carpeta: 'sucia', imgs: ['photocall-diseno'] } ] },
         ],
+      ]},
+      { etiqueta: 'Sucia 2', piezas: [
+        { tipo: 'video', r: 0.75, texto: 'Posts animados para redes', src: 'sucia/post-animado' },
+        { tipo: 'slides', r: 0.5625, texto: 'Gráfica de la encuesta del film', carpeta: 'sucia', imgs: ['story-datos'] },
+        { tipo: 'slides', r: 1.329, texto: 'Photocall en los pases de estreno', carpeta: 'sucia', imgs: ['photocall-resultado'] },
       ]},
     ],
   },
@@ -851,6 +861,7 @@ const CONTENIDO = {
   const lb = document.getElementById('lightbox'), lbStage = document.getElementById('lbStage'), lbCap = document.getElementById('lbCap');
   let current = null, slideTimers = [], io = null, rodillos = [];
   addEventListener('resize', () => { if (window.catOpen) rodillos.forEach(f => f()); });
+  matchMedia('(max-aspect-ratio: 1/1)').addEventListener('change', () => { if (window.catOpen && current) { teardown(); render(current); } });
   window.catOpen = false;
 
   function render(id) {
@@ -884,7 +895,21 @@ const CONTENIDO = {
         : f.piezas.map(piezaHtml).join('');
       return `<section class="cat-row" aria-label="${f.etiqueta || ''}"><div class="cat-pieces" ${estilo}>${dentro}</div></section>`;
     };
-    c.filas.forEach(f => { h += filaHtml(f, true); });
+    let filas = c.filas;
+    if (esMovil()) {
+      const plano = [], recorre = f => f.columnas ? f.columnas.forEach(col => col.forEach(recorre)) : plano.push(...f.piezas);
+      filas.forEach(recorre);
+      const resto = plano.filter(p => p.r >= 0.5), largas = plano.filter(p => p.r < 0.5);
+      filas = [];
+      for (let i = 0; i < resto.length; i++) {
+        const p = resto[i], q = resto[i + 1];
+        // una vertical va junto a la siguiente si esta es vertical o casi cuadrada (misma altura, sin huecos)
+        if (p.r < 0.95 && q && q.r <= 1.4) { filas.push({ piezas: [p, q] }); i++; }
+        else filas.push({ piezas: [p] });
+      }
+      largas.forEach(p => filas.push({ piezas: [p] }));
+    }
+    filas.forEach(f => { h += filaHtml(f, true); });
     if (c.lateral) {
       const filasHtml = h.slice(h.indexOf('<section class="cat-row"'));
       h = h.slice(0, h.indexOf('<section class="cat-row"')) +
@@ -941,6 +966,7 @@ const CONTENIDO = {
     if (io) io.disconnect(); io = null;
     inner.querySelectorAll('video').forEach(v => v.pause());
   }
+  const portadaDe = id => { const k = CATEGORIAS.find(x => x.id === id); return esMovil() && k && k.movil ? k.movil : CONTENIDO[id].portada; };
   function makeExpander(src, r) {
     const ex = document.createElement('div'); ex.className = 'expander';
     ex.innerHTML = `<img src="${src}" alt="">`;
@@ -966,7 +992,7 @@ const CONTENIDO = {
     render(id); view.scrollTop = 0; view.setAttribute('aria-hidden', 'false');
     if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     if (instant || !fromEl) { view.classList.add('open'); return; }
-    const ex = makeExpander(CONTENIDO[id].portada, fromEl.getBoundingClientRect());
+    const ex = makeExpander(portadaDe(id), fromEl.getBoundingClientRect());
     void ex.offsetWidth;
     Object.assign(ex.style, { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px', borderRadius: '0px' });
     // la página de la ficha aparece por encima de la portada mientras esta se agranda (fundido directo)
@@ -981,7 +1007,7 @@ const CONTENIDO = {
     if (location.hash === '#' + id) history.pushState(null, '', location.pathname);
     setTimeout(teardown, 400);
     if (!card) return;
-    const ex = makeExpander(CONTENIDO[id].portada, { left: 0, top: 0, width: innerWidth, height: innerHeight });
+    const ex = makeExpander(portadaDe(id), { left: 0, top: 0, width: innerWidth, height: innerHeight });
     ex.style.borderRadius = '0px';
     void ex.offsetWidth;
     setTimeout(() => {
