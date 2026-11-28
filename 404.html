@@ -41,15 +41,24 @@
 </style>
 </head>
 <body>
-  <a class="logo" href="/nuevo/"><img src="/media/logo-cami-guajardo.webp" alt="Cami Guajardo"></a>
+  <a class="logo" href="/"><img src="/media/logo-cami-guajardo.webp" alt="Cami Guajardo"></a>
   <div class="muneca">
     <img src="/media/cami3d/poster.webp" alt="Cami confundida">
     <span class="q q1">?</span><span class="q q2">?</span><span class="q q3">?</span>
   </div>
   <div class="texto">
-    <h1>Uy, esta página no existe</h1>
-    <p>Parece que este link se perdió en postproducción. Puede que la dirección esté mal escrita o que la página ya no esté.</p>
-    <a class="btn" href="/nuevo/">Volver al inicio</a>
+    <h1 id="t">Uy, esta página no existe</h1>
+    <p id="p">Parece que este link se perdió en postproducción. Puede que la dirección esté mal escrita o que la página ya no esté.</p>
+    <a class="btn" id="b" href="/">Volver al inicio</a>
   </div>
+  <script>
+    // mismo idioma que la dirección: /en/... o /ca/...
+    const L = { en: ['Oops, this page doesn’t exist', 'Looks like this link got lost in post-production. The address may be mistyped or the page may no longer exist.', 'Back to home', '/en/'],
+                ca: ['Ui, aquesta pàgina no existeix', 'Sembla que aquest enllaç s’ha perdut a la postproducció. Potser l’adreça està mal escrita o la pàgina ja no hi és.', 'Tornar a l’inici', '/ca/'] };
+    const k = (location.pathname.match(/^\/(en|ca)(\/|$)/) || [])[1];
+    if (k) { const [t, p, b, u] = L[k]; document.documentElement.lang = k;
+      document.getElementById('t').textContent = t; document.getElementById('p').textContent = p;
+      const a = document.getElementById('b'); a.textContent = b; a.href = u; document.querySelector('.logo').href = u; }
+  </script>
 </body>
 </html>

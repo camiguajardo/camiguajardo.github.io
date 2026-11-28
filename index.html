@@ -1,83 +1,1690 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cami Guajardo Portfolio</title>
-<link rel="icon" href="./favicon.webp">
-<link rel="stylesheet" href="./site.css?v=3">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cami Guajardo</title>
+<meta name="description" content="Diseño gráfico, dirección de arte, edición de video y motion graphics para cine y publicidad.">
+<link rel="alternate" hreflang="es" href="https://camiguajardo.github.io/">
+<link rel="alternate" hreflang="en" href="https://camiguajardo.github.io/en/">
+<link rel="alternate" hreflang="ca" href="https://camiguajardo.github.io/ca/">
+<link rel="alternate" hreflang="x-default" href="https://camiguajardo.github.io/">
+<!-- Vista previa al compartir el link (WhatsApp, LinkedIn, etc.). Las rutas tienen que ser absolutas -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cami Guajardo">
+<meta property="og:title" content="Cami Guajardo">
+<meta property="og:description" content="Diseño gráfico, dirección de arte, edición de video y motion graphics para cine y publicidad.">
+<meta property="og:url" content="https://camiguajardo.github.io/">
+<meta property="og:image" content="https://camiguajardo.github.io/media/og-cami-guajardo-3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Estadísticas (GoatCounter, sin cookies): en pausa. Para activarlas, crear la cuenta "camiguajardo" y descomentar:
+<script data-goatcounter="https://camiguajardo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-c-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/media/favicon-c.png">
+<link rel="apple-touch-icon" href="/media/favicon-c.png">
 <style>
-[id="T3057851291"] .page-content {
-	padding-top: 2.5rem;
-	padding-bottom: 3.5rem;
-}
-[id="A0313652092"] .page-content {
-	padding-bottom: 2rem;
-}
-[id="F3219755870"].page {
-}
+  :root {
+    --bg: #f9f7f4;          /* blanco crudo */
+    --orange: #c05618;      /* naranjo del logo */
+    --ink: #111;
+    --font: "neue-haas-grotesk-text", "Neue Haas Grotesk Text", "Neue Haas Grotesk",
+            "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font); letter-spacing: -0.02em;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  .page { position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; }
 
-[id="F3219755870"] .page-content {
-	text-align: center;
-	padding-bottom: 2rem;
-}
-[id="I2399127822"] .page-content {
-	text-align: center;
-	padding-top: 0rem;
-}
+  /* ---------- Cabecera ---------- */
+  .head {
+    position: absolute; left: 0; right: 0; top: 8vh;
+    display: flex; justify-content: center; align-items: flex-start; gap: 2.4vw;
+    z-index: 3; pointer-events: none;
+  }
+  .head > * { pointer-events: auto; }
+  .head picture { display: block; }
+  .logo { width: 28.5vw; height: auto; display: block; margin-left: -6vw; }
+  .about { padding-top: .2vw; }
+  .about p { margin: 0; }
+  .roles br.m { display: none; }
+  .roles { color: var(--orange); font-size: 1.75vw; line-height: 1.08; font-weight: 500; }
+  .fields { font-size: 1.32vw; margin-top: .55vw !important; font-weight: 500; }
+  .social { display: flex; align-items: center; gap: 1.15vw; margin-top: 1.5vw; }
+  .social a { display: block; color: var(--orange); transition: transform .2s; line-height: 0; }
+  .social a:hover { transform: translateY(-2px); }
+  .lang { margin-left: auto; display: flex; align-items: center; gap: .55vw; color: var(--orange); font-size: 1.1vw; font-weight: 500; letter-spacing: .02em; line-height: 1; }
+  .lang b { font-weight: 700; }
+  .lang span { opacity: .55; cursor: default; }
+  .lang a { color: inherit; text-decoration: none; opacity: .55; transition: opacity .2s; }
+  .lang a:hover { opacity: 1; }
+  .lang i { font-style: normal; font-weight: 300; opacity: .55; }
+  .social .ico { display: block; width: 1.75vw; height: 1.75vw; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+
+  /* ---------- Carrusel circular ---------- */
+  .stage {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    z-index: 1; cursor: grab; touch-action: pan-y;
+  }
+  .stage.dragging { cursor: grabbing; }
+  .ring { position: absolute; left: 50%; top: 49%; transform-style: preserve-3d; width: 0; height: 0; }
+  .card {
+    position: absolute; left: 0; top: 0;
+    border-radius: 1vw; overflow: hidden; background: #000;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: block; text-decoration: none; color: #fff;
+    user-select: none; -webkit-user-drag: none;
+  }
+  .card img, .card video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .card .tag {
+    position: absolute; left: 1.1em; bottom: .9em; max-width: 70%;
+    font-size: max(11px, .85vw); font-weight: 500; line-height: 1.15; color: #fff;
+    text-shadow: 0 1px 6px rgba(0,0,0,.45); transition: opacity .2s;
+  }
+  .card .big {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 0 8%; text-align: center; color: #fff;
+    font-size: max(18px, 2.3vw); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em;
+    background: rgba(192, 86, 24, .88);
+    opacity: 0; transition: opacity .25s;
+  }
+  .card:hover .big, .card:focus-visible .big { opacity: 1; }
+  .card:hover .tag, .card:focus-visible .tag { opacity: 0; }
+
+  /* ---------- Muñeca ---------- */
+  /* La muñeca se mueve SOLO con transform durante el acercamiento (el lienzo 3D no cambia de tamaño
+     a mitad de la animación, así no parpadea). Al terminar, se recoloca en su sitio final y se re-renderiza nítida. */
+  .doll {
+    position: absolute; left: 50%; top: 58vh;
+    height: 52.4vh; aspect-ratio: 780 / 1268;
+    --dh: -16.115vh;                      /* -mitad del ancho (para centrar) */
+    transform: translate(var(--dh), 0) scale(1); transform-origin: 0 0;
+    transition: transform 1.3s cubic-bezier(.65,0,.35,1);
+    z-index: 2;
+  }
+  .doll .poster { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .35s; }
+  .doll.has3d .poster { opacity: 0; }
+  .doll3d canvas { opacity: 0; transition: opacity .35s; }
+  .doll.has3d .doll3d canvas { opacity: 1; }
+  .doll .grow, .doll .float { height: 100%; }
+  .doll .grow { transform-origin: 50% 80%; transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
+  .doll.show .grow { transform: scale(1.05); }
+  .doll.show .bubble { transform: translate(-50%, -1.6vh) scale(1) !important; }
+  .doll3d { position: absolute; left: -70%; right: -70%; top: -12%; bottom: -12%; pointer-events: none; }
+  .doll3d canvas { display: block; width: 100%; height: 100%; }
+  .doll img { user-select: none; -webkit-user-drag: none; pointer-events: none; }
+  .doll .hit { position: absolute; left: 15%; right: 15%; top: 0; height: 62%; cursor: pointer; border-radius: 40%; }
+  .bubble {
+    position: absolute; left: 50%; bottom: calc(100% + 1.2vh);
+    transform: translate(-50%, 6px) scale(.9); opacity: 0;
+    background: var(--orange); color: #fff; text-decoration: none;
+    font-size: max(14px, 1.3vw); font-weight: 500; white-space: nowrap;
+    padding: .45em 1em; border-radius: 1em;
+    transition: opacity .2s, transform .25s cubic-bezier(.3,1.6,.5,1);
+    pointer-events: none;
+  }
+  .bubble { z-index: 5; }
+  /* Pantalla de carga */
+  .loader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; transition: opacity .6s ease, visibility .6s; }
+  .loader.fuera { opacity: 0; visibility: hidden; }
+  .ld-logo { position: relative; width: 30vw; }
+  .ld-logo img { display: block; width: 100%; height: auto; }
+  .ld-gris { filter: grayscale(1) brightness(1.55) contrast(.55); opacity: .55; }
+  .ld-logo picture + picture { position: absolute; inset: 0; }
+  .ld-color { clip-path: inset(calc((1 - var(--p, 0)) * 100%) 0 0 0); }   /* se llena de abajo hacia arriba */
+  /* Pie de cada ficha: contacto y siguiente proyecto */
+  .cat-foot { display: flex; justify-content: space-between; align-items: center; gap: 2vw; margin-top: 6vw; padding: 1.6vw 0 .4vw;
+    border-top: 1px solid rgba(0,0,0,.12); font-size: .95vw; }
+  .cf-contact { display: flex; align-items: center; gap: 1vw; }
+  .cf-contact a { color: inherit; text-decoration: none; }
+  .cf-contact .ico { display: block; width: 1.6vw; height: 1.6vw; background: var(--orange); -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+  .cf-mail:hover, .cf-next:hover b { text-decoration: underline; text-underline-offset: .2em; }
+  .cf-next { color: rgba(0,0,0,.5); text-decoration: none; white-space: nowrap; }
+  .cf-next b { color: var(--orange); font-weight: 500; }
+  .cf-next i { font-style: normal; display: inline-block; margin-left: .4em; color: var(--orange); transition: transform .25s; }
+  .cf-next:hover i { transform: translateX(.35em); }
+  .cat-view:not(.claro) .cat-foot { border-color: rgba(255,255,255,.18); }
+  .cat-view:not(.claro) .cf-next { color: rgba(255,255,255,.55); }
+  .cat-inner.cambio { opacity: 0; transition: opacity .25s; }
+  .bubble::after {   /* puntita */
+    content: ""; position: absolute; left: 20%; top: calc(100% - 1px);
+    width: .75em; height: .6em; background: var(--orange);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+  .doll.show .bubble { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
+
+  /* ---------- Transición a "Quién soy" ---------- */
+  /* Una sola escena: la "cámara" se acerca a la muñeca.
+     El mundo (cabecera + carrusel) se escala y se desplaza exactamente igual que la muñeca,
+     que pasa de (centro 50vw, arriba 58vh, alto 52.4vh) a (centro 20vw, arriba 12vh, alto 70vh).
+     Escala = 70 / 52.4 = 1.336 · desplazamiento = destino − origen × escala. */
+  :root { --zs: 1.3359; --zx: -46.79vw; --zy: -65.48vh; }
+  .world { position: absolute; inset: 0; transform-origin: 0 0;
+           transition: transform 1.3s cubic-bezier(.65,0,.35,1); }
+  .head, .stage { transition: opacity .75s ease-in; }
+  .about-mode .world { transform: translate(var(--zx), var(--zy)) scale(var(--zs)); }
+  .about-mode .head, .about-mode .stage { opacity: 0; pointer-events: none; }
+  /* destino: centro 20vw, arriba 12vh, alto 70vh  →  escala 1.336 */
+  .about-mode .doll { transform: translate(calc(-30vw - 21.53vh), -46vh) scale(1.3359); }
+  .about-mode.settled .doll { left: 20vw; top: 12vh; height: 70vh; --dh: -21.53vh; transform: translate(var(--dh), 0) scale(1); transition: none; }
+  .about-mode .doll .hit, .about-mode .doll .bubble { display: none; }
+  .about-mode .doll .float { animation: bob 4.5s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.6vh); } }
+  .no-anim, .no-anim * { transition: none !important; }
+
+  /* ---------- Flecha para volver ---------- */
+  .back {
+    position: absolute; left: 3.2vw; top: 4.5vh; z-index: 6; color: var(--orange);
+    width: 3.2vw; min-width: 34px; padding: .6vw 0; line-height: 0;
+    opacity: 0; pointer-events: none; transition: opacity .4s, transform .25s;
+  }
+  .back svg { width: 100%; height: auto; display: block; }
+  .back:hover { transform: translateX(-4px); }
+  .about-mode .back { opacity: .85; pointer-events: auto; transition-delay: 1s, 0s; }
+
+  /* ---------- Vista "Quién soy" ---------- */
+  .about-view {
+    position: absolute; left: 37.5vw; right: 9vw; top: 12vh; bottom: 11vh;
+    display: flex; flex-direction: column; z-index: 4;
+    opacity: 0; transform: translateX(2vw); pointer-events: none;
+    transition: opacity .5s, transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .about-mode .about-view { opacity: 1; transform: none; pointer-events: auto; transition-delay: .9s; }
+  .about-head { display: flex; justify-content: space-between; align-items: flex-end; }
+  .about-head h1 { margin: 0; line-height: 0; }
+  .about-head h1 img { width: 25vw; height: auto; }
+  /* "camila" → "cami": el "la" final parpadea como cuando se corta la luz y se apaga */
+  .saludo { position: relative; }
+  .saludo .sal-la { position: absolute; left: 0; top: 0; }
+  .saludo.apagada .sal-la { animation: apagon 1.5s linear forwards; }
+  @keyframes apagon {
+    0% { opacity: 1; } 6% { opacity: .1; } 9% { opacity: 1; } 11% { opacity: .2; } 14% { opacity: 1; }
+    48% { opacity: 1; } 52% { opacity: 0; } 58% { opacity: .75; } 61% { opacity: .05; } 66% { opacity: .4; } 70%, 100% { opacity: 0; }
+  }
+  .about-head .social { margin: 0 0 .6vw; }
+  .about-body {
+    columns: 2; column-gap: 1.9vw; margin-top: 1.4vw;
+    font-size: 1.04vw; line-height: 1.32; text-align: justify; hyphens: none;
+  }
+  .about-body p { margin: 0 0 1.32em; break-inside: auto; }
+  .about-body p:last-child { margin-bottom: 0; }
+  .about-body .c { color: #c4c1bc; transition: color .25s; }
+  .about-body .c.on { color: #111; }
+  /* Destacados: el naranjo entra de izquierda a derecha (línea por línea) y la letra pasa a blanco */
+  .about-body mark.hl {
+    color: inherit; padding: .06em .16em; margin: 0 -.16em; border-radius: .18em;
+    background: linear-gradient(var(--orange), var(--orange)) no-repeat 0 0 / 0% 100%;
+    transition: background-size var(--d, 600ms) cubic-bezier(.4,0,.6,1);
+  }
+  .about-body mark.hl.go { background-size: 100% 100%; }
+  .about-body mark.hl.go .c.on { color: #fff; transition-duration: .12s; }
+  .about-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-top: 1.5vw; }
+  .about-foot p { margin: 0; color: var(--orange); font-size: 1.25vw; line-height: 1.2; font-weight: 500; }
+  .about-foot p a { color: inherit; font-weight: 700; text-decoration: none; }
+  .about-foot p a:hover { text-decoration: underline; }
+  .cv {
+    background: var(--orange); color: #fff; text-decoration: none; font-weight: 700;
+    font-size: 1.12vw; padding: .75em 2.4em; border-radius: 2em; transition: transform .2s, background .2s;
+  }
+  .cv:hover { transform: translateY(-2px); background: #a94810; }
+
+  /* ================= Vista de categoría ================= */
+  .cat-view {
+    position: fixed; inset: 0; z-index: 30; background: #000; color: #e9e5df;
+    overflow-y: auto; overscroll-behavior: contain;
+    opacity: 0; pointer-events: none; transition: opacity .35s;
+  }
+  .cat-view { transition: opacity .6s ease; }
+  .cat-view.open { opacity: 1; pointer-events: auto; }
+  .cat-view .cat-back { position: fixed; opacity: 0; z-index: 31; }
+  .cat-view.open .cat-back { opacity: .9; pointer-events: auto; transition-delay: .2s; }
+  .cat-view:not(.open) .cat-back { opacity: 0 !important; pointer-events: none !important; }
+  .cat-inner { width: 84vw; margin: 0 auto; padding: 14vh 0 12vh; }
+  .cat-inner > * { opacity: 0; transform: translateY(2.5vh); transition: opacity .6s, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .cat-view.open .cat-inner > * { opacity: 1; transform: none; }
+  .cat-view.open .cat-inner > :nth-child(2) { transition-delay: .1s; }
+  .cat-view.open .cat-inner > :nth-child(n+3) { transition-delay: .2s; }
+  .cat-head { display: flex; align-items: flex-start; gap: 4vw; }
+  .cat-title {
+    margin: 0; color: #fff; font-weight: 800; font-size: 4.6vw; flex: none;
+    line-height: .88; letter-spacing: -0.06em; text-transform: lowercase;
+  }
+  .cat-intro {
+    columns: 2; column-gap: 2.2vw; margin: .3vw 0 0; flex: 1;
+    font-size: 1.04vw; line-height: 1.45; color: #cdc8c1; text-align: justify;
+  }
+  .cat-intro p { margin: 0 0 1em; }
+  .cat-intro.single { columns: 1; max-width: 34vw; margin-left: auto; text-align: right; }
+  /* películas: logo y texto juntos, el conjunto centrado y el texto alineado a la izquierda */
+  .cat-head.peli { justify-content: center; align-items: center; gap: 3vw; }
+  .cat-head.peli .cat-intro.single { margin-left: 0; flex: 0 1 34vw; text-align: left; }
+  .cat-nota { font-size: .82vw; color: #8f8a83; }
+  .cat-logo { line-height: 0; }
+  .cat-logo img { width: 30vw; height: auto; display: block; }
+  .cat-split { display: flex; gap: 1.1vw; align-items: flex-start; margin-top: 5vw; }
+  .cat-left { flex: 0 0 54vw; position: sticky; top: 12vh; }
+  .cat-left .cat-row:first-of-type { margin-top: 0; }
+  .cat-left .cat-pieces { max-width: none !important; }   /* en la columna, todo al ancho del grafismo */
+  .cat-right { flex: 1; min-width: 0; }
+  .media.larga { aspect-ratio: auto; }
+  .media.larga img { position: static !important; width: 100%; height: auto !important; display: block; }
+  .rodillo { position: absolute; inset: 0; overflow: hidden; background: #000; }
+  .rodillo img { position: absolute; left: 0; top: 0; width: 100%; height: auto !important; object-fit: initial !important; inset: auto !important; }
+  .lb-scroll { max-height: 84vh; overflow-y: auto; border-radius: .5vw; }
+  .lb-stage .lb-scroll img { max-height: none; width: min(900px, 84vw); max-width: none; border-radius: 0; }
+  .cat-row { margin-top: 1.4vw; }
+  .cat-row:first-of-type { margin-top: 5vw; }
+  .cat-pieces { display: flex; gap: 1.1vw; align-items: flex-start; margin: 0 auto; }
+  .piece { flex: var(--r) 1 0; min-width: 0; margin: 0; }
+  .piece:only-child { flex-grow: 1; }
+  /* columna de filas apiladas dentro de una fila (p. ej. banner + piezas debajo, y al lado otra pieza) */
+  .cat-col { flex: var(--r) 1 0; min-width: 0; }
+  .cat-col .cat-row { margin-top: 0; }
+  .cat-col .cat-row + .cat-row { margin-top: 1.4vw; }   /* una pieza sola ocupa todo el ancho de su fila */
+  .piece .media {
+    position: relative; aspect-ratio: var(--r); border-radius: .7vw; overflow: hidden;
+    background: #111; cursor: zoom-in; transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .piece .media:hover { transform: scale(1.015); }
+  .piece.contain .media { background: #fff; }
+  .piece video, .piece img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .piece.contain img { object-fit: contain; padding: 6%; }
+  .piece .slides img { opacity: 0; transition: opacity .9s; }
+  .piece .slides img.on { opacity: 1; }
+  .dots { position: absolute; left: 0; right: 0; bottom: .7vw; display: flex; gap: .35vw; justify-content: center; pointer-events: none; }
+  .dots i { width: .38vw; height: .38vw; min-width: 5px; min-height: 5px; border-radius: 50%; background: rgba(255,255,255,.45); transition: background .3s; }
+  .dots i.on { background: #fff; }
+  .piece figcaption { margin-top: .65vw; font-size: .76vw; line-height: 1.3; color: #fff; }
+  /* triangulitos de los recuadros que cambian */
+  .sl-arrow {
+    position: absolute; top: 50%; width: 2.4vw; height: 3.4vw; min-width: 28px; min-height: 40px;
+    margin-top: max(-1.7vw, -20px); border: 0; padding: 0; background: none; cursor: pointer;
+    opacity: .45; transition: opacity .25s, transform .25s;
+  }
+  .sl-arrow::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: .6vw; height: .6vw; min-width: 8px; min-height: 8px;
+    border: solid #fff; border-width: 1.5px 1.5px 0 0;
+    filter: drop-shadow(0 0 2px rgba(0,0,0,.5));
+  }
+  .sl-prev { left: .3vw; } .sl-next { right: .3vw; }
+  .sl-prev::before { transform: translate(-30%, -50%) rotate(-135deg); }
+  .sl-next::before { transform: translate(-70%, -50%) rotate(45deg); }
+  .piece .media:hover .sl-arrow { opacity: .85; }
+  .sl-arrow:hover { opacity: 1 !important; }
+  .sl-prev:hover { transform: translateX(-2px); } .sl-next:hover { transform: translateX(2px); }
+  .piece.contain .sl-arrow::before { border-color: #333; filter: none; }
+  .cat-intro strong { color: #fff; font-weight: 700; }
+  /* Tema claro (por defecto): fondo crudo, texto negro, títulos, negritas y textos de piezas en naranjo */
+  .cat-view.claro { background: var(--bg); color: #111; }
+  .cat-view.claro .cat-title { color: var(--orange); }
+  .cat-view.claro .cat-logo img { filter: brightness(0); }
+  .cat-view.claro .cat-intro { color: #111; }
+  .cat-view.claro .cat-intro strong { color: var(--orange); }
+  .cat-view.claro .cat-nota { color: #6b6660; }
+  .cat-view.claro .piece figcaption { color: var(--orange); }
+  /* Portada que se expande al abrir */
+  .expander { position: fixed; z-index: 29; overflow: hidden; pointer-events: none;
+    transition: left .75s cubic-bezier(.65,0,.35,1), top .75s cubic-bezier(.65,0,.35,1),
+                width .75s cubic-bezier(.65,0,.35,1), height .75s cubic-bezier(.65,0,.35,1), border-radius .75s; }
+  .expander img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .expander::after { content: ""; position: absolute; inset: 0; background: var(--shade-c, #000); opacity: var(--shade, 0); transition: opacity .45s; }
+  /* Visor ampliado */
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.94); display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lb-stage { max-width: 84vw; max-height: 84vh; display: flex; }
+  .lb-stage img, .lb-stage video { max-width: 84vw; max-height: 84vh; display: block; border-radius: .5vw; }
+  .lb-cap { position: absolute; bottom: 3vh; left: 0; right: 0; text-align: center; margin: 0; color: #aaa49c; font-size: max(13px, .9vw); }
+  .lb-close, .lb-nav { position: absolute; background: none; border: 0; color: #e9e5df; cursor: pointer; font: 300 max(28px, 2.4vw)/1 var(--font); padding: 1vw; opacity: .8; }
+  .lb-close:hover, .lb-nav:hover { opacity: 1; color: var(--orange); }
+  .lb-close { top: 2vh; right: 2.5vw; }
+  .lb-prev { left: 2vw; } .lb-next { right: 2vw; }
+  .lightbox.single .lb-nav { display: none; }
+
+  /* ---------- Móvil ---------- */
+  @media (max-aspect-ratio: 1/1) {
+    .head { flex-direction: column; align-items: center; top: 5vh; top: 5svh; gap: 3.5vw; text-align: left; }
+    .logo { width: 80vw; margin-left: 0; }
+    .about { width: 80vw; padding-top: 0; }
+    .roles { font-size: 4.9vw; line-height: 1.12; }
+    .roles br.d { display: none; }
+    .roles br.m { display: inline; }
+    .fields { font-size: 4.1vw; margin-top: 1.4vw !important; }
+    .social { gap: 3.6vw; margin-top: 3.4vw; }
+    .social .ico { width: 7vw; height: 7vw; }
+    .lang { font-size: 4.1vw; gap: 1.8vw; }
+    .card { border-radius: 2.2vw; }
+    .card .tag { font-size: 2.6vw; }
+    .card .big { font-size: 5vw; }
+    .ring { top: 64%; }
+    .doll { top: 74vh; height: 32vh; --dh: -9.84vh; }
+    :root { --zs: 1; --zx: 0vw; --zy: -70vh; }   /* en móvil la cámara sube sin acercarse */
+    .about-mode .doll { transform: translate(var(--dh), -70vh) scale(1); }
+    .about-mode.settled .doll { left: 50%; top: 4vh; height: 32vh; --dh: -9.84vh; }
+    .back { left: 5vw; top: 2.5vh; width: 9vw; }
+    .about-view { left: 7vw; right: 7vw; top: 37vh; top: 37dvh; bottom: 0; overflow-y: auto; padding: 8vh 0 6vh;
+      /* el texto se desvanece suave arriba al hacer scroll */
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8vh); mask-image: linear-gradient(to bottom, transparent 0, #000 8vh); }
+    .about-head h1 img { width: 58vw; }
+    .cat-inner { width: 88vw; padding-top: 10vh; }
+    .cat-title { font-size: 11vw; }
+    .cat-head { flex-direction: column; gap: 6vw; }
+    .cat-head.peli { align-items: center !important; text-align: center; }
+    .cat-head.peli .cat-intro.single { text-align: center; flex: none; }
+    .cat-logo img { width: 70vw !important; margin-top: 0 !important; }
+    .cat-split { flex-direction: column; gap: 3vw; margin-top: 10vw; }
+    .cat-left { position: static; flex-basis: auto; width: 100%; }
+    .cat-intro.single { text-align: left; }
+    .cat-intro.single { max-width: none; margin-left: 0; }
+    .cat-nota { font-size: 3.2vw; }
+    .cat-intro { columns: 1; font-size: 3.8vw; margin-top: 0; text-align: left; }
+    .cat-row { margin-top: 3vw; }
+    .cat-row:first-of-type { margin-top: 10vw; }
+    .cat-pieces { gap: 3vw; max-width: none !important; }
+    .ld-logo { width: 70vw; }
+    .cat-foot { flex-direction: column; align-items: flex-start; gap: 4vw; font-size: 3.6vw; padding-top: 5vw; margin-top: 12vw; }
+    .cf-contact { gap: 3vw; }
+    .cf-contact .ico { width: 6.5vw; height: 6.5vw; }
+    .cf-next { align-self: flex-end; }   /* una pieza debajo de otra; verticales de a dos */
+    .piece .media { border-radius: 2vw; }
+    .piece figcaption { font-size: 3vw; margin-top: 1.5vw; }
+    .sl-arrow::before { width: 2.4vw; height: 2.4vw; }
+    .dots i { width: 6px; height: 6px; }
+    .about-head .social { margin-bottom: 1.5vw; }
+    .about-body { columns: 1; font-size: 3.9vw; margin-top: 4vw; }
+    .about-foot { flex-direction: column; align-items: flex-start; gap: 4vw; padding-top: 5vw; }
+    .about-foot p { font-size: 4.2vw; }
+    .cv { font-size: 4vw; }
+  }
 </style>
 </head>
-<body class="home">
-<div class="content" id="top">
-  <header class="pin-top">
-    <div id="T3057851291" class="page"><div class="page-content"><bodycopy><column-set gutter="2" mobile-gutter="0.0rem" mobile-stack="false" style="--n:2;--gutter:2rem;--mgutter:0.0rem"><column-unit slot="0" style="--span:6.0"><h2 style="color: rgb(43, 40, 13);"><media-item class="linked limit" href="./index.html" limit-by="height" rel="history" scale="4rem" style="--ar:67/89;--ratio:0.75281;width:min(100%, calc(4rem * 0.75281))"><img alt="" decoding="async" height="89" loading="lazy" src="./media/isotipo.webp" width="67"/></media-item></h2></column-unit><column-unit class="empty" slot="1" style="--span:6.0"><h2 style="color: rgb(174, 67, 30);"><div style="text-align: right"></div></h2></column-unit></column-set></bodycopy></div></div>
+<body>
+<main class="page">
+
+  <div class="world" id="world">
+  <header class="head">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="/media/logo-cami-guajardo-movil.webp"><img class="logo" src="/media/logo-cami-guajardo.webp" alt="Cami Guajardo" width="1169" height="527"></picture>
+    <div class="about">
+      <p class="roles">Diseño gráfico, dirección<br class="d"> de arte,<br class="m"> edición de video<br class="d"> y motion graphics</p>
+      <p class="fields">para cine y publicidad</p>
+      <nav class="social" aria-label="Contacto">
+        <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico" style="--i:url(/media/iconos/linkedin.png)"></span></a>
+        <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail"><span class="ico" style="--i:url(/media/iconos/mail.png)"></span></a>
+        <!-- idiomas: por ahora solo visual (sin traducción) -->
+        <span class="lang" aria-label="Idioma"><b>ES</b><i>|</i><span>EN</span><i>|</i><span>CAT</span></span>
+      </nav>
+    </div>
   </header>
-  
-  <main id="I2399127822" class="page">
-    <div class="page-layout"><div class="page-content"><bodycopy><h2 style="color: rgb(43, 40, 13);"><a class="" href="./es/index.html" style="color: rgb(174, 67, 30);">ES</a>│EN</h2><br/><media-item class="limit" disable-zoom="true" limit-by="height" scale="10rem" style="--ar:1159/467;--ratio:2.48180;width:min(100%, calc(10rem * 2.48180))"><video autoplay="" loop="" muted="" playsinline="" aria-label="Cami Guajardo" src="./media/VERTICAL-ANIMADO.mp4"></video></media-item><br/>
-<br/>
-<h1 class="intro" style="color: rgb(43, 40, 13);">
-A <span style="background: rgb(242, 218, 100);">lifetime</span> of making things look cooler just for fun <br/>
-&amp; <span style="background: rgb(242, 218, 100);">four years</span> lucky enough to call it my job.<br/>
-Scroll to check it out.<br/>
-<br/>
-</h1><span style="color: rgba(195, 45, 45, 0.85);"><a class="h2-border intro-link" href="./about-me/index.html" rel="history" style="--font-scale: 0.6;">or click here to know about me</a></span><br/><br/>
-<div class="home-blocks">
-<section class="home-block">
-<h2 class="block-title"><a href="./digital-design/index.html" rel="history">Digital Design</a></h2>
-<column-set gutter="3rem" mobile-gutter="1.5rem" mobile-hide-empty="false" mobile-stack="true" style="--n:3;--gutter:3rem;--mgutter:1.5rem"><column-unit slot="0" style="--span:4.0"><gallery-slideshow autoplay-delay="2" navigation="false" style="--gutter:1rem" transition-speed="0.5" transition-type="fade"><media-item class="zoomable" limit-by="width" rel="history" rotation="0" scale="100" style="--ar:1080/1080;--ratio:1.00000"><img alt="" decoding="async" height="1080" loading="lazy" src="./media/Snapinsta.app_352093040_781424270294989_7679821057898619224_n_1080.webp" width="1080"/></media-item><media-item class="zoomable" limit-by="width" rotation="0" scale="100" style="--ar:1080/1080;--ratio:1.00000"><img alt="" decoding="async" height="1080" loading="lazy" src="./media/Snapinsta.app_351478430_740005817812056_6432647756244545806_n_1080.webp" width="1080"/></media-item></gallery-slideshow>
-</column-unit><column-unit slot="1" style="--span:4.0"><gallery-slideshow autoplay-delay="2" navigation="false" style="--gutter:1rem" transition-speed="0.5"><media-item class="zoomable" limit-by="width" rotation="0" scale="100" style="--ar:1080/1080;--ratio:1.00000"><img alt="" decoding="async" height="1080" loading="lazy" src="./media/BOBBY-1.1.webp" width="1080"/></media-item></gallery-slideshow>
-</column-unit><column-unit slot="2" style="--span:4.0"><gallery-slideshow autoplay-delay="2" style="--gutter:1rem" transition-speed="0.5" transition-type="fade"><media-item class="zoomable" limit-by="width" rotation="0" scale="100" style="--ar:1080/1080;--ratio:1.00000"><img alt="" decoding="async" height="1080" loading="lazy" src="./media/Snapinsta.app_429566327_18341305246101227_1876951831693033363_n_1080.webp" width="1080"/></media-item><media-item class="zoomable" limit-by="width" rotation="0" scale="100" style="--ar:1080/1080;--ratio:1.00000"><img alt="" decoding="async" height="1080" loading="lazy" src="./media/Snapinsta.app_392938331_712334484263063_7166696415180439285_n_1080.webp" width="1080"/></media-item></gallery-slideshow></column-unit></column-set>
-</section>
-<section class="home-block">
-<h2 class="block-title"><a href="./motion-graphics/index.html" rel="history">Motion Graphics</a></h2>
-<gallery-justify gutter="1rem" style="--gutter:1rem"><media-item class="zoomable" style="--ar:720/1050;--ratio:0.68571"><video autoplay="" loop="" muted="" playsinline="" preload="metadata" src="./media/C-Snapinsta.app_video_344CB9B9E632BC49169E9AF2E25D15A6_video_dashinit.mp4"></video></media-item><media-item class="zoomable" style="--ar:720/1050;--ratio:0.68571"><video autoplay="" loop="" muted="" playsinline="" preload="metadata" src="./media/X-Snapinsta.app_video_B14B61600EAB85F368F3932A5DB712A7_video_dashinit.mp4"></video></media-item><media-item class="zoomable" style="--ar:720/1280;--ratio:0.56250"><video autoplay="" loop="" muted="" playsinline="" preload="metadata" src="./media/Snapinsta.app_video_AF4E4767135102C6F42DE9E8C5A0D99E_video_dashinit.mp4"></video></media-item><media-item class="zoomable" style="--ar:1080/1920;--ratio:0.56250"><video autoplay="" loop="" muted="" playsinline="" preload="metadata" src="./media/Reel-Contents-Sandwich-League-Panrico.mp4"></video></media-item></gallery-justify>
-</section>
-<section class="home-block">
-<h2 class="block-title"><a href="./artificial-intelligence/index.html" rel="history">Artificial Intelligence</a></h2>
-<gallery-grid gutter="1.2rem" mobile-columns="2" mobile-gutter="1.2rem" style="--gutter:1.2rem;--mcols:2;--mgutter:1.2rem"><media-item class="zoomable" rel="history" style="--ar:1350/1350;--ratio:1.00000"><img alt="" decoding="async" height="1350" loading="lazy" src="./media/1.1-SORTEO-HALLOWEEN.webp" width="1350"/></media-item><media-item class="zoomable" rel="history" style="--ar:1350/1350;--ratio:1.00000"><img alt="" decoding="async" height="1350" loading="lazy" src="./media/1.1-Post-05---Manos.webp" width="1350"/></media-item><media-item class="zoomable" style="--ar:1080/1080;--ratio:1.00000"><img alt="" decoding="async" height="1080" loading="lazy" src="./media/1.1-Snapinsta.app_362657653_724308759463690_5336161791201393356_n_1080.webp" width="1080"/></media-item></gallery-grid>
-</section>
-<section class="home-block">
-<h2 class="block-title"><a href="./art-direction-content-production/index.html" rel="history">Art Direction / Content Production</a></h2>
-<column-set gutter="3rem" mobile-hide-empty="false" mobile-stack="true" style="--n:1;--gutter:3rem"><column-unit slot="0" style="--span:12.0"><gallery-justify gutter="1rem" mobile-gutter="2rem" mobile-row-height="62.9%" row-height="38.2%" style="--gutter:1rem;--mgutter:2rem"><media-item class="zoomable" style="--ar:1080/1080;--ratio:1.00000"><img alt="" decoding="async" height="1080" loading="lazy" src="./media/Snapinsta.app_368005016_1424415374839283_2726721800205221580_n_1080.webp" width="1080"/></media-item><media-item class="zoomable" style="--ar:1008/1008;--ratio:1.00000"><img alt="" decoding="async" height="1008" loading="lazy" src="./media/Captura-de-pantalla-2025-12-10-a-las-7.11.14p.m_.webp" width="1008"/></media-item><media-item class="zoomable" style="--ar:2880/1800;--ratio:1.60000"><img alt="" decoding="async" height="1800" loading="lazy" src="./media/Captura-de-Pantalla-2024-11-13-a-las-12.00.49-p.m..webp" width="2880"/></media-item></gallery-justify></column-unit></column-set>
-</section>
-<section class="home-block">
-<h2 class="block-title"><a href="./print-design/index.html" rel="history">Print Design</a></h2>
-<gallery-justify gutter="1rem" mobile-gutter="2rem" mobile-row-height="61.2%" row-height="34.5%" style="--gutter:1rem;--mgutter:2rem"><media-item class="zoomable" style="--ar:1600/900;--ratio:1.77778"><img alt="" decoding="async" height="900" loading="lazy" src="./media/IMG_0295.webp" width="1600"/></media-item><media-item class="zoomable" style="--ar:1814/1814;--ratio:1.00000"><img alt="" decoding="async" height="1814" loading="lazy" src="./media/MOCKUP-MUPI.webp" width="1814"/></media-item><media-item class="zoomable" style="--ar:4500/3000;--ratio:1.50000"><img alt="" decoding="async" height="3000" loading="lazy" src="./media/mockup.webp" width="4500"/></media-item></gallery-justify>
-</section>
-<section class="home-block">
-<h2 class="block-title"><a href="./branding/index.html" rel="history">Branding</a></h2>
-<column-set style="--n:2;--gutter:2rem"><column-unit slot="0" span="5" style="--span:5"><gallery-grid columns="1" gutter="1rem" mobile-gutter="1rem" style="--cols:1;--gutter:1rem;--mgutter:1rem"><media-item class="zoomable" style="--ar:2468/1646;--ratio:1.49939"><img alt="" decoding="async" height="1646" loading="lazy" src="./media/COVER.webp" width="2468"/></media-item></gallery-grid></column-unit><column-unit slot="1" span="7" style="--span:7"><gallery-slideshow limit-by="height" scale="32.5rem" style="--gutter:1rem" transition-speed="0.1" transition-type="fade"><media-item class="zoomable" limit-by="width" rotation="0" scale="100" style="--ar:6000/2957;--ratio:2.02908"><img alt="" decoding="async" height="2957" loading="lazy" src="./media/V2693294-mockup.webp" width="6000"/></media-item></gallery-slideshow></column-unit></column-set>
-</section>
-</div>
-<a href="#top" rel="top" style="color: rgb(174, 67, 30);">↑ Go back up</a></bodycopy></div></div>
-  </main>
-  <footer class="pin-bottom">
-    <div id="A0313652092" class="page footer"><div class="page-content"><bodycopy><column-set gutter="2" mobile-gutter="2rem" mobile-stack="false" style="--n:2;--gutter:2rem;--mgutter:2rem"><column-unit slot="0" style="--span:6.0"><h2><a href="./media/CV---Cami-Guajardo---Art-Director.pdf" style="color: rgb(0, 0, 0);" target="_blank">GET MY CV</a></h2> </column-unit><column-unit slot="1" style="--span:6.0"><div style="text-align: right"><h2 style="color: rgb(174, 67, 30);"><a href="https://www.linkedin.com/in/camila-guajardo" target="_blank">LINKEDIN</a></h2></div></column-unit></column-set></bodycopy></div></div>
-    <div id="F3219755870" class="page clock"><div class="page-content"><bodycopy><span class="caption" style="color: rgb(43, 40, 13);"><digital-clock pad-hour="true" twentyfour-hour="true" value="{hour}:{minute}:{second}"></digital-clock><br/>
-<digital-clock pad-day-of-month="false" pad-hour="false" pad-minute="true" truncate-year="false" twentyfour-hour="false" value="{day} {month-name} {day-of-month} {year}"></digital-clock></span></bodycopy></div></div>
-  </footer>
-</div>
-<script src="./site.js?v=3" defer></script>
+
+  <section class="stage" id="stage" aria-label="Categorías de trabajos (arrastra o haz scroll)">
+    <div class="ring" id="ring"></div>
+  </section>
+  </div>
+
+  <!-- Pantalla de carga: el logo en gris se va llenando de naranjo según carga la muñeca -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="ld-logo">
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="/media/logo-cami-guajardo-movil.webp"><img class="ld-gris" src="/media/logo-cami-guajardo.webp" alt=""></picture>
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="/media/logo-cami-guajardo-movil.webp"><img class="ld-color" src="/media/logo-cami-guajardo.webp" alt=""></picture>
+    </div>
+  </div>
+
+  <div class="doll" id="doll">
+    <div class="grow"><div class="float">
+      <div class="doll3d" id="doll3d"><img class="poster" src="/media/cami3d/poster.webp" alt="Cami en 3D"></div>
+    </div></div>
+    <div class="hit" id="dollHit" role="button" tabindex="0" aria-label="¿Quién soy?"></div>
+    <a class="bubble" href="#sobre-mi">¿Quién soy?</a>
+  </div>
+
+  <a class="back" id="back" href="./" aria-label="Volver">
+    <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M39 8H1.5M8 1.5 1.5 8 8 14.5"/></svg>
+  </a>
+
+  <!-- ===== Vista "Quién soy" ===== -->
+  <section class="about-view" id="aboutView" aria-hidden="true">
+    <header class="about-head">
+      <h1 class="saludo"><img class="sal-base" src="/media/hola-soy-camila-cami.webp" alt="hola! soy camila" width="572" height="230"><img class="sal-la" src="/media/hola-soy-camila-la.webp" alt="" width="572" height="230"></h1>
+      <nav class="social" aria-label="Contacto">
+        <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico" style="--i:url(/media/iconos/linkedin.png)"></span></a>
+        <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail"><span class="ico" style="--i:url(/media/iconos/mail.png)"></span></a>
+      </nav>
+    </header>
+    <div class="about-body" id="aboutBody">
+      <p>Cuando tenía 8 años diseñé un logo para animar a mi abuela a dar clases de costura (spoiler: nunca las dio, pero todavía guarda mi creación). A los 10 ya tenía un pequeño “negocio” embelleciendo las presentaciones de trabajo de las amigas de mi mamá. No conocía las palabras “publicidad” ni “diseño gráfico”, pero ya sabía que esto era lo mío. Hoy sigo sintiendo lo mismo: me apasiona cómo una imagen puede evocar emociones y contar una historia antes de que nadie diga una palabra.</p>
+      <p>Actualmente soy grafista en la productora Sábado Time, en Barcelona, donde disfruto acompañando proyectos de cine y audiovisuales desde el guion hasta la pantalla. Diseño los dossieres y presentaciones de la etapa de desarrollo, me encargo de los requerimientos gráficos del departamento de arte durante el rodaje y creo los grafismos de postproducción y los materiales promocionales para el estreno y la difusión.</p>
+      <p>Llegué al cine después de varios años en agencias de publicidad y equipos in-house, donde gané oficio y rapidez trabajando en dirección de arte, diseño gráfico digital e impreso, motion graphics, edición de video y generación de imágenes y video con IA para marcas de alimentación, automoción, belleza, turismo y agrotech.</p>
+      <p>Soy publicista con minor en Ciencias Sociales y diplomado en Estudios de Género. Esa mirada me acompaña siempre: creo en lo visual como una herramienta para contar historias que importan y, al final, impulsar cambios reales.</p>
+    </div>
+    <footer class="about-foot">
+      <p>Si crees que podríamos coincidir, escríbeme a<br><a href="mailto:camiguajardo08@gmail.com">camiguajardo08@gmail.com</a>, me encantaría conversar!</p>
+      <a class="cv" href="/media/CV-Camila-Guajardo-Disenadora-Grafica.pdf" target="_blank" rel="noopener">Currículum</a>
+    </footer>
+  </section>
+
+  <!-- ===== Vista de categoría (se rellena desde CONTENIDO) ===== -->
+  <section class="cat-view" id="catView" aria-hidden="true">
+    <a class="back cat-back" id="catBack" href="./" aria-label="Volver">
+      <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M39 8H1.5M8 1.5 1.5 8 8 14.5"/></svg>
+    </a>
+    <div class="cat-inner" id="catInner"></div>
+  </section>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Cerrar">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <div class="lb-stage" id="lbStage"></div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente">›</button>
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+</main>
+
+<script>
+/* ===== Idiomas =====
+   La web existe en tres direcciones con el mismo archivo: / (castellano), /en/ (inglés) y /ca/ (catalán).
+   en/index.html y ca/index.html son copias de este index.html: se regeneran con  python3 tools/idiomas.py
+   Los textos en castellano están en el HTML y en CONTENIDO; aquí van sus traducciones.
+   Los nombres de las películas no se traducen. */
+const LANG = /^\/en(\/|$)/.test(location.pathname) ? 'en' : /^\/ca(\/|$)/.test(location.pathname) ? 'ca' : 'es';
+document.documentElement.lang = LANG;
+const UI_ES = {
+  roles: 'Diseño gráfico, dirección<br class="d"> de arte,<br class="m"> edición de video<br class="d"> y motion graphics',
+  fields: 'para cine y publicidad',
+  quien: '¿Quién soy?', hola: '¡Hola!', contacto: 'Contacto', idioma: 'Idioma', volver: 'Volver', cerrar: 'Cerrar',
+  anterior: 'Anterior', siguiente: 'Siguiente', siguienteProyecto: 'Siguiente proyecto:',
+  stage: 'Categorías de trabajos (arrastra o haz scroll)',
+  cv: 'Currículum', cvUrl: '/media/CV-Camila-Guajardo-Disenadora-Grafica.pdf',
+  tituloImg: '/media/hola-soy-camila',   // + '-cami.webp' y '-la.webp' (el 'la' final se apaga) tituloAlt: 'hola! soy camila',
+  destacados: ['esto era lo mío', 'desde el guion hasta la pantalla.', 'varios años en agencias de publicidad y equipos in-house', 'contar historias que importan'],
+};
+const UI_TR = {
+  en: {
+    roles: 'Graphic design, art<br class="d"> direction,<br class="m"> video editing<br class="d"> and motion graphics',
+    fields: 'for film and advertising',
+    quien: 'Who am I?', hola: 'Hi!', contacto: 'Contact', idioma: 'Language', volver: 'Back', cerrar: 'Close',
+    anterior: 'Previous', siguiente: 'Next', siguienteProyecto: 'Next project:',
+    stage: 'Work categories (drag or scroll)',
+    cv: 'Résumé', cvUrl: '/media/CV-Camila-Guajardo-Graphic-Designer.pdf',
+    tituloImg: '/media/hello-im-camila', tituloAlt: 'hello! i’m camila',
+    bio: [
+      'When I was 8, I designed a logo to encourage my grandmother to teach sewing classes (spoiler: she never did, but she still keeps my creation). By 10, I already had a little “business” sprucing up the work presentations of my mom’s friends. I didn’t know the words “advertising” or “graphic design” yet, but I already knew this was my thing. I still feel the same today: I love how an image can evoke emotions and tell a story before anyone says a word.',
+      'I currently work as a graphic designer at the film production company Sábado Time in Barcelona, where I love supporting film and audiovisual projects from script to screen. I design the decks and presentations for the development stage, handle the art department’s graphic needs during the shoot, and create post-production graphics and promotional materials for release and distribution.',
+      'I came to film after several years at advertising agencies and in-house teams, where I built craft and speed working in art direction, digital and print graphic design, motion graphics, video editing, and AI image and video generation for food, automotive, beauty, travel and agrotech brands.',
+      'I hold a degree in Advertising with a minor in Social Sciences and a diploma in Gender Studies. That perspective always stays with me: I believe in visuals as a tool to tell stories that matter and, ultimately, drive real change.',
+    ],
+    destacados: ['this was my thing', 'from script to screen.', 'several years at advertising agencies and in-house teams', 'tell stories that matter'],
+    pie: 'If you think we could be a good fit, write to me at<br><a href="mailto:camiguajardo08@gmail.com">camiguajardo08@gmail.com</a>, I’d love to chat!',
+  },
+  ca: {
+    roles: 'Disseny gràfic, direcció<br class="d"> d’art,<br class="m"> edició de vídeo<br class="d"> i motion graphics',
+    fields: 'per a cinema i publicitat',
+    quien: 'Qui soc?', hola: 'Hola!', contacto: 'Contacte', idioma: 'Idioma', volver: 'Tornar', cerrar: 'Tancar',
+    anterior: 'Anterior', siguiente: 'Següent', siguienteProyecto: 'Següent projecte:',
+    stage: 'Categories de treballs (arrossega o fes scroll)',
+    cv: 'Currículum',   // el CV en catalán es el de castellano
+    tituloImg: '/media/hola-soc-la-camila', tituloAlt: 'hola! soc la camila',
+    bio: [
+      'Quan tenia 8 anys vaig dissenyar un logo per animar la meva àvia a fer classes de costura (spoiler: no les va fer mai, però encara guarda la meva creació). Als 10 ja tenia un petit “negoci” embellint les presentacions de feina de les amigues de la meva mare. No coneixia les paraules “publicitat” ni “disseny gràfic”, però ja sabia que això era el meu. Avui continuo sentint el mateix: m’apassiona com una imatge pot evocar emocions i explicar una història abans que ningú digui una paraula.',
+      'Actualment soc grafista a la productora Sábado Time, a Barcelona, on gaudeixo acompanyant projectes de cinema i audiovisuals des del guió fins a la pantalla. Dissenyo els dossiers i les presentacions de l’etapa de desenvolupament, m’encarrego dels requeriments gràfics del departament d’art durant el rodatge i creo els grafismes de postproducció i els materials promocionals per a l’estrena i la difusió.',
+      'Vaig arribar al cinema després de diversos anys en agències de publicitat i equips in-house, on vaig guanyar ofici i rapidesa treballant en direcció d’art, disseny gràfic digital i imprès, motion graphics, edició de vídeo i generació d’imatges i vídeo amb IA per a marques d’alimentació, automoció, bellesa, turisme i agrotech.',
+      'Soc publicista amb un minor en Ciències Socials i diplomada en Estudis de Gènere. Aquesta mirada m’acompanya sempre: crec en el visual com una eina per explicar històries que importen i, al capdavall, impulsar canvis reals.',
+    ],
+    destacados: ['això era el meu', 'des del guió fins a la pantalla.', 'diversos anys en agències de publicitat i equips in-house', 'explicar històries que importen'],
+    pie: 'Si creus que podríem encaixar, escriu-me a<br><a href="mailto:camiguajardo08@gmail.com">camiguajardo08@gmail.com</a>, m’encantaria parlar-ne!',
+  },
+};
+const UI = window.UI = Object.assign({}, UI_ES, UI_TR[LANG] || {});
+
+/* Textos de las fichas (clave: el texto en castellano tal cual está en CONTENIDO / CATEGORIAS) */
+const TRAD = {
+  en: {
+    'Diseño\npublicitario\ndigital': 'Digital\nadvertising\ndesign',
+    'Diseño\npublicitario\nimpreso': 'Print\nadvertising\ndesign',
+    'Dirección de arte\ny producción\nde contenido': 'Art direction\nand content\nproduction',
+    'Diseño publicitario digital': 'Digital advertising design',
+    'Diseño publicitario impreso': 'Print advertising design',
+    'Dirección de arte y producción de contenido': 'Art direction and content production',
+    'He creado contenido digital para redes sociales, tanto orgánico como de campañas pagadas, para marcas de industrias muy distintas: desde alimentos para niños, con un tono lúdico, hasta sectores más maduros como automoción y turismo. Eso me enseñó a adaptarme y a comunicar visualmente con públicos muy diversos.':
+      'I’ve created digital content for social media, both organic and paid campaigns, for brands in very different industries: from kids’ food, with a playful tone, to more mature sectors like automotive and travel. That taught me to adapt and communicate visually with very diverse audiences.',
+    'Participo en todo el proceso creativo, desde el brainstorming mensual para potenciar el engagement hasta la ejecución semanal de posts, stories, reels y otros formatos. Diseño cada pieza desde cero con diseño gráfico, ilustración, composición y retoque, y complemento el trabajo con IA generativa de imagen y video. Cuando la pieza lo pide, le doy vida con motion graphics, principalmente en After Effects, para construir narrativas visuales que refuercen la voz y la personalidad de cada marca.':
+      'I take part in the whole creative process, from the monthly brainstorm to boost engagement to the weekly execution of posts, stories, reels and other formats. I design every piece from scratch with graphic design, illustration, composition and retouching, and complement the work with generative AI for images and video. When a piece calls for it, I bring it to life with motion graphics, mainly in After Effects, to build visual narratives that reinforce each brand’s voice and personality.',
+    'adaptarme y a comunicar visualmente con públicos muy diversos.': 'adapt and communicate visually with very diverse audiences.',
+    'en todo el proceso creativo': 'the whole creative process',
+    'Posts para marcas de alimentación': 'Posts for food brands',
+    'motion graphics para Panrico': 'motion graphics for Panrico',
+    'motion graphics para Chocolinas': 'motion graphics for Chocolinas',
+    'motion graphics campaña Día del Niño': 'Children’s Day campaign motion graphics',
+    'motion graphics campaña Día de la Madre': 'Mother’s Day campaign motion graphics',
+    'IA generativa y fotomontaje para 3D de nuevo producto': 'Generative AI and photomontage for a new product’s 3D render',
+    'motion graphics para marca agrotech': 'motion graphics for an agrotech brand',
+    'IA y motion graphics para marca agrotech': 'AI and motion graphics for an agrotech brand',
+    'Posts para marca automotriz': 'Posts for an automotive brand',
+    'Pantallas para sucursales en distintos países de Latinoamérica': 'Screens for branches in several Latin American countries',
+    'Grafismos para postproducción y diseño de material promocional para la película El Director, largometraje dirigido por Dani de la Orden y producido por Sábado Time en conjunto con Beta Fiction Spain, estrenada en noviembre 2026.':
+      'Post-production graphics and promotional material design for the film El Director, a feature film directed by Dani de la Orden and produced by Sábado Time together with Beta Fiction Spain, released in November 2026.',
+    'Póster y Title Treatment creados por Wildpony.': 'Poster and title treatment by Wildpony.',
+    'Grafismos para postproducción y diseño de material promocional': 'Post-production graphics and promotional material design',
+    'Diseño de créditos finales': 'End credits design',
+    'Diseño y animación de cartelas iniciales': 'Opening title cards design and animation',
+    'Grafismo de pantalla de móvil para montaje en postproducción': 'Phone screen graphics for post-production editing',
+    'Post para redes': 'Social media post',
+    'Newsletter promocional': 'Promotional newsletter',
+    'Diseño gráfico de material promocional para la película A fuego, largometraje dirigido por Estel Díaz y producido por Atresmedia Cine, Sábado Time y A Contracorriente Films, estrenado en agosto 2026.':
+      'Promotional material graphic design for the film A fuego, a feature film directed by Estel Díaz and produced by Atresmedia Cine, Sábado Time and A Contracorriente Films, released in August 2026.',
+    'Diseño gráfico de material promocional': 'Promotional material graphic design',
+    'Diseño de one page para prensa': 'Press one-pager design',
+    'Cartela de preestreno en cines': 'Pre-release title card for cinemas',
+    'Invitación al pase especial': 'Invitation to the special screening',
+    'Portada de Spotify para A fuego de Ruslana, canción oficial de la película': 'Spotify cover for A fuego by Ruslana, the film’s official song',
+    'Diseño gráfico de material promocional para la película Sucia, documental dirigido por Bàrbara Mestanza y Marc Pujolar y producido por Indiana Films, Sábado Time y 3Cat, estrenado en noviembre 2026.':
+      'Promotional material graphic design for the film Sucia, a documentary directed by Bàrbara Mestanza and Marc Pujolar and produced by Indiana Films, Sábado Time and 3Cat, released in November 2026.',
+    'Póster y Title Treatment realizados por otro estudio.': 'Poster and title treatment by another studio.',
+    'Diseño de banners para web': 'Web banner design',
+    'Posts estáticos para redes': 'Static social media posts',
+    'Diseño de photocall para los pases de estreno': 'Photocall design for the premiere screenings',
+    'Posts animados para redes': 'Animated social media posts',
+    'Gráfica de la encuesta del film': 'Graphic with the film’s survey results',
+    'Photocall en los pases de estreno': 'Photocall at the premiere screenings',
+    'Grafismos para postproducción y diseño de material promocional para la película La Superviviente, documental dirigido por Kike Maíllo y producido por Filmin, Sábado Time, 3Cat y Borsalino.':
+      'Post-production graphics and promotional material design for the film La Superviviente, a documentary directed by Kike Maíllo and produced by Filmin, Sábado Time, 3Cat and Borsalino.',
+    'Animación de chyrons para montaje en postproducción': 'Chyron animation for post-production editing',
+    'Diseño de chyrons para montaje en postproducción': 'Chyron design for post-production editing',
+    'Posts para redes': 'Social media posts',
+    'He diseñado y preparado artes finales para todo tipo de materiales impresos: desde folletos y piezas editoriales hasta publicidad exterior de gran formato, como carteles para marquesinas.':
+      'I’ve designed and prepared final artwork for all kinds of printed materials: from brochures and editorial pieces to large-format outdoor advertising, such as bus shelter posters.',
+    'Entre los proyectos de mayor escala están el vinilado completo de un tranvía del TRAM de Barcelona y el conjunto de piezas para un stand en una feria de alimentación, formatos en los que cada detalle técnico cuenta para que la pieza funcione al tamaño real y se imprima con la máxima calidad e impacto visual.':
+      'My largest-scale projects include the full wrap of a TRAM tram in Barcelona and the set of pieces for a stand at a food trade fair, formats where every technical detail counts so the piece works at full size and prints with maximum quality and visual impact.',
+    'todo tipo de materiales impresos': 'all kinds of printed materials',
+    'cada detalle técnico cuenta': 'every technical detail counts',
+    'Vinilado completo de tranvía del TRAM de Barcelona': 'Full wrap of a Barcelona TRAM tram',
+    'Mupis para campaña de lanzamiento': 'Street posters for a launch campaign',
+    'Stand para feria de alimentación': 'Stand for a food trade fair',
+    'Folletos en distintos formatos': 'Brochures in different formats',
+    'He liderado la dirección de arte de producciones para redes sociales y spots de TV: desarrollé conceptos, ideas y guiones cuando hacía falta, diseñé y ambienté los sets, dirigí las sesiones de fotos y me encargué del retoque.':
+      'I’ve led the art direction of productions for social media and TV commercials: I developed concepts, ideas and scripts when needed, designed and dressed the sets, directed the photo shoots and handled the retouching.',
+    'En los spots de TV gestioné la preproducción junto a la productora externa, supervisé el casting, el vestuario, las actuaciones y el rodaje, y creé el bumper animado de cierre. Así pude acompañar el proceso de principio a fin y asegurar un resultado visual coherente.':
+      'On the TV commercials I managed pre-production with the external production company, supervised casting, wardrobe, performances and the shoot, and created the animated closing bumper. That let me follow the process from start to finish and ensure a coherent visual result.',
+    'En redes sociales trabajé en la preproducción y la postproducción de sesiones de foto y video internas, en rodajes exteriores para TikTok y Reels, y en contenido producido externamente, como podcasts y las piezas derivadas de cada episodio.':
+      'On social media I worked on the pre- and post-production of in-house photo and video shoots, on outdoor shoots for TikTok and Reels, and on externally produced content, such as podcasts and the pieces derived from each episode.',
+    'dirección de arte de producciones para redes sociales y spots de TV': 'the art direction of productions for social media and TV commercials',
+    'acompañar el proceso de principio a fin': 'follow the process from start to finish',
+    'Dirección de arte de spot de TV para marca automotriz': 'Art direction of a TV commercial for an automotive brand',
+    'Detrás de cámaras del rodaje': 'Behind the scenes of the shoot',
+    'Creación de contenido para TikTok y Reels': 'Content creation for TikTok and Reels',
+    'Piezas derivadas de podcast': 'Podcast spin-off pieces',
+    'Edición de clips y doblaje con IA': 'Clip editing and AI dubbing',
+    'Sesión de fotos para marca de helados': 'Photo shoot for an ice cream brand',
+  },
+  ca: {
+    'Diseño\npublicitario\ndigital': 'Disseny\npublicitari\ndigital',
+    'Diseño\npublicitario\nimpreso': 'Disseny\npublicitari\nimprès',
+    'Dirección de arte\ny producción\nde contenido': 'Direcció d’art\ni producció\nde contingut',
+    'Diseño publicitario digital': 'Disseny publicitari digital',
+    'Diseño publicitario impreso': 'Disseny publicitari imprès',
+    'Dirección de arte y producción de contenido': 'Direcció d’art i producció de contingut',
+    'He creado contenido digital para redes sociales, tanto orgánico como de campañas pagadas, para marcas de industrias muy distintas: desde alimentos para niños, con un tono lúdico, hasta sectores más maduros como automoción y turismo. Eso me enseñó a adaptarme y a comunicar visualmente con públicos muy diversos.':
+      'He creat contingut digital per a xarxes socials, tant orgànic com de campanyes pagades, per a marques d’indústries molt diferents: des d’aliments per a nens, amb un to lúdic, fins a sectors més madurs com l’automoció i el turisme. Això em va ensenyar a adaptar-me i a comunicar visualment amb públics molt diversos.',
+    'Participo en todo el proceso creativo, desde el brainstorming mensual para potenciar el engagement hasta la ejecución semanal de posts, stories, reels y otros formatos. Diseño cada pieza desde cero con diseño gráfico, ilustración, composición y retoque, y complemento el trabajo con IA generativa de imagen y video. Cuando la pieza lo pide, le doy vida con motion graphics, principalmente en After Effects, para construir narrativas visuales que refuercen la voz y la personalidad de cada marca.':
+      'Participo en tot el procés creatiu, des del brainstorming mensual per potenciar l’engagement fins a l’execució setmanal de posts, stories, reels i altres formats. Dissenyo cada peça des de zero amb disseny gràfic, il·lustració, composició i retoc, i complemento la feina amb IA generativa d’imatge i vídeo. Quan la peça ho demana, li dono vida amb motion graphics, principalment a After Effects, per construir narratives visuals que reforcin la veu i la personalitat de cada marca.',
+    'adaptarme y a comunicar visualmente con públicos muy diversos.': 'adaptar-me i a comunicar visualment amb públics molt diversos.',
+    'en todo el proceso creativo': 'tot el procés creatiu',
+    'Posts para marcas de alimentación': 'Posts per a marques d’alimentació',
+    'motion graphics para Panrico': 'motion graphics per a Panrico',
+    'motion graphics para Chocolinas': 'motion graphics per a Chocolinas',
+    'motion graphics campaña Día del Niño': 'motion graphics per al Dia de l’Infant',
+    'motion graphics campaña Día de la Madre': 'motion graphics per al Dia de la Mare',
+    'IA generativa y fotomontaje para 3D de nuevo producto': 'IA generativa i fotomuntatge per al 3D d’un producte nou',
+    'motion graphics para marca agrotech': 'motion graphics per a una marca agrotech',
+    'IA y motion graphics para marca agrotech': 'IA i motion graphics per a una marca agrotech',
+    'Posts para marca automotriz': 'Posts per a una marca d’automoció',
+    'Pantallas para sucursales en distintos países de Latinoamérica': 'Pantalles per a sucursals de diversos països de Llatinoamèrica',
+    'Grafismos para postproducción y diseño de material promocional para la película El Director, largometraje dirigido por Dani de la Orden y producido por Sábado Time en conjunto con Beta Fiction Spain, estrenada en noviembre 2026.':
+      'Grafismes per a postproducció i disseny de material promocional per a la pel·lícula El Director, llargmetratge dirigit per Dani de la Orden i produït per Sábado Time juntament amb Beta Fiction Spain, estrenat el novembre del 2026.',
+    'Póster y Title Treatment creados por Wildpony.': 'Pòster i title treatment creats per Wildpony.',
+    'Grafismos para postproducción y diseño de material promocional': 'Grafismes per a postproducció i disseny de material promocional',
+    'Diseño de créditos finales': 'Disseny dels crèdits finals',
+    'Diseño y animación de cartelas iniciales': 'Disseny i animació de les cartel·les inicials',
+    'Grafismo de pantalla de móvil para montaje en postproducción': 'Grafisme de pantalla de mòbil per al muntatge de postproducció',
+    'Post para redes': 'Post per a xarxes',
+    'Newsletter promocional': 'Newsletter promocional',
+    'Diseño gráfico de material promocional para la película A fuego, largometraje dirigido por Estel Díaz y producido por Atresmedia Cine, Sábado Time y A Contracorriente Films, estrenado en agosto 2026.':
+      'Disseny gràfic de material promocional per a la pel·lícula A fuego, llargmetratge dirigit per Estel Díaz i produït per Atresmedia Cine, Sábado Time i A Contracorriente Films, estrenat l’agost del 2026.',
+    'Diseño gráfico de material promocional': 'Disseny gràfic de material promocional',
+    'Diseño de one page para prensa': 'Disseny de one page per a premsa',
+    'Cartela de preestreno en cines': 'Cartel·la de preestrena als cinemes',
+    'Invitación al pase especial': 'Invitació al passi especial',
+    'Portada de Spotify para A fuego de Ruslana, canción oficial de la película': 'Portada de Spotify per a A fuego de Ruslana, cançó oficial de la pel·lícula',
+    'Diseño gráfico de material promocional para la película Sucia, documental dirigido por Bàrbara Mestanza y Marc Pujolar y producido por Indiana Films, Sábado Time y 3Cat, estrenado en noviembre 2026.':
+      'Disseny gràfic de material promocional per a la pel·lícula Sucia, documental dirigit per Bàrbara Mestanza i Marc Pujolar i produït per Indiana Films, Sábado Time i 3Cat, estrenat el novembre del 2026.',
+    'Póster y Title Treatment realizados por otro estudio.': 'Pòster i title treatment fets per un altre estudi.',
+    'Diseño de banners para web': 'Disseny de bàners per a web',
+    'Posts estáticos para redes': 'Posts estàtics per a xarxes',
+    'Diseño de photocall para los pases de estreno': 'Disseny de photocall per als passis d’estrena',
+    'Posts animados para redes': 'Posts animats per a xarxes',
+    'Gráfica de la encuesta del film': 'Gràfica de l’enquesta del film',
+    'Photocall en los pases de estreno': 'Photocall als passis d’estrena',
+    'Grafismos para postproducción y diseño de material promocional para la película La Superviviente, documental dirigido por Kike Maíllo y producido por Filmin, Sábado Time, 3Cat y Borsalino.':
+      'Grafismes per a postproducció i disseny de material promocional per a la pel·lícula La Superviviente, documental dirigit per Kike Maíllo i produït per Filmin, Sábado Time, 3Cat i Borsalino.',
+    'Animación de chyrons para montaje en postproducción': 'Animació de chyrons per al muntatge de postproducció',
+    'Diseño de chyrons para montaje en postproducción': 'Disseny de chyrons per al muntatge de postproducció',
+    'Posts para redes': 'Posts per a xarxes',
+    'He diseñado y preparado artes finales para todo tipo de materiales impresos: desde folletos y piezas editoriales hasta publicidad exterior de gran formato, como carteles para marquesinas.':
+      'He dissenyat i preparat arts finals per a tota mena de materials impresos: des de fullets i peces editorials fins a publicitat exterior de gran format, com cartells per a marquesines.',
+    'Entre los proyectos de mayor escala están el vinilado completo de un tranvía del TRAM de Barcelona y el conjunto de piezas para un stand en una feria de alimentación, formatos en los que cada detalle técnico cuenta para que la pieza funcione al tamaño real y se imprima con la máxima calidad e impacto visual.':
+      'Entre els projectes de més envergadura hi ha el vinilat complet d’un tramvia del TRAM de Barcelona i el conjunt de peces per a un estand en una fira d’alimentació, formats en què cada detall tècnic compta perquè la peça funcioni a mida real i s’imprimeixi amb la màxima qualitat i impacte visual.',
+    'todo tipo de materiales impresos': 'tota mena de materials impresos',
+    'cada detalle técnico cuenta': 'cada detall tècnic compta',
+    'Vinilado completo de tranvía del TRAM de Barcelona': 'Vinilat complet d’un tramvia del TRAM de Barcelona',
+    'Mupis para campaña de lanzamiento': 'Mupis per a una campanya de llançament',
+    'Stand para feria de alimentación': 'Estand per a una fira d’alimentació',
+    'Folletos en distintos formatos': 'Fullets en diferents formats',
+    'He liderado la dirección de arte de producciones para redes sociales y spots de TV: desarrollé conceptos, ideas y guiones cuando hacía falta, diseñé y ambienté los sets, dirigí las sesiones de fotos y me encargué del retoque.':
+      'He liderat la direcció d’art de produccions per a xarxes socials i espots de televisió: vaig desenvolupar conceptes, idees i guions quan calia, vaig dissenyar i ambientar els sets, vaig dirigir les sessions de fotos i em vaig encarregar del retoc.',
+    'En los spots de TV gestioné la preproducción junto a la productora externa, supervisé el casting, el vestuario, las actuaciones y el rodaje, y creé el bumper animado de cierre. Así pude acompañar el proceso de principio a fin y asegurar un resultado visual coherente.':
+      'En els espots de televisió vaig gestionar la preproducció amb la productora externa, vaig supervisar el càsting, el vestuari, les actuacions i el rodatge, i vaig crear el bumper animat de tancament. Així vaig poder acompanyar el procés de principi a fi i assegurar un resultat visual coherent.',
+    'En redes sociales trabajé en la preproducción y la postproducción de sesiones de foto y video internas, en rodajes exteriores para TikTok y Reels, y en contenido producido externamente, como podcasts y las piezas derivadas de cada episodio.':
+      'A les xarxes socials vaig treballar en la preproducció i la postproducció de sessions de foto i vídeo internes, en rodatges exteriors per a TikTok i Reels, i en contingut produït externament, com pòdcasts i les peces derivades de cada episodi.',
+    'dirección de arte de producciones para redes sociales y spots de TV': 'la direcció d’art de produccions per a xarxes socials i espots de televisió',
+    'acompañar el proceso de principio a fin': 'acompanyar el procés de principi a fi',
+    'Dirección de arte de spot de TV para marca automotriz': 'Direcció d’art d’un espot de televisió per a una marca d’automoció',
+    'Detrás de cámaras del rodaje': 'Darrere les càmeres del rodatge',
+    'Creación de contenido para TikTok y Reels': 'Creació de contingut per a TikTok i Reels',
+    'Piezas derivadas de podcast': 'Peces derivades d’un pòdcast',
+    'Edición de clips y doblaje con IA': 'Edició de clips i doblatge amb IA',
+    'Sesión de fotos para marca de helados': 'Sessió de fotos per a una marca de gelats',
+  },
+};
+const tr = s => (s && TRAD[LANG] && TRAD[LANG][s]) || s;
+
+/* Pasar los textos de la página al idioma (antes de que se arme la escritura de "Quién soy") */
+(() => {
+  const $ = q => document.querySelector(q), $$ = q => document.querySelectorAll(q);
+  $('.head .roles').innerHTML = UI.roles;
+  $('.head .fields').textContent = UI.fields;
+  $('#doll .bubble').textContent = UI.quien;
+  $('#dollHit').setAttribute('aria-label', UI.quien);
+  $$('.social').forEach(n => n.setAttribute('aria-label', UI.contacto));
+  $('#stage').setAttribute('aria-label', UI.stage);
+  $$('.back').forEach(n => n.setAttribute('aria-label', UI.volver));
+  $('#lbClose').setAttribute('aria-label', UI.cerrar); $('#lbPrev').setAttribute('aria-label', UI.anterior); $('#lbNext').setAttribute('aria-label', UI.siguiente);
+  const t = $('.about-head .sal-base'); t.src = UI.tituloImg + '-cami.webp'; t.alt = UI.tituloAlt; $('.about-head .sal-la').src = UI.tituloImg + '-la.webp';
+  if (UI.bio) $('#aboutBody').innerHTML = UI.bio.map(p => `<p>${p}</p>`).join('');
+  if (UI.pie) $('.about-foot p').innerHTML = UI.pie;
+  const cv = $('.about-foot .cv'); cv.textContent = UI.cv; cv.href = UI.cvUrl;
+  // selector de idioma: enlaces a /, /en/ y /ca/ manteniendo la ficha abierta
+  const lang = $('.lang'); lang.setAttribute('aria-label', UI.idioma);
+  const OPC = [['es', 'ES', '/'], ['en', 'EN', '/en/'], ['ca', 'CAT', '/ca/']];
+  lang.innerHTML = OPC.map(([k, txt, url]) => k === LANG ? `<b>${txt}</b>` : `<a href="${url}" hreflang="${k}">${txt}</a>`).join('<i>|</i>');
+  lang.querySelectorAll('a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); location.href = a.getAttribute('href') + location.hash; }));
+})();
+
+/* ===== Categorías: portada, título y enlace =====
+   Para cambiar una portada, cambia "media" (imagen .webp o video .mp4). */
+const CATEGORIAS = [
+  { titulo: "El director", id: "el-director", enlace: "", media: "/media/portadas/el-director.webp", movil: "/media/portadas/movil/el-director.webp" },
+  { titulo: "Sucia", id: "sucia", enlace: "", media: "/media/portadas/sucia.webp", movil: "/media/portadas/movil/sucia.webp" },
+  { titulo: "La superviviente", id: "la-superviviente", enlace: "", media: "/media/portadas/la-superviviente.webp", movil: "/media/portadas/movil/la-superviviente.webp" },
+  { titulo: "A fuego", id: "a-fuego", enlace: "", media: "/media/portadas/a-fuego.webp", movil: "/media/portadas/movil/a-fuego.webp" },
+  { titulo: "Diseño publicitario digital", id: "diseno-publicitario-digital", enlace: "", media: "/media/portadas/diseno-publicitario-digital.webp", movil: "/media/portadas/movil/diseno-publicitario-digital.webp" },
+  { titulo: "Diseño publicitario impreso", id: "diseno-publicitario-impreso", enlace: "", media: "/media/portadas/diseno-publicitario-impreso.webp", movil: "/media/portadas/movil/diseno-publicitario-impreso.webp" },
+  { titulo: "Dirección de arte y producción de contenido", id: "direccion-de-arte", enlace: "", media: "/media/portadas/direccion-de-arte.webp", movil: "/media/portadas/movil/direccion-de-arte.webp" },
+];
+CATEGORIAS.forEach(k => { k.titulo = tr(k.titulo); });
+
+const stage = document.getElementById('stage');
+const ring  = document.getElementById('ring');
+
+const esMovil = () => matchMedia('(max-aspect-ratio: 1/1)').matches;
+/* Estadísticas (GoatCounter, sin cookies): cada ficha y "Quién soy" cuentan como una página; clics en CV/mail/LinkedIn como eventos */
+function contar(id, evento) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(evento
+    ? { path: id, title: id, event: true }
+    : { path: location.pathname + '#' + id, title: id }); } catch (e) {}
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  if (a.href.includes('CV-Camila')) contar('clic-curriculum', true);
+  else if (a.href.startsWith('mailto:')) contar('clic-mail', true);
+  else if (a.href.includes('linkedin.com')) contar('clic-linkedin', true);
+});
+/* Repetimos las categorías hasta completar el círculo (mín. 12 tarjetas) */
+const reps = Math.max(2, Math.ceil(12 / CATEGORIAS.length));
+const N = CATEGORIAS.length * reps;
+const STEP = 360 / N;
+const cards = [];
+for (let i = 0; i < N; i++) {
+  const c = CATEGORIAS[i % CATEGORIAS.length];
+  const a = document.createElement('a');
+  a.className = 'card'; a.href = c.id ? '#' + c.id : (c.enlace || '#'); a.draggable = false;
+  if (c.id) a.dataset.cat = c.id;
+  if (i >= CATEGORIAS.length) a.tabIndex = -1;
+  const isVideo = /\.mp4$/i.test(c.media);
+  a.innerHTML = (isVideo
+      ? `<video src="${c.media}" muted loop playsinline autoplay preload="metadata"></video>`
+      : `<img src="${esMovil() && c.movil ? c.movil : c.media}" data-h="${c.media}" data-v="${c.movil || c.media}" alt="" loading="lazy" draggable="false">`)
+    + `<span class="tag">${c.titulo}</span><span class="big">${c.titulo}</span>`;
+  ring.appendChild(a);
+  cards.push(a);
+}
+
+let W, H, cardW, cardH, R, P, SHIFT;
+function layout() {
+  W = innerWidth; H = innerHeight;
+  const portrait = W / H <= 1;
+  // en móvil, portadas verticales 9:16 y de a dos
+  const prop = portrait ? 16 / 9 : 0.62;
+  cardW = portrait ? W * 0.43 : W * 0.30;
+  cardH = cardW * prop;
+  const maxH = H * (portrait ? 0.40 : 0.36);
+  if (cardH > maxH) { cardH = maxH; cardW = cardH / prop; }
+  cards.forEach(c => { const im = c.querySelector('img'); if (im) { const src = portrait ? im.dataset.v : im.dataset.h; if (im.getAttribute('src') !== src) im.src = src; } });
+  R = (cardW * 1.035) / (2 * Math.sin(STEP * Math.PI / 360));
+  P = 2 * R;
+  SHIFT = 0.4 * R;
+  ring.style.perspective = '';
+  stage.style.perspective = P + 'px';
+  stage.style.perspectiveOrigin = `50% ${portrait ? 64 : 49}%`;
+  cards.forEach(c => { c.style.width = cardW + 'px'; c.style.height = cardH + 'px';
+                       c.style.marginLeft = -cardW / 2 + 'px'; c.style.marginTop = -cardH / 2 + 'px'; });
+  render();
+}
+
+/* ===== Rotación con inercia y "imán" a la tarjeta más cercana ===== */
+let rot = -1.5 * STEP, target = -1.5 * STEP;   // las 4 primeras centradas al abrir
+function render() {
+  for (let i = 0; i < N; i++) {
+    let a = ((i * STEP + rot) % 360 + 540) % 360 - 180;   // -180..180
+    const visible = Math.cos(a * Math.PI / 180) > -0.02;
+    const el = cards[i];
+    el.style.visibility = visible ? 'visible' : 'hidden';
+    if (visible) el.style.transform = `translateZ(${SHIFT}px) rotateY(${-a}deg) translateZ(${-R}px)`;
+    const v = el.firstElementChild;
+    if (v.tagName === 'VIDEO') { if (visible && v.paused) v.play().catch(()=>{}); else if (!visible && !v.paused) v.pause(); }
+  }
+}
+function snap() { target = Math.round((target - STEP / 2) / STEP) * STEP + STEP / 2; }
+let snapTimer;
+/* Scroll automático al acercar el cursor a los bordes */
+let px = -1, py = -1, edgeOn = false, lastTick = performance.now();
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { px = e.clientX; py = e.clientY; } });
+document.addEventListener('pointerleave', () => { px = py = -1; });
+function edgeScroll(dt) {
+  const zone = W * 0.12, band = cardH * 1.1;
+  const cy = ring.getBoundingClientRect().top;
+  let v = 0;
+  if (!dragging && !window.aboutOpen && !window.catOpen && px >= 0 && Math.abs(py - cy) < band) {
+    if (px < zone) v = (1 - px / zone);
+    else if (px > W - zone) v = -(1 - (W - px) / zone);
+  }
+  if (v) { target += v * 70 * dt; edgeOn = true; }          // hasta ~70°/s
+  else if (edgeOn) { edgeOn = false; snap(); }
+}
+function tick() {
+  const now = performance.now(), dt = Math.min(0.05, (now - lastTick) / 1000); lastTick = now;
+  edgeScroll(dt);
+  const d = target - rot;
+  if (Math.abs(d) > 0.01) { rot += d * 0.1; render(); }
+  requestAnimationFrame(tick);
+}
+
+/* Scroll (rueda o trackpad, vertical u horizontal) */
+addEventListener('wheel', e => {
+  if (window.aboutOpen || window.catOpen) return;
+  e.preventDefault();
+  const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  target -= delta * 0.06;
+  clearTimeout(snapTimer); snapTimer = setTimeout(snap, 160);
+}, { passive: false });
+
+/* Arrastrar con mouse o dedo */
+let dragging = false, startX = 0, startTarget = 0, moved = 0, lastX = 0, vel = 0, lastT = 0;
+stage.addEventListener('pointerdown', e => {
+  dragging = true; moved = 0; startX = lastX = e.clientX; startTarget = target; lastT = performance.now(); vel = 0;
+  stage.setPointerCapture(e.pointerId); stage.classList.add('dragging');
+});
+stage.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx));
+  target = startTarget + dx * (STEP / (cardW * 0.8));
+  const now = performance.now(); vel = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
+});
+function endDrag() {
+  if (!dragging) return; dragging = false; stage.classList.remove('dragging');
+  target += vel * 120 * (STEP / (cardW * 0.8)) * 4; snap();
+}
+stage.addEventListener('pointerup', e => {
+  const wasClick = moved < 6;
+  endDrag();
+  if (wasClick) {  // al soltar sin arrastrar, abrimos la tarjeta que esté debajo
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const card = el && el.closest('.card');
+    if (card && card.dataset.cat && window.openCategory) window.openCategory(card.dataset.cat, card);   // las demás aún no llevan a nada
+  }
+});
+stage.addEventListener('pointercancel', endDrag);
+ring.addEventListener('click', e => e.preventDefault());   // la navegación la maneja pointerup
+
+/* Teclado */
+addEventListener('keydown', e => {
+  if (window.aboutOpen || window.catOpen) return;
+  if (e.key === 'ArrowRight') { target -= STEP; snap(); }
+  if (e.key === 'ArrowLeft')  { target += STEP; snap(); }
+});
+
+addEventListener('resize', layout);
+layout(); tick();
+
+/* ===== Muñeca que sigue el cursor ===== */
+const doll = document.getElementById('doll');
+const hit = document.getElementById('dollHit');
+
+/* Globo "¿Quién soy?" */
+let hideTimer;
+const show = () => { clearTimeout(hideTimer); doll.classList.add('show'); };
+const hide = () => { hideTimer = setTimeout(() => doll.classList.remove('show'), 250); };
+hit.addEventListener('pointerenter', show);
+hit.addEventListener('pointerleave', hide);
+doll.querySelector('.bubble').addEventListener('pointerenter', show);
+doll.querySelector('.bubble').addEventListener('pointerleave', hide);
+/* ===== Abrir / cerrar "Quién soy" ===== */
+const page = document.querySelector('.page');
+const body = document.getElementById('aboutBody');
+const aboutView = document.getElementById('aboutView');
+/* Frases que se destacan en naranjo al terminar de escribirse (en este orden) */
+const DESTACADOS = UI.destacados;   // frases en castellano: ver UI_ES más arriba
+// Cada letra del texto en su propio <span> para "escribirlo" en negro; los destacados van dentro de <mark>
+body.querySelectorAll('p').forEach(p => {
+  let t = p.textContent;
+  DESTACADOS.forEach(f => { t = t.replace(f, '\u0001' + f + '\u0002'); });
+  p.innerHTML = t.replace(/\u0001|\u0002|[^\s]|\s+/g, ch =>
+    ch === '\u0001' ? '<mark class="hl">' : ch === '\u0002' ? '</mark>' :
+    /\s/.test(ch) ? ch : `<span class="c">${ch}</span>`);
+});
+const letters = [...body.querySelectorAll('.c')];
+const marks = DESTACADOS.map(f => [...body.querySelectorAll('mark.hl')].find(m => m.textContent === f)).filter(Boolean);
+let hlTimers = [];
+function resetHighlights() {
+  hlTimers.forEach(clearTimeout); hlTimers = [];
+  marks.forEach(m => { m.classList.remove('go'); delete m.dataset.queued; m.querySelectorAll('.c').forEach(c => c.style.transitionDelay = ''); });
+}
+// Índice de la última letra de cada destacado: cuando la escritura llega ahí, se destaca
+const markEnd = marks.map(m => letters.indexOf([...m.querySelectorAll('.c')].pop()));
+function highlight(m) {
+  const chars = [...m.querySelectorAll('.c')];
+  const dur = Math.max(450, m.textContent.length * 22);          // como un rotulador: más largo, más tiempo
+  m.style.setProperty('--d', dur + 'ms');
+  chars.forEach((c, i) => c.style.transitionDelay = (i / chars.length * dur * 0.9) + 'ms');
+  m.classList.add('go');
+}
+let typeRaf, typeStart;
+function startTyping(delay) {
+  cancelAnimationFrame(typeRaf); resetHighlights();
+  letters.forEach(l => l.classList.remove('on'));
+  typeStart = performance.now() + delay;
+  const perSec = 260;   // letras por segundo
+  let done = 0;
+  (function step(now) {
+    const n = Math.floor(Math.max(0, now - typeStart) / 1000 * perSec);
+    for (let i = done; i < Math.min(n, letters.length); i++) letters[i].classList.add('on');
+    done = Math.max(done, Math.min(n, letters.length));
+    // en cuanto se termina de escribir una frase destacada, entra su rotulador (un poquito después)
+    marks.forEach((m, k) => {
+      if (n > markEnd[k] && !m.dataset.queued) { m.dataset.queued = 1; hlTimers.push(setTimeout(() => highlight(m), 120)); }
+    });
+    if (n < letters.length) typeRaf = requestAnimationFrame(step);
+  })(performance.now());
+}
+window.aboutOpen = false;
+let settleTimer;
+function settle() { if (!window.aboutOpen) return; page.classList.add('settled'); window.dispatchEvent(new Event('doll-still')); apagarLa(); }
+/* Cuando ya está todo cargado y la vista quieta, el "la" de "camila" parpadea y se apaga */
+const saludo = document.querySelector('.saludo'); let apagonTimer;
+function apagarLa() {
+  clearTimeout(apagonTimer);
+  if (!window.aboutOpen || !page.classList.contains('settled') || document.getElementById('loader')) return;
+  apagonTimer = setTimeout(() => saludo.classList.add('apagada'), 1400);
+}
+addEventListener('carga-lista', apagarLa);
+function openAbout(instant) {
+  if (window.aboutOpen) return;
+  window.aboutOpen = true; contar('sobre-mi');
+  doll.classList.remove('show');
+  if (instant) { page.classList.add('no-anim'); requestAnimationFrame(() => requestAnimationFrame(() => page.classList.remove('no-anim'))); }
+  window.dispatchEvent(new Event('doll-moving'));
+  page.classList.add('about-mode'); aboutView.setAttribute('aria-hidden', 'false');
+  if (instant) settle(); else settleTimer = setTimeout(settle, 1350);
+  if (location.hash !== '#sobre-mi') history.pushState(null, '', '#sobre-mi');
+  startTyping(instant ? 200 : 1500);
+}
+function closeAbout() {
+  if (!window.aboutOpen) return;
+  clearTimeout(apagonTimer); setTimeout(() => saludo.classList.remove('apagada'), 1300);   // vuelve a estar entera la próxima vez
+  window.aboutOpen = false;
+  clearTimeout(settleTimer);
+  window.dispatchEvent(new Event('doll-moving'));
+  // volver al estado "transformado" sin que se note, y desde ahí animar de vuelta
+  page.classList.add('no-anim'); page.classList.remove('settled'); void doll.offsetWidth;
+  page.classList.remove('no-anim');
+  page.classList.remove('about-mode'); aboutView.setAttribute('aria-hidden', 'true');
+  setTimeout(() => window.dispatchEvent(new Event('doll-still')), 1350);
+  cancelAnimationFrame(typeRaf); resetHighlights();
+  if (location.hash === '#sobre-mi') history.pushState(null, '', location.pathname);
+}
+hit.addEventListener('click', () => openAbout());
+hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAbout(); } });
+doll.querySelector('.bubble').addEventListener('click', e => { e.preventDefault(); openAbout(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !window.catOpen) closeAbout(); });
+document.getElementById('back').addEventListener('click', e => { e.preventDefault(); closeAbout(); });
+addEventListener('popstate', () => { location.hash === '#sobre-mi' ? openAbout() : closeAbout(); window.routeCategory && window.routeCategory(); });
+if (location.hash === '#sobre-mi') openAbout(true);
+</script>
+<script>
+/* ================= CONTENIDO DE CADA CATEGORÍA =================
+   tipo "video": un video (se reproduce solo, en silencio; al clicarlo se ve grande y con sonido)
+   tipo "slides": varias imágenes que van cambiando dentro del mismo recuadro
+   r = proporción ancho/alto del recuadro (1 = cuadrado, 0.5625 = vertical 9:16, 1.777 = 16:9)
+   Las piezas de una fila comparten la altura y se reparten el ancho según su proporción. */
+const M = '/media/categorias/';
+const CONTENIDO = {
+  'diseno-publicitario-digital': {
+    portada: '/media/portadas/diseno-publicitario-digital.webp',
+    titulo: 'Diseño\npublicitario\ndigital',   // \n = salto de línea
+    intro: [
+      'He creado contenido digital para redes sociales, tanto orgánico como de campañas pagadas, para marcas de industrias muy distintas: desde alimentos para niños, con un tono lúdico, hasta sectores más maduros como automoción y turismo. Eso me enseñó a adaptarme y a comunicar visualmente con públicos muy diversos.',
+      'Participo en todo el proceso creativo, desde el brainstorming mensual para potenciar el engagement hasta la ejecución semanal de posts, stories, reels y otros formatos. Diseño cada pieza desde cero con diseño gráfico, ilustración, composición y retoque, y complemento el trabajo con IA generativa de imagen y video. Cuando la pieza lo pide, le doy vida con motion graphics, principalmente en After Effects, para construir narrativas visuales que refuercen la voz y la personalidad de cada marca.',
+    ],
+    destacados: ['adaptarme y a comunicar visualmente con públicos muy diversos.', 'en todo el proceso creativo'],
+    filas: [
+      { etiqueta: 'Alimentación', piezas: [
+        { tipo: 'slides', r: 1, texto: 'Posts para marcas de alimentación', carpeta: 'diseno-publicitario-digital', imgs: ['alimentacion-1','alimentacion-2','alimentacion-3','alimentacion-4','alimentacion-5'] },
+        { tipo: 'video', r: 0.5625, texto: 'motion graphics para Panrico', src: 'diseno-publicitario-digital/panrico-sandwich-league' },
+        { tipo: 'video', r: 0.5625, texto: 'motion graphics para Chocolinas', src: 'diseno-publicitario-digital/chocolinas-navidad' },
+        { tipo: 'video', r: 0.5625, texto: 'motion graphics campaña Día del Niño', src: 'diseno-publicitario-digital/trendy-concurso-dia-del-nino' },
+        { tipo: 'video', r: 0.6857, texto: 'motion graphics campaña Día de la Madre', src: 'diseno-publicitario-digital/trendy-recetas-dia-de-la-madre' },
+      ]},
+      { etiqueta: 'Agro', piezas: [
+        { tipo: 'slides', r: 1, contain: true, texto: 'IA generativa y fotomontaje para 3D de nuevo producto', carpeta: 'diseno-publicitario-digital', imgs: ['basf-1','basf-2','basf-3'] },
+        { tipo: 'video', r: 0.5625, texto: 'motion graphics para marca agrotech', src: 'diseno-publicitario-digital/selectis-folpetis' },
+        { tipo: 'video', r: 0.5625, texto: 'motion graphics para marca agrotech', src: 'diseno-publicitario-digital/bayasant' },
+        { tipo: 'video', r: 0.5625, texto: 'IA y motion graphics para marca agrotech', src: 'diseno-publicitario-digital/dekalb-ficha-producto' },
+      ]},
+      { etiqueta: 'Automoción y turismo', piezas: [
+        { tipo: 'slides', r: 1, texto: 'Posts para marca automotriz', carpeta: 'diseno-publicitario-digital', imgs: ['automocion-1','automocion-2','automocion-3','automocion-4'] },
+        { tipo: 'slides', r: 1.777, wide: true, texto: 'Pantallas para sucursales en distintos países de Latinoamérica', carpeta: 'diseno-publicitario-digital', imgs: ['turismo-1','turismo-2','turismo-3','turismo-4','turismo-5'] },
+      ]},
+    ],
+  },
+
+  'el-director': {
+    portada: '/media/portadas/el-director.webp',
+    titulo: 'El Director',
+    logo: '/media/categorias/el-director/logo-el-director.webp',   // en las películas va el logo en vez del título
+    intro: [
+      'Grafismos para postproducción y diseño de material promocional para la película El Director, largometraje dirigido por Dani de la Orden y producido por Sábado Time en conjunto con Beta Fiction Spain, estrenada en noviembre 2026.',
+    ],
+    nota: 'Póster y Title Treatment creados por Wildpony.',
+    destacados: ['Grafismos para postproducción y diseño de material promocional'],
+    // Dos columnas: a la izquierda las filas, a la derecha `lateral` (imagen larga completa, sin animación)
+    filas: [
+      { etiqueta: 'Créditos iniciales', piezas: [
+        { tipo: 'video', r: 1.777, texto: 'Diseño y animación de cartelas iniciales', src: 'el-director/creditos-iniciales' },
+      ]},
+      { etiqueta: 'Grafismo', piezas: [
+        { tipo: 'video', r: 1.777, texto: 'Grafismo de pantalla de móvil para montaje en postproducción', src: 'el-director/grafismo-pantalla' },
+      ]},
+      { etiqueta: 'Post', piezas: [
+        { tipo: 'slides', r: 0.75, texto: 'Post para redes', carpeta: 'el-director', imgs: ['post-festival-sevilla'] },
+      ]},
+      { etiqueta: 'Newsletter', piezas: [
+        { tipo: 'slides', r: 0.56, texto: 'Newsletter promocional', carpeta: 'el-director', imgs: ['newsletter'] },
+      ]},
+    ],
+    lateral: { texto: 'Diseño de créditos finales', src: 'el-director/creditos-finales' },
+  },
+
+  'a-fuego': {
+    portada: '/media/portadas/a-fuego.webp',
+    titulo: 'A fuego',
+    logo: '/media/categorias/a-fuego/logo-a-fuego.webp',
+    intro: [
+      'Diseño gráfico de material promocional para la película A fuego, largometraje dirigido por Estel Díaz y producido por Atresmedia Cine, Sábado Time y A Contracorriente Films, estrenado en agosto 2026.',
+    ],
+    nota: 'Póster y Title Treatment creados por Wildpony.',
+    destacados: ['Diseño gráfico de material promocional'],
+    filas: [
+      { etiqueta: 'Cartela', piezas: [
+        { tipo: 'slides', r: 2.387, texto: 'Cartela de preestreno en cines', carpeta: 'a-fuego', imgs: ['cartela-cines'] },
+      ]},
+      { etiqueta: 'Invitación', piezas: [
+        { tipo: 'slides', r: 1.777, texto: 'Invitación al pase especial', carpeta: 'a-fuego', imgs: ['invitacion-pase'] },
+      ]},
+      { etiqueta: 'Post', piezas: [
+        { tipo: 'slides', r: 1, texto: 'Portada de Spotify para A fuego de Ruslana, canción oficial de la película', carpeta: 'a-fuego', imgs: ['post-ruslana'] },
+      ]},
+      { etiqueta: 'Newsletter', piezas: [
+        { tipo: 'slides', r: 0.346, texto: 'Newsletter promocional', carpeta: 'a-fuego', imgs: ['newsletter-sin-fecha'] },
+      ]},
+    ],
+    lateral: { texto: 'Diseño de one page para prensa', src: 'a-fuego/onepage' },
+  },
+
+  'sucia': {
+    portada: '/media/portadas/sucia.webp',
+    titulo: 'Sucia',
+    logo: '/media/categorias/sucia/logo-sucia.webp',
+    intro: [
+      'Diseño gráfico de material promocional para la película Sucia, documental dirigido por Bàrbara Mestanza y Marc Pujolar y producido por Indiana Films, Sábado Time y 3Cat, estrenado en noviembre 2026.',
+    ],
+    nota: 'Póster y Title Treatment realizados por otro estudio.',
+    destacados: ['Diseño gráfico de material promocional'],
+    // arriba: a la izquierda el banner con los 4 posts debajo, a la derecha el diseño del photocall;
+    // abajo: post animado, gráfica y el photocall montado (debajo de su diseño)
+    filas: [
+      { etiqueta: 'Sucia', columnas: [
+        [
+          { piezas: [ { tipo: 'video', r: 4.8, texto: 'Diseño de banners para web', src: 'sucia/banner-web' } ] },
+          { piezas: ['post-1','post-2','post-3','post-4'].map((im, i) =>
+            ({ tipo: 'slides', r: 0.75, texto: i ? '' : 'Posts estáticos para redes', carpeta: 'sucia', imgs: [im] })) },
+        ],
+        [
+          { piezas: [ { tipo: 'slides', r: 1.329, texto: 'Diseño de photocall para los pases de estreno', carpeta: 'sucia', imgs: ['photocall-diseno'] } ] },
+        ],
+      ]},
+      { etiqueta: 'Sucia 2', piezas: [
+        { tipo: 'video', r: 0.75, texto: 'Posts animados para redes', src: 'sucia/post-animado' },
+        { tipo: 'slides', r: 0.5625, texto: 'Gráfica de la encuesta del film', carpeta: 'sucia', imgs: ['story-datos'] },
+        { tipo: 'slides', r: 1.329, texto: 'Photocall en los pases de estreno', carpeta: 'sucia', imgs: ['photocall-resultado'] },
+      ]},
+    ],
+  },
+
+  'la-superviviente': {
+    portada: '/media/portadas/la-superviviente.webp',
+    titulo: 'La Superviviente',
+    logo: '/media/categorias/la-superviviente/logo-la-superviviente.webp',
+    // la E final del logo mide lo mismo que el bloque de texto y empieza a su altura
+    logoCss: 'width:27.8vw;margin-top:-1.23vw',
+    intro: [
+      'Grafismos para postproducción y diseño de material promocional para la película La Superviviente, documental dirigido por Kike Maíllo y producido por Filmin, Sábado Time, 3Cat y Borsalino.',
+    ],
+    nota: 'Póster y Title Treatment creados por Wildpony.',
+    destacados: ['Grafismos para postproducción y diseño de material promocional'],
+    filas: [
+      { etiqueta: 'Cartelas', piezas: [
+        { tipo: 'video', r: 2.008, texto: 'Diseño y animación de cartelas iniciales', src: 'la-superviviente/cartelas-iniciales' },
+      ]},
+      { etiqueta: 'Chyron animado', piezas: [
+        { tipo: 'video', r: 2.008, texto: 'Animación de chyrons para montaje en postproducción', src: 'la-superviviente/chyron-animado' },
+      ]},
+      { etiqueta: 'Chyrons y posts', piezas: [
+        { tipo: 'slides', r: 1.777, texto: 'Diseño de chyrons para montaje en postproducción', carpeta: 'la-superviviente', imgs: ['chyron-1','chyron-2','chyron-3'] },
+        { tipo: 'slides', r: 0.75, texto: 'Posts para redes', carpeta: 'la-superviviente', imgs: ['post-1','post-2','post-3','post-4','post-5'] },
+      ]},
+    ],
+    lateral: { texto: 'Diseño de one page para prensa', src: 'la-superviviente/onepage' },
+  },
+
+  'diseno-publicitario-impreso': {
+    portada: '/media/portadas/diseno-publicitario-impreso.webp',
+    titulo: 'Diseño\npublicitario\nimpreso',
+    intro: [
+      'He diseñado y preparado artes finales para todo tipo de materiales impresos: desde folletos y piezas editoriales hasta publicidad exterior de gran formato, como carteles para marquesinas.',
+      'Entre los proyectos de mayor escala están el vinilado completo de un tranvía del TRAM de Barcelona y el conjunto de piezas para un stand en una feria de alimentación, formatos en los que cada detalle técnico cuenta para que la pieza funcione al tamaño real y se imprima con la máxima calidad e impacto visual.',
+    ],
+    destacados: ['todo tipo de materiales impresos', 'cada detalle técnico cuenta'],
+    filas: [
+      { etiqueta: 'Exterior', piezas: [
+        { tipo: 'slides', r: 1.777, texto: 'Vinilado completo de tranvía del TRAM de Barcelona', carpeta: 'diseno-publicitario-impreso', imgs: ['tranvia-tram'] },
+        { tipo: 'slides', r: 1, texto: 'Mupis para campaña de lanzamiento', carpeta: 'diseno-publicitario-impreso', imgs: ['mupi-1','mupi-2','mupi-3'] },
+      ]},
+      { etiqueta: 'Stand y editorial', piezas: [
+        { tipo: 'slides', r: 1.7, texto: 'Stand para feria de alimentación', carpeta: 'diseno-publicitario-impreso', imgs: ['stand-1','stand-2','stand-3','stand-4'] },
+        { tipo: 'slides', r: 1.5, texto: 'Folletos en distintos formatos', carpeta: 'diseno-publicitario-impreso', imgs: ['folleto-1','folleto-2'] },
+      ]},
+    ],
+  },
+
+  'direccion-de-arte': {
+    portada: '/media/portadas/direccion-de-arte.webp',
+    titulo: 'Dirección de arte\ny producción\nde contenido',
+    intro: [
+      'He liderado la dirección de arte de producciones para redes sociales y spots de TV: desarrollé conceptos, ideas y guiones cuando hacía falta, diseñé y ambienté los sets, dirigí las sesiones de fotos y me encargué del retoque.',
+      'En los spots de TV gestioné la preproducción junto a la productora externa, supervisé el casting, el vestuario, las actuaciones y el rodaje, y creé el bumper animado de cierre. Así pude acompañar el proceso de principio a fin y asegurar un resultado visual coherente.',
+      'En redes sociales trabajé en la preproducción y la postproducción de sesiones de foto y video internas, en rodajes exteriores para TikTok y Reels, y en contenido producido externamente, como podcasts y las piezas derivadas de cada episodio.',
+    ],
+    destacados: ['dirección de arte de producciones para redes sociales y spots de TV', 'acompañar el proceso de principio a fin'],
+    filas: [
+      { etiqueta: 'Spot de TV', piezas: [
+        { tipo: 'video', r: 1.777, texto: 'Dirección de arte de spot de TV para marca automotriz', src: 'direccion-de-arte/spot-derco-dias-0km' },
+        { tipo: 'slides', r: 0.5625, texto: 'Detrás de cámaras del rodaje', carpeta: 'direccion-de-arte', imgs: ['rodaje-1','rodaje-2','rodaje-3'] },
+      ]},
+      { etiqueta: 'Contenido para redes', piezas: [
+        { tipo: 'video', r: 0.5625, texto: 'Creación de contenido para TikTok y Reels', src: 'direccion-de-arte/duelo-de-envoltorios' },
+        { tipo: 'video', r: 0.5625, texto: 'Piezas derivadas de podcast', src: 'direccion-de-arte/podcast-greener-ep10' },
+        { tipo: 'video', r: 0.5625, texto: 'Edición de clips y doblaje con IA', src: 'direccion-de-arte/podcast-clip-doblaje-ia' },
+        { tipo: 'slides', r: 1, texto: 'Sesión de fotos para marca de helados', carpeta: 'direccion-de-arte', imgs: ['helados-1','helados-2','helados-3','helados-4','helados-5','helados-6'] },
+      ]},
+    ],
+  },
+};
+
+// textos de las fichas al idioma de la página
+Object.values(CONTENIDO).forEach(c => {
+  c.titulo = tr(c.titulo); c.intro = c.intro.map(tr); c.nota = tr(c.nota);
+  if (c.destacados) c.destacados = c.destacados.map(tr);
+  if (c.lateral) c.lateral.texto = tr(c.lateral.texto);
+  const rec = f => f.columnas ? f.columnas.forEach(col => col.forEach(rec)) : f.piezas.forEach(pz => { pz.texto = tr(pz.texto); });
+  c.filas.forEach(rec);
+});
+
+(() => {
+  const view = document.getElementById('catView'), inner = document.getElementById('catInner');
+  const lb = document.getElementById('lightbox'), lbStage = document.getElementById('lbStage'), lbCap = document.getElementById('lbCap');
+  let current = null, slideTimers = [], io = null, rodillos = [];
+  addEventListener('resize', () => { if (window.catOpen) rodillos.forEach(f => f()); });
+  matchMedia('(max-aspect-ratio: 1/1)').addEventListener('change', () => { if (window.catOpen && current) { teardown(); render(current); } });
+  window.catOpen = false;
+
+  function render(id) {
+    const c = CONTENIDO[id];
+    const tituloHtml = c.logo ? `<h1 class="cat-title cat-logo"><img src="${c.logo}" alt="${c.titulo}"${c.logoCss ? ` style="${c.logoCss}"` : ''}></h1>` : `<h1 class="cat-title">${c.titulo.replace(/\n/g, '<br>')}</h1>`;
+    let h = `<header class="cat-head${c.logo ? ' peli' : ''}"${c.logoCss ? ' style="align-items:flex-start"' : ''}>${tituloHtml}<div class="cat-intro${c.intro.length < 2 ? ' single' : ''}">${c.intro.map(p => `<p>${(c.destacados || []).reduce((t, f) => t.replace(f, `<strong>${f}</strong>`), p)}</p>`).join('')}${c.nota ? `<p class="cat-nota">${c.nota}</p>` : ''}</div></header>`;
+    const planas = [];   // todas las piezas en orden, para el visor
+    const piezaHtml = pz => {
+      const cls = ['piece', pz.contain ? 'contain' : '', pz.wide ? 'wide' : ''].join(' ');
+      let media;
+      if (pz.tipo === 'rodillo') {
+        media = `<div class="rodillo" data-v="${pz.velocidad || 40}"><img src="${M + pz.src}.webp" alt="" loading="lazy"></div>`;
+      } else if (pz.tipo === 'video') {
+        media = `<video data-src="${M + pz.src}.mp4" poster="${M + pz.src}.webp" muted loop playsinline preload="none"></video>`;
+      } else {
+        media = `<div class="slides">${pz.imgs.map((im, i) => `<img src="${M + pz.carpeta}/${im}.webp" alt="" loading="lazy" class="${i ? '' : 'on'}">`).join('')}</div>` + (pz.imgs.length < 2 ? '' : `
+                 <div class="dots">${pz.imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
+                 <button class="sl-arrow sl-prev" aria-label="${UI.anterior}"></button><button class="sl-arrow sl-next" aria-label="${UI.siguiente}"></button>`);
+      }
+      planas.push(pz);
+      return `<figure class="${cls}" style="--r:${pz.r}"><div class="media" data-p="${planas.length - 1}">${media}</div><figcaption>${pz.texto.charAt(0).toUpperCase() + pz.texto.slice(1)}</figcaption></figure>`;
+    };
+    // proporción ancho/alto de una fila o de una columna de filas apiladas
+    const rFila = f => f.columnas ? f.columnas.reduce((a, col) => a + rCol(col), 0) : f.piezas.reduce((a, p) => a + p.r, 0);
+    const rCol = col => 1 / col.reduce((a, f) => a + 1 / rFila(f), 0);
+    const filaHtml = (f, tope) => {
+      const sum = rFila(f), n = f.columnas ? f.columnas.length : f.piezas.length;
+      const estilo = tope ? `style="max-width: calc(${sum} * 36vw + ${n - 1} * 1.1vw)"` : '';
+      const dentro = f.columnas
+        ? f.columnas.map(col => `<div class="cat-col" style="--r:${rCol(col)}">${col.map(ff => filaHtml(ff, false)).join('')}</div>`).join('')
+        : f.piezas.map(piezaHtml).join('');
+      return `<section class="cat-row" aria-label="${f.etiqueta || ''}"><div class="cat-pieces" ${estilo}>${dentro}</div></section>`;
+    };
+    let filas = c.filas;
+    if (esMovil()) {
+      const plano = [], recorre = f => f.columnas ? f.columnas.forEach(col => col.forEach(recorre)) : plano.push(...f.piezas);
+      filas.forEach(recorre);
+      const resto = plano.filter(p => p.r >= 0.5), largas = plano.filter(p => p.r < 0.5);
+      filas = [];
+      for (let i = 0; i < resto.length; i++) {
+        const p = resto[i], q = resto[i + 1];
+        // una vertical va junto a la siguiente si esta es vertical o casi cuadrada (misma altura, sin huecos)
+        if (p.r < 0.95 && q && q.r <= 1.4) { filas.push({ piezas: [p, q] }); i++; }
+        else filas.push({ piezas: [p] });
+      }
+      largas.forEach(p => filas.push({ piezas: [p] }));
+    }
+    filas.forEach(f => { h += filaHtml(f, true); });
+    if (c.lateral) {
+      const filasHtml = h.slice(h.indexOf('<section class="cat-row"'));
+      h = h.slice(0, h.indexOf('<section class="cat-row"')) +
+        `<div class="cat-split"><div class="cat-left">${filasHtml}</div>
+         <figure class="piece cat-right"><div class="media larga" data-lateral="1"><img src="${M + c.lateral.src}.webp" alt="" loading="lazy"></div><figcaption>${c.lateral.texto}</figcaption></figure></div>`;
+    }
+    // pie: contacto y siguiente proyecto (en el orden del carrusel)
+    const ids = CATEGORIAS.filter(k => k.id && CONTENIDO[k.id]).map(k => k.id);
+    const sig = CATEGORIAS.find(k => k.id === ids[(ids.indexOf(id) + 1) % ids.length]);
+    h += `<footer class="cat-foot">
+      <div class="cf-contact">
+        <a class="cf-mail" href="mailto:camiguajardo08@gmail.com">camiguajardo08@gmail.com</a>
+        <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico" style="--i:url(/media/iconos/linkedin.png)"></span></a>
+        <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail"><span class="ico" style="--i:url(/media/iconos/mail.png)"></span></a>
+      </div>
+      <a class="cf-next" href="#${sig.id}" data-next="${sig.id}">${UI.siguienteProyecto} <b>${sig.titulo}</b><i>→</i></a>
+    </footer>`;
+    inner.innerHTML = h;
+    inner.querySelector('.cf-next').addEventListener('click', e => { e.preventDefault(); cambiarA(e.currentTarget.dataset.next); });
+    // columna izquierda "pegajosa": baja normal hasta que su final toca el borde de abajo y ahí se queda
+    const left = inner.querySelector('.cat-left');
+    if (left) { const fit = () => { left.style.top = Math.min(innerHeight * .12, innerHeight - left.offsetHeight - 40) + 'px'; };
+      fit(); setTimeout(fit, 800); rodillos.push(fit); }
+    // Recuadros que van cambiando de imagen (desfasados entre sí)
+    inner.querySelectorAll('.slides').forEach((sl, n) => {
+      const imgs = sl.querySelectorAll('img'), box = sl.parentElement, dots = box.querySelectorAll('.dots i');
+      if (imgs.length < 2) return;
+      let i = 0, timer = null;
+      const go = j => {
+        imgs[i].classList.remove('on'); dots[i].classList.remove('on');
+        i = (j + imgs.length) % imgs.length;
+        imgs[i].classList.add('on'); dots[i].classList.add('on'); sl.dataset.i = i;
+      };
+      const start = () => { clearInterval(timer); timer = setInterval(() => go(i + 1), 3200); slideTimers.push(timer); };
+      slideTimers.push(setTimeout(start, n * 700));
+      // triangulitos: avanzan a mano (y el cambio automático vuelve a contar desde cero)
+      box.querySelector('.sl-prev').addEventListener('click', e => { e.stopPropagation(); go(i - 1); start(); });
+      box.querySelector('.sl-next').addEventListener('click', e => { e.stopPropagation(); go(i + 1); start(); });
+    });
+    // Rodillos: imágenes muy altas (créditos, newsletter) que suben despacio dentro del recuadro
+    inner.querySelectorAll('.rodillo').forEach(rd => {
+      const img = rd.querySelector('img');
+      const go = () => {
+        const d = img.offsetHeight - rd.offsetHeight; if (d <= 0) return;
+        const v = +rd.dataset.v * (rd.offsetWidth / 400);        // px/s, proporcional al tamaño
+        if (rd._anim) rd._anim.cancel();
+        rd._anim = img.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(0)', offset: 0.03 }, { transform: `translateY(${-d}px)` }],
+                               { duration: d / v * 1000 / 0.97, iterations: Infinity, easing: 'linear' });
+      };
+      img.complete ? go() : img.addEventListener('load', go, { once: true });
+      rodillos.push(go);
+    });
+    // Videos: se cargan y reproducen solo cuando se ven
+    io = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+    }), { root: view, rootMargin: '200px' });
+    inner.querySelectorAll('video').forEach(v => io.observe(v));
+    inner.querySelectorAll('.media').forEach(m => m.addEventListener('click', () => m.dataset.lateral
+      ? openLightboxAlto(M + c.lateral.src + '.webp', c.lateral.texto)
+      : openLightbox(planas[+m.dataset.p], m)));
+  }
+  function teardown() {
+    rodillos = [];
+    slideTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); slideTimers = [];
+    if (io) io.disconnect(); io = null;
+    inner.querySelectorAll('video').forEach(v => v.pause());
+  }
+  const portadaDe = id => { const k = CATEGORIAS.find(x => x.id === id); return esMovil() && k && k.movil ? k.movil : CONTENIDO[id].portada; };
+  function makeExpander(src, r) {
+    const ex = document.createElement('div'); ex.className = 'expander';
+    ex.innerHTML = `<img src="${src}" alt="">`;
+    if (current && CONTENIDO[current].tema !== 'oscuro') ex.style.setProperty('--shade-c', 'var(--bg)');
+    Object.assign(ex.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(document.querySelector('.card')).borderRadius });
+    document.body.appendChild(ex); return ex;
+  }
+  // Tarjeta del carrusel visible más centrada para una categoría
+  function cardFor(id) {
+    let best = null, bd = 1e9;
+    document.querySelectorAll(`.card[data-cat="${id}"]`).forEach(el => {
+      if (el.style.visibility === 'hidden') return;
+      const r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - innerWidth / 2);
+      if (d < bd) { bd = d; best = el; }
+    });
+    return best;
+  }
+
+  // Pasar directo a otra ficha (desde "Siguiente proyecto"), con un fundido corto
+  function cambiarA(id) {
+    if (!CONTENIDO[id]) return;
+    inner.classList.add('cambio');
+    setTimeout(() => {
+      teardown(); current = id;
+      view.classList.toggle('claro', CONTENIDO[id].tema !== 'oscuro');
+      render(id); view.scrollTop = 0;
+      history.pushState(null, '', '#' + id); contar(id);
+      requestAnimationFrame(() => inner.classList.remove('cambio'));
+    }, 260);
+  }
+  window.openCategory = (id, fromEl, instant) => {
+    if (!CONTENIDO[id] || window.catOpen) return;
+    window.catOpen = true; current = id;
+    view.classList.toggle('claro', CONTENIDO[id].tema !== 'oscuro');   // tema claro por defecto (tema: 'oscuro' para volver a negro)
+    render(id); view.scrollTop = 0; view.setAttribute('aria-hidden', 'false'); contar(id);
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    if (instant || !fromEl) { view.classList.add('open'); return; }
+    const ex = makeExpander(portadaDe(id), fromEl.getBoundingClientRect());
+    void ex.offsetWidth;
+    Object.assign(ex.style, { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px', borderRadius: '0px' });
+    // la página de la ficha aparece por encima de la portada mientras esta se agranda (fundido directo)
+    setTimeout(() => { view.classList.add('open'); }, 280);
+    setTimeout(() => ex.remove(), 1300);
+  };
+  window.closeCategory = () => {
+    if (!window.catOpen) return;
+    window.catOpen = false; closeLightbox();
+    const id = current, card = cardFor(id);
+    view.classList.remove('open'); view.setAttribute('aria-hidden', 'true');
+    if (location.hash === '#' + id) history.pushState(null, '', location.pathname);
+    setTimeout(teardown, 400);
+    if (!card) return;
+    const ex = makeExpander(portadaDe(id), { left: 0, top: 0, width: innerWidth, height: innerHeight });
+    ex.style.borderRadius = '0px';
+    void ex.offsetWidth;
+    setTimeout(() => {
+      const r = card.getBoundingClientRect();
+      Object.assign(ex.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(card).borderRadius });
+    }, 60);
+    setTimeout(() => { ex.style.transition = 'opacity .3s'; ex.style.opacity = 0; }, 850);
+    setTimeout(() => ex.remove(), 1350);
+  };
+  document.getElementById('catBack').addEventListener('click', e => { e.preventDefault(); window.closeCategory(); });
+
+  /* ---------- Visor ampliado ---------- */
+  let lbItems = [], lbI = 0;
+  function openLightbox(pz, mediaEl) {
+    if (pz.tipo === 'video') { lbItems = [{ v: M + pz.src + '.mp4', cap: pz.texto }]; lbI = 0; }
+    else if (pz.tipo === 'rodillo') { lbItems = [{ i: M + pz.src + '.webp', cap: pz.texto, alta: true }]; lbI = 0; }
+    else { lbItems = pz.imgs.map(im => ({ i: `${M + pz.carpeta}/${im}.webp`, cap: pz.texto })); lbI = +(mediaEl.querySelector('.slides').dataset.i || 0); }
+    lb.classList.toggle('single', lbItems.length < 2);
+    showLb(); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+    inner.querySelectorAll('video').forEach(v => v.pause());
+  }
+  function openLightboxAlto(src, cap) {
+    lbItems = [{ i: src, cap, alta: true }]; lbI = 0; lb.classList.add('single');
+    showLb(); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+  }
+  function showLb() {
+    const it = lbItems[lbI];
+    lbStage.innerHTML = it.v ? `<video src="${it.v}" controls autoplay playsinline></video>`
+      : it.alta ? `<div class="lb-scroll"><img src="${it.i}" alt=""></div>` : `<img src="${it.i}" alt="">`;
+    lbCap.textContent = it.cap + (lbItems.length > 1 ? `  ·  ${lbI + 1}/${lbItems.length}` : '');
+  }
+  function closeLightbox() {
+    if (!lb.classList.contains('open')) return;
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+    setTimeout(() => { lbStage.innerHTML = ''; }, 300);
+    if (io) inner.querySelectorAll('video').forEach(v => { io.unobserve(v); io.observe(v); });
+  }
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+  document.getElementById('lbPrev').addEventListener('click', () => { lbI = (lbI - 1 + lbItems.length) % lbItems.length; showLb(); });
+  document.getElementById('lbNext').addEventListener('click', () => { lbI = (lbI + 1) % lbItems.length; showLb(); });
+  addEventListener('keydown', e => {
+    if (lb.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight' && lbItems.length > 1) { lbI = (lbI + 1) % lbItems.length; showLb(); }
+      if (e.key === 'ArrowLeft' && lbItems.length > 1) { lbI = (lbI - 1 + lbItems.length) % lbItems.length; showLb(); }
+    } else if (e.key === 'Escape' && window.catOpen) window.closeCategory();
+  });
+
+  window.routeCategory = () => {
+    const id = location.hash.slice(1);
+    if (CONTENIDO[id]) window.openCategory(id, cardFor(id), !cardFor(id));
+    else if (window.catOpen) window.closeCategory();
+  };
+  if (CONTENIDO[location.hash.slice(1)]) window.openCategory(location.hash.slice(1), null, true);
+})();
+</script>
+<script type="importmap">
+{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}
+</script>
+<script type="module">
+/* ===== Muñeca 3D (modelo .glb) =====
+   Mientras carga (o si falla) se ve poster.webp: una foto del mismo modelo en pose neutra. */
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+// en móvil, una versión más liviana del modelo (4,7 MB en vez de 12 MB)
+const MOVIL = matchMedia('(max-aspect-ratio: 1/1)').matches;
+const MODELO = new URLSearchParams(location.search).get('modelo') || (MOVIL ? '/media/cami3d/cami-movil.glb' : '/media/cami3d/cami.glb');
+const PESO = MOVIL ? 4736908 : 11894916;   // por si el servidor no informa el tamaño
+
+/* ---- Pantalla de carga: el logo se llena de naranjo con el avance real de la descarga ---- */
+const loaderEl = document.getElementById('loader'), ldLogo = loaderEl.querySelector('.ld-logo');
+let cargaReal = 0, cargaVista = 0, cargaFin = false; const t0 = performance.now();
+(function animarCarga(now){
+  const objetivo = cargaFin ? 1 : Math.min(cargaReal, .96);
+  cargaVista += (objetivo - cargaVista) * .08;
+  ldLogo.style.setProperty('--p', cargaVista.toFixed(4));
+  if (cargaFin && cargaVista > .995 && now - t0 > 900) {
+    loaderEl.classList.add('fuera'); setTimeout(() => { loaderEl.remove(); dispatchEvent(new Event('carga-lista')); }, 650); return;
+  }
+  requestAnimationFrame(animarCarga);
+})(t0);
+const terminarCarga = () => { cargaFin = true; };
+setTimeout(terminarCarga, 12000);   // si la red va muy lenta, no dejar a nadie esperando: se queda el póster
+const doll = document.getElementById('doll');
+const box = document.getElementById('doll3d');
+
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setClearColor(0x000000, 0);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const camera = new THREE.PerspectiveCamera(22, 1, 10, 6000);
+const key = new THREE.DirectionalLight(0xfff1dd, 2.2);
+key.position.set(-500, 900, -900); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, {left:-350, right:350, top:350, bottom:-350, near:100, far:2500});
+key.shadow.bias = -0.0004; key.shadow.normalBias = 1.2; key.shadow.radius = 4;
+key.target.position.set(0, 390, 0); scene.add(key, key.target);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.7); fill.position.set(700, 300, -700); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffe2c0, 1.1); rim.position.set(200, 700, 900); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xfff6ea, 0xc9a27a, 0.5));
+
+const U = {
+  uHead:{value:new THREE.Vector2()}, uBody:{value:new THREE.Vector2()},
+  uPivot:{value:new THREE.Vector3(-3,345,-18)},
+  uEyeL:{value:new THREE.Vector2()}, uEyeR:{value:new THREE.Vector2()},
+  uEyeCL:{value:new THREE.Vector3(-50,459.3,-80.5)}, uEyeCR:{value:new THREE.Vector3(44.8,459.3,-80.5)},
+  uBlink:{value:new THREE.Vector2(1,1)},
+};
+window.__U = U;
+const loader = new THREE.TextureLoader();
+function pattern(url){const t=loader.load(url);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.NoColorSpace;t.anisotropy=8;return t;}
+const knitTex = pattern('/media/cami3d/knit.png'), hairTex = pattern('/media/cami3d/hair.png');
+
+const VERT_PARS = `
+uniform vec2 uHead; uniform vec2 uBody; uniform vec3 uPivot;
+uniform vec2 uEyeL; uniform vec2 uEyeR; uniform vec3 uEyeCL; uniform vec3 uEyeCR;
+uniform float uRigid; uniform float uIsEye; uniform vec2 uW; uniform vec2 uBlink;
+varying vec3 vObj;
+mat3 rotYX(vec2 a){float cy=cos(a.x),sy=sin(a.x),cp=cos(a.y),sp=sin(a.y);
+ return mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy)*mat3(1.,0.,0., 0.,cp,sp, 0.,-sp,cp);}
+`;
+const DEFORM = `
+ float w_ = uRigid>0.5 ? 1.0 : smoothstep(uW.x,uW.y,position.y);
+ mat3 R_ = rotYX(mix(uBody,uHead,w_));
+ bool left_ = position.x < -2.6;
+ mat3 E_ = mat3(1.0);
+ if(uIsEye>0.5) E_ = left_ ? rotYX(uEyeL) : rotYX(uEyeR);
+`;
+function patchVertex(sh, withNormal){
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n'+VERT_PARS);
+  const body = `
+ vObj = position; vec3 p_ = position;
+ if(uIsEye>0.5){ vec3 c_ = left_ ? uEyeCL : uEyeCR; vec3 d_ = p_-c_; d_.y *= left_ ? uBlink.x : uBlink.y; p_ = c_ + E_*d_; }
+ transformed = uPivot + R_*(p_-uPivot);`;
+  if (withNormal){
+    sh.vertexShader = sh.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n'+DEFORM+' objectNormal = R_*(E_*objectNormal);');
+    sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n'+body);
+  } else {
+    sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n'+DEFORM+body);
+  }
+}
+function patchPattern(sh, opt){
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+uniform sampler2D uPat; uniform vec2 uRep; uniform float uBump; uniform float uDark; uniform float uGamma; uniform vec2 uAxis;
+varying vec3 vObj;
+vec3 perturbPat(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float fd){
+ vec3 sx=normalize(dFdx(surf_pos)), sy=normalize(dFdy(surf_pos)), n=surf_norm;
+ vec3 r1=cross(sy,n), r2=cross(n,sx); float det=dot(sx,r1)*fd;
+ vec3 g=sign(det)*(dHdxy.x*r1+dHdxy.y*r2); return normalize(abs(det)*surf_norm-g);}
+`);
+  sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+ vec2 q_ = vObj.xz - uAxis;
+ vec2 puv = vec2(atan(q_.x,-q_.y)/6.2831853*uRep.x, vObj.y/uRep.y);
+ float hP = pow(texture2D(uPat,puv).r, uGamma);
+ diffuseColor.rgb *= mix(uDark,1.0,hP);`);
+  sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+ normal = perturbPat(-vViewPosition, normal, vec2(dFdx(hP),dFdy(hP))*uBump, faceDirection);`);
+  Object.assign(sh.uniforms, {uPat:{value:opt.tex}, uRep:{value:new THREE.Vector2(...opt.rep)}, uBump:{value:opt.bump}, uDark:{value:opt.dark}, uGamma:{value:opt.gamma}, uAxis:{value:new THREE.Vector2(...opt.axis)}});
+}
+function patchBlush(sh){
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uEyeCL; uniform vec3 uEyeCR; varying vec3 vObj;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+ float dE_ = min(distance(vObj.xy,uEyeCL.xy),distance(vObj.xy,uEyeCR.xy));
+ vec3 skin_ = pow(vec3(243.,208.,174.)/255., vec3(2.2));
+ diffuseColor.rgb = mix(skin_, diffuseColor.rgb, smoothstep(23.0,31.0,dE_));`);
+}
+const LOOK = {
+  'Body':          {rough:.95, sheen:1, sheenColor:0xffe7a0, sheenRough:.55, w:[330,405], pat:{tex:knitTex,rep:[22,90],bump:2.6,dark:.68,gamma:1,axis:[-6,-18]}},
+  'hair':          {rough:.88, sheen:.7, sheenColor:0xffb27a, sheenRough:.5, w:[265,345], pat:{tex:hairTex,rep:[7,260],bump:.8,dark:.78,gamma:1,axis:[-3,-20]}},
+  'Avatar':        {rough:.62, sheen:.35, sheenColor:0xffd6c2, sheenRough:.6, w:[330,405]},
+  'EYES(POSITIVE)':{rough:.12, clearcoat:1, clearcoatRough:.05, eye:true, rigid:true},
+  'eyeliner':      {rough:.7, rigid:true},
+  'Area (2)':      {rough:.62, sheen:.35, sheenColor:0xffd6c2, sheenRough:.6, rigid:true, blush:true},
+  'Area (1)':      {rough:.16, metal:1, gold:true, rigid:true},
+  'Area (3)':      {rough:.16, metal:1, gold:true, rigid:true},
+};
+
+let ready = false;
+new GLTFLoader().load(MODELO, g => {
+  const root = g.scene;
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const nm = o.name.replace(/_/g, ' ');
+    const L = LOOK[nm] || {rough:.7};
+    const m = new THREE.MeshPhysicalMaterial({
+      map:o.material.map, roughness:L.rough, metalness:L.metal||0,
+      sheen:L.sheen||0, sheenColor:new THREE.Color(L.sheenColor||0xffffff), sheenRoughness:L.sheenRough||.5,
+      clearcoat:L.clearcoat||0, clearcoatRoughness:L.clearcoatRough||0, side:THREE.DoubleSide,
+    });
+    const local = {uRigid:{value:L.rigid?1:0}, uIsEye:{value:L.eye?1:0}, uW:{value:new THREE.Vector2(...(L.w||[330,405]))}};
+    if (L.gold){ m.map=null; m.color.set(0xffc95c); m.envMapIntensity=2.2; m.clearcoat=.6; m.clearcoatRoughness=.08; }
+    m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U, local); patchVertex(sh, true); if (L.pat) patchPattern(sh, L.pat); if (L.blush) patchBlush(sh); };
+    m.customProgramCacheKey = () => nm;
+    o.material = m;
+    const dm = new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
+    dm.onBeforeCompile = sh => { Object.assign(sh.uniforms, U, local); patchVertex(sh, false); };
+    dm.customProgramCacheKey = () => 'd'+o.name;
+    o.customDepthMaterial = dm;
+    o.castShadow = o.receiveShadow = true;
+    o.frustumCulled = false;
+  });
+  scene.add(root);
+  // Encuadre: el busto ocupa la caja de la muñeca (arriba el pelo, abajo se corta con la página)
+  const bb = new THREE.Box3();                      // sin el eyeliner, que trae vértices sueltos
+  root.traverse(o => { if (o.isMesh && !/eyeliner/i.test(o.name)) bb.expandByObject(o); });
+  fit.c = bb.getCenter(new THREE.Vector3()); fit.top = bb.max.y; fit.bot = bb.min.y;
+  box.appendChild(renderer.domElement);
+  resize(); ready = true;
+  doll.classList.add('has3d');
+  requestAnimationFrame(frame);
+  terminarCarga();
+}, x => { cargaReal = x.loaded / (x.lengthComputable && x.total ? x.total : PESO); },
+   e => { console.warn('Modelo 3D no disponible, se queda el póster', e); terminarCarga(); });
+
+const fit = {};
+let boost = 1;   // más resolución mientras la muñeca se agranda con transform
+addEventListener('doll-moving', () => { boost = 1.6; resize(); });
+addEventListener('doll-still',  () => { boost = 1;   resize(); });
+function resize(){
+  const w = box.clientWidth, h = box.clientHeight; if (!w || !h || !fit.c) return;
+  renderer.setPixelRatio(Math.min(devicePixelRatio * boost, 3));
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  const modelH = fit.top - fit.bot;
+  const span = modelH * 1.24;                       // la caja sobra un 12% arriba y un 12% abajo (base redondeada completa)
+  const cy = fit.bot - modelH * 0.12 + span / 2;
+  const d = (span / 2) / Math.tan(camera.fov * Math.PI / 360);
+  camera.position.set(fit.c.x, cy, fit.c.z - d);
+  camera.lookAt(fit.c.x, cy, fit.c.z);
+  camera.updateProjectionMatrix();
+  if (ready) renderer.render(scene, camera);   // redibujar al instante: sin cuadros en blanco
+}
+// Para generar el póster (pose neutra): window.camiPoster(ancho)
+window.camiPoster = (wpx, pose = {}) => {   // pose opcional: {head:[giro, inclinación], eyes:[giro, inclinación]} en radianes
+  const w = box.clientWidth, h = box.clientHeight, hp = Math.round(wpx * h / w);
+  for (const k of ['uHead','uBody','uEyeL','uEyeR']) U[k].value.set(0, 0);
+  if (pose.head) { U.uHead.value.set(...pose.head); U.uBody.value.set(pose.head[0]*.22, pose.head[1]*.1); }
+  if (pose.eyes) { U.uEyeL.value.set(...pose.eyes); U.uEyeR.value.set(...pose.eyes); }
+  renderer.setPixelRatio(1); renderer.setSize(wpx, hp, false); camera.aspect = wpx / hp; camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+  const url = renderer.domElement.toDataURL('image/png');
+  resize(); return url;
+};
+new ResizeObserver(resize).observe(box);
+
+// Seguimiento del cursor
+const pointer = new THREE.Vector2(0, 0.1); let lastMove = -1e9;
+function setPointer(x, y){ const r = box.getBoundingClientRect(); pointer.set(((x-r.left)/r.width)*2-1, -((y-r.top)/r.height)*2+1); lastMove = performance.now(); }
+addEventListener('pointermove', e => setPointer(e.clientX, e.clientY));
+addEventListener('touchmove', e => { const t = e.touches[0]; if (t) setPointer(t.clientX, t.clientY); }, {passive:true});
+
+/* ---- Reacciones ---- */
+// mira la portada que tiene el cursor encima
+let portada = null;
+document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const c = e.target.closest && e.target.closest('.card'); portada = c && !window.aboutOpen ? c : null; });
+// en el móvil sigue la inclinación del teléfono (en iPhone pide permiso al tocar la muñeca)
+const incl = new THREE.Vector2(); let lastIncl = -1e9;
+addEventListener('deviceorientation', e => {
+  if (e.gamma == null || e.beta == null) return;
+  incl.set(clamp(e.gamma / 28, 1), clamp(-(e.beta - 55) / 28, 1)); lastIncl = performance.now();
+});
+const pedirMovimiento = () => { const D = window.DeviceOrientationEvent; if (D && typeof D.requestPermission === 'function') D.requestPermission().catch(() => {}); };
+document.getElementById('dollHit').addEventListener('click', pedirMovimiento, {once:true});
+// parpadea sola de vez en cuando
+let proxParpadeo = performance.now() + 2500, parpadeo = -1;
+const cerrado = (t, dur) => { if (t < 0 || t > dur) return 1; const x = t / dur; return 1 - .97 * Math.sin(Math.PI * Math.min(1, x * 1.15)) ** .6; };
+// saluda al entrar: asiente con la cabeza y dice "¡Hola!"
+let saludo = -1;
+addEventListener('carga-lista', () => {
+  if (window.aboutOpen || window.catOpen) return;
+  saludo = performance.now();
+  const bubble = doll.querySelector('.bubble'), txt = bubble.textContent;
+  bubble.textContent = window.UI ? window.UI.hola : '¡Hola!'; doll.classList.add('show');
+  setTimeout(() => { doll.classList.remove('show'); setTimeout(() => { bubble.textContent = txt; }, 300); }, 2300);
+});
+
+const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0,0,1), 700);
+const target = new THREE.Vector3(), headC = new THREE.Vector3(-3,450,-20);
+const head = new THREE.Vector2(), body = new THREE.Vector2(), eyeL = new THREE.Vector2(), eyeR = new THREE.Vector2();
+const clamp = (v,a) => Math.max(-a, Math.min(a, v)), D = Math.PI/180;
+function anglesTo(from, to){ const d = to.clone().sub(from); return new THREE.Vector2(Math.atan2(-d.x,-d.z), Math.atan2(d.y, Math.hypot(d.x,d.z))); }
+const m4 = new THREE.Matrix4(), eu = new THREE.Euler();
+let prev = performance.now();
+function frame(now){
+  const dt = Math.min(.05, (now-prev)/1000); prev = now;
+  let p = pointer;
+  if (now - lastMove > 4000) p = new THREE.Vector2(Math.sin(now/2100)*.45, Math.sin(now/3300)*.2+.1);  // deambula sola
+  if (now - lastIncl < 1500 && now - lastMove > 1200) p = incl;                                          // teléfono inclinado
+  if (portada && !window.aboutOpen && !window.catOpen) {                                                   // portada con el cursor encima
+    const r = portada.getBoundingClientRect(), b = box.getBoundingClientRect();
+    p = new THREE.Vector2(((r.left + r.width/2 - b.left)/b.width)*2-1, -((r.top + r.height*.4 - b.top)/b.height)*2+1);
+  }
+  ray.setFromCamera(p, camera); ray.ray.intersectPlane(plane, target);
+  const a = anglesTo(headC, target);
+  const hy = clamp(a.x, 50*D), hp = clamp(a.y*.95, 28*D);
+  const kh = 1-Math.exp(-dt*5), ke = 1-Math.exp(-dt*16);
+  head.x += (hy-head.x)*kh; head.y += (hp-head.y)*kh;
+  body.set(head.x*.22, head.y*.1);
+  m4.makeRotationFromEuler(eu.set(head.y, head.x, 0, 'YXZ')).invert();
+  for (const [c,v] of [[U.uEyeCL.value,eyeL],[U.uEyeCR.value,eyeR]]){
+    const lt = target.clone().sub(U.uPivot.value).applyMatrix4(m4).add(U.uPivot.value);
+    const ea = anglesTo(c, lt);
+    v.x += (clamp(ea.x,24*D)-v.x)*ke; v.y += (clamp(ea.y,16*D)-v.y)*ke;
+  }
+  U.uHead.value.copy(head); U.uBody.value.copy(body); U.uEyeL.value.copy(eyeL); U.uEyeR.value.copy(eyeR);
+  if (saludo > 0) {                                   // dos cabeceos de "hola"
+    const t = (now - saludo) / 1000;
+    if (t < 1.3) U.uHead.value.y -= Math.sin(t * Math.PI * 2 / .65) * .16 * (1 - t / 1.3); else saludo = -1;
+  }
+  if (now > proxParpadeo) { parpadeo = now; proxParpadeo = now + 2600 + Math.random() * 3800; }
+  const b = cerrado(now - parpadeo, 170);
+  U.uBlink.value.set(b, b);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+</script>
 </body>
 </html>
