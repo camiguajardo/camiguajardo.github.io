@@ -262,12 +262,20 @@
   .sl-prev:hover { transform: translateX(-2px); } .sl-next:hover { transform: translateX(2px); }
   .piece.contain .sl-arrow::before { border-color: #333; filter: none; }
   .cat-intro strong { color: #fff; font-weight: 700; }
+  /* Tema claro (prueba en El director) */
+  .cat-view.claro { background: var(--bg); color: #111; }
+  .cat-view.claro .cat-title { color: #111; }
+  .cat-view.claro .cat-logo img { filter: brightness(0); }
+  .cat-view.claro .cat-intro { color: #111; }
+  .cat-view.claro .cat-intro strong { color: var(--orange); }
+  .cat-view.claro .cat-nota { color: #6b6660; }
+  .cat-view.claro .piece figcaption { color: var(--orange); }
   /* Portada que se expande al abrir */
   .expander { position: fixed; z-index: 40; overflow: hidden; pointer-events: none;
     transition: left .75s cubic-bezier(.65,0,.35,1), top .75s cubic-bezier(.65,0,.35,1),
                 width .75s cubic-bezier(.65,0,.35,1), height .75s cubic-bezier(.65,0,.35,1), border-radius .75s; }
   .expander img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .expander::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--shade, 0); transition: opacity .45s; }
+  .expander::after { content: ""; position: absolute; inset: 0; background: var(--shade-c, #000); opacity: var(--shade, 0); transition: opacity .45s; }
   /* Visor ampliado */
   .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.94); display: flex; align-items: center; justify-content: center;
     opacity: 0; pointer-events: none; transition: opacity .3s; }
@@ -678,6 +686,7 @@ const CONTENIDO = {
   'el-director': {
     portada: '../media/portadas/el-director.webp',
     titulo: 'El Director',
+    tema: 'claro',   // prueba: fondo claro, logo y texto en negro, negritas y textos de piezas en naranjo
     logo: '../media/categorias/el-director/logo-el-director.webp',   // en las películas va el logo en vez del título
     intro: [
       'Grafismos para postproducción y diseño de material promocional para la película El Director, largometraje dirigido por Dani de la Orden y producido por Sábado Time en conjunto con Beta Fiction Spain, estrenada en noviembre 2026.',
@@ -833,6 +842,7 @@ const CONTENIDO = {
   function makeExpander(src, r) {
     const ex = document.createElement('div'); ex.className = 'expander';
     ex.innerHTML = `<img src="${src}" alt="">`;
+    if (current && CONTENIDO[current].tema === 'claro') ex.style.setProperty('--shade-c', 'var(--bg)');
     Object.assign(ex.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(document.querySelector('.card')).borderRadius });
     document.body.appendChild(ex); return ex;
   }
@@ -850,6 +860,7 @@ const CONTENIDO = {
   window.openCategory = (id, fromEl, instant) => {
     if (!CONTENIDO[id] || window.catOpen) return;
     window.catOpen = true; current = id;
+    view.classList.toggle('claro', CONTENIDO[id].tema === 'claro');
     render(id); view.scrollTop = 0; view.setAttribute('aria-hidden', 'false');
     if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     if (instant || !fromEl) { view.classList.add('open'); return; }
