@@ -230,7 +230,11 @@
   .cat-row:first-of-type { margin-top: 5vw; }
   .cat-pieces { display: flex; gap: 1.1vw; align-items: flex-start; margin: 0 auto; }
   .piece { flex: var(--r) 1 0; min-width: 0; margin: 0; }
-  .piece:only-child { flex-grow: 1; }   /* una pieza sola ocupa todo el ancho de su fila */
+  .piece:only-child { flex-grow: 1; }
+  /* columna de filas apiladas dentro de una fila (p. ej. banner + piezas debajo, y al lado otra pieza) */
+  .cat-col { flex: var(--r) 1 0; min-width: 0; }
+  .cat-col .cat-row { margin-top: 0; }
+  .cat-col .cat-row + .cat-row { margin-top: 1.4vw; }   /* una pieza sola ocupa todo el ancho de su fila */
   .piece .media {
     position: relative; aspect-ratio: var(--r); border-radius: .7vw; overflow: hidden;
     background: #111; cursor: zoom-in; transition: transform .35s cubic-bezier(.2,.8,.2,1);
@@ -743,19 +747,24 @@ const CONTENIDO = {
     titulo: 'Sucia',
     logo: '../media/categorias/sucia/logo-sucia.webp',
     intro: [
-      'Diseño gráfico de material promocional para la película Sucia, documental dirigido por Barbara Mestanza y Marc Pujolar y producido por Indiana Films, Sábado Time y 3Cat, estrenado en noviembre 2026.',
+      'Diseño gráfico de material promocional para la película Sucia, documental dirigido por Bàrbara Mestanza y Marc Pujolar y producido por Indiana Films, Sábado Time y 3Cat, estrenado en noviembre 2026.',
     ],
-    nota: 'Póster y Title Treatment no son de mi autoría.',
+    nota: 'Póster y Title Treatment realizados por otro estudio.',
     destacados: ['Diseño gráfico de material promocional'],
+    // a la izquierda el banner (no muy grande) con las piezas de redes debajo; a la derecha el photocall
     filas: [
-      { etiqueta: 'Banner', piezas: [
-        { tipo: 'video', r: 4.8, texto: 'Banner animado para web', src: 'sucia/banner-web' },
-      ]},
-      { etiqueta: 'Photocall y redes', piezas: [
-        { tipo: 'slides', r: 1.329, texto: 'Photocall: diseño y resultado', carpeta: 'sucia', imgs: ['photocall-diseno','photocall-resultado'] },
-        { tipo: 'slides', r: 0.75, texto: 'Posts para redes', carpeta: 'sucia', imgs: ['post-1','post-2','post-3','post-4'] },
-        { tipo: 'video', r: 0.75, texto: 'Post animado', src: 'sucia/post-animado' },
-        { tipo: 'slides', r: 0.5625, texto: 'Story con datos', carpeta: 'sucia', imgs: ['story-datos'] },
+      { etiqueta: 'Sucia', columnas: [
+        [
+          { piezas: [ { tipo: 'video', r: 4.8, texto: 'Diseño de banners para web', src: 'sucia/banner-web' } ] },
+          { piezas: [
+            { tipo: 'slides', r: 0.75, texto: 'Posts estáticos para redes', carpeta: 'sucia', imgs: ['post-1','post-2','post-3','post-4'] },
+            { tipo: 'video', r: 0.75, texto: 'Posts animados para redes', src: 'sucia/post-animado' },
+            { tipo: 'slides', r: 0.5625, texto: 'Gráfica de la encuesta del film', carpeta: 'sucia', imgs: ['story-datos'] },
+          ]},
+        ],
+        [
+          { piezas: [ { tipo: 'slides', r: 1.329, texto: 'Diseño de photocall para los pases de estreno', carpeta: 'sucia', imgs: ['photocall-diseno','photocall-resultado'] } ] },
+        ],
       ]},
     ],
   },
@@ -815,25 +824,34 @@ const CONTENIDO = {
     const c = CONTENIDO[id];
     const tituloHtml = c.logo ? `<h1 class="cat-title cat-logo"><img src="${c.logo}" alt="${c.titulo}"></h1>` : `<h1 class="cat-title">${c.titulo.replace(/\n/g, '<br>')}</h1>`;
     let h = `<header class="cat-head${c.logo ? ' peli' : ''}">${tituloHtml}<div class="cat-intro${c.intro.length < 2 ? ' single' : ''}">${c.intro.map(p => `<p>${(c.destacados || []).reduce((t, f) => t.replace(f, `<strong>${f}</strong>`), p)}</p>`).join('')}${c.nota ? `<p class="cat-nota">${c.nota}</p>` : ''}</div></header>`;
-    c.filas.forEach(f => {
-      const sum = f.piezas.reduce((a, p) => a + p.r, 0), gaps = f.piezas.length - 1;
-      h += `<section class="cat-row" aria-label="${f.etiqueta}"><div class="cat-pieces" style="max-width: calc(${sum} * 36vw + ${gaps} * 1.1vw)">`;
-      f.piezas.forEach((pz, k) => {
-        const cls = ['piece', pz.contain ? 'contain' : '', pz.wide ? 'wide' : ''].join(' ');
-        let media;
-        if (pz.tipo === 'rodillo') {
-          media = `<div class="rodillo" data-v="${pz.velocidad || 40}"><img src="${M + pz.src}.webp" alt="" loading="lazy"></div>`;
-        } else if (pz.tipo === 'video') {
-          media = `<video data-src="${M + pz.src}.mp4" poster="${M + pz.src}.webp" muted loop playsinline preload="none"></video>`;
-        } else {
-          media = `<div class="slides">${pz.imgs.map((im, i) => `<img src="${M + pz.carpeta}/${im}.webp" alt="" loading="lazy" class="${i ? '' : 'on'}">`).join('')}</div>` + (pz.imgs.length < 2 ? '' : `
-                   <div class="dots">${pz.imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
-                   <button class="sl-arrow sl-prev" aria-label="Anterior"></button><button class="sl-arrow sl-next" aria-label="Siguiente"></button>`);
-        }
-        h += `<figure class="${cls}" style="--r:${pz.r}"><div class="media" data-f="${c.filas.indexOf(f)}" data-k="${k}">${media}</div><figcaption>${pz.texto.charAt(0).toUpperCase() + pz.texto.slice(1)}</figcaption></figure>`;
-      });
-      h += `</div></section>`;
-    });
+    const planas = [];   // todas las piezas en orden, para el visor
+    const piezaHtml = pz => {
+      const cls = ['piece', pz.contain ? 'contain' : '', pz.wide ? 'wide' : ''].join(' ');
+      let media;
+      if (pz.tipo === 'rodillo') {
+        media = `<div class="rodillo" data-v="${pz.velocidad || 40}"><img src="${M + pz.src}.webp" alt="" loading="lazy"></div>`;
+      } else if (pz.tipo === 'video') {
+        media = `<video data-src="${M + pz.src}.mp4" poster="${M + pz.src}.webp" muted loop playsinline preload="none"></video>`;
+      } else {
+        media = `<div class="slides">${pz.imgs.map((im, i) => `<img src="${M + pz.carpeta}/${im}.webp" alt="" loading="lazy" class="${i ? '' : 'on'}">`).join('')}</div>` + (pz.imgs.length < 2 ? '' : `
+                 <div class="dots">${pz.imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
+                 <button class="sl-arrow sl-prev" aria-label="Anterior"></button><button class="sl-arrow sl-next" aria-label="Siguiente"></button>`);
+      }
+      planas.push(pz);
+      return `<figure class="${cls}" style="--r:${pz.r}"><div class="media" data-p="${planas.length - 1}">${media}</div><figcaption>${pz.texto.charAt(0).toUpperCase() + pz.texto.slice(1)}</figcaption></figure>`;
+    };
+    // proporción ancho/alto de una fila o de una columna de filas apiladas
+    const rFila = f => f.columnas ? f.columnas.reduce((a, col) => a + rCol(col), 0) : f.piezas.reduce((a, p) => a + p.r, 0);
+    const rCol = col => 1 / col.reduce((a, f) => a + 1 / rFila(f), 0);
+    const filaHtml = (f, tope) => {
+      const sum = rFila(f), n = f.columnas ? f.columnas.length : f.piezas.length;
+      const estilo = tope ? `style="max-width: calc(${sum} * 36vw + ${n - 1} * 1.1vw)"` : '';
+      const dentro = f.columnas
+        ? f.columnas.map(col => `<div class="cat-col" style="--r:${rCol(col)}">${col.map(ff => filaHtml(ff, false)).join('')}</div>`).join('')
+        : f.piezas.map(piezaHtml).join('');
+      return `<section class="cat-row" aria-label="${f.etiqueta || ''}"><div class="cat-pieces" ${estilo}>${dentro}</div></section>`;
+    };
+    c.filas.forEach(f => { h += filaHtml(f, true); });
     if (c.lateral) {
       const filasHtml = h.slice(h.indexOf('<section class="cat-row"'));
       h = h.slice(0, h.indexOf('<section class="cat-row"')) +
@@ -882,7 +900,7 @@ const CONTENIDO = {
     inner.querySelectorAll('video').forEach(v => io.observe(v));
     inner.querySelectorAll('.media').forEach(m => m.addEventListener('click', () => m.dataset.lateral
       ? openLightboxAlto(M + c.lateral.src + '.webp', c.lateral.texto)
-      : openLightbox(c, +m.dataset.f, +m.dataset.k, m)));
+      : openLightbox(planas[+m.dataset.p], m)));
   }
   function teardown() {
     rodillos = [];
@@ -944,8 +962,7 @@ const CONTENIDO = {
 
   /* ---------- Visor ampliado ---------- */
   let lbItems = [], lbI = 0;
-  function openLightbox(c, f, k, mediaEl) {
-    const pz = c.filas[f].piezas[k];
+  function openLightbox(pz, mediaEl) {
     if (pz.tipo === 'video') { lbItems = [{ v: M + pz.src + '.mp4', cap: pz.texto }]; lbI = 0; }
     else if (pz.tipo === 'rodillo') { lbItems = [{ i: M + pz.src + '.webp', cap: pz.texto, alta: true }]; lbI = 0; }
     else { lbItems = pz.imgs.map(im => ({ i: `${M + pz.carpeta}/${im}.webp`, cap: pz.texto })); lbI = +(mediaEl.querySelector('.slides').dataset.i || 0); }
