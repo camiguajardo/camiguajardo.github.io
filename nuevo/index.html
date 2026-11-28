@@ -43,7 +43,7 @@
   .social { display: flex; align-items: center; gap: 1.15vw; margin-top: 1.5vw; }
   .social a { display: block; color: var(--orange); transition: transform .2s; line-height: 0; }
   .social a:hover { transform: translateY(-2px); }
-  .social svg { height: 1.45vw; width: auto; display: block; fill: currentColor; }
+  .social .ico { display: block; width: 1.75vw; height: 1.75vw; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
 
   /* ---------- Carrusel circular ---------- */
   .stage {
@@ -280,7 +280,7 @@
     .roles { font-size: 4.3vw; }
     .fields { font-size: 3.4vw; margin-top: 1.2vw !important; }
     .social { gap: 3.4vw; margin-top: 3vw; }
-    .social svg { height: 4.6vw; }
+    .social .ico { width: 5.6vw; height: 5.6vw; }
     .card { border-radius: 3.5vw; }
     .card .tag { font-size: 2.6vw; }
     .card .big { font-size: 5vw; }
@@ -326,12 +326,8 @@
       <p class="roles">Diseño gráfico, dirección<br>de arte, edición de video<br>y motion graphics</p>
       <p class="fields">en cine, audiovisual y publicidad</p>
       <nav class="social" aria-label="Contacto">
-        <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-        </a>
-        <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail">
-          <svg viewBox="0 4 24 16"><path d="M2.5 4h19A2.5 2.5 0 0 1 24 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 0 17.5v-11A2.5 2.5 0 0 1 2.5 4zm.4 2.2 9.1 6.6 9.1-6.6H2.9zM22 8.1l-9.4 6.8a1 1 0 0 1-1.2 0L2 8.1v9.4c0 .28.22.5.5.5h19a.5.5 0 0 0 .5-.5V8.1z"/></svg>
-        </a>
+        <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico" style="--i:url(../media/iconos/linkedin.png)"></span></a>
+        <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail"><span class="ico" style="--i:url(../media/iconos/mail.png)"></span></a>
       </nav>
     </div>
   </header>
@@ -358,12 +354,8 @@
     <header class="about-head">
       <h1><img src="../media/hola-soy-camila.webp" alt="hola! soy camila" width="572" height="230"></h1>
       <nav class="social" aria-label="Contacto">
-        <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-        </a>
-        <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail">
-          <svg viewBox="0 4 24 16"><path d="M2.5 4h19A2.5 2.5 0 0 1 24 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 0 17.5v-11A2.5 2.5 0 0 1 2.5 4zm.4 2.2 9.1 6.6 9.1-6.6H2.9zM22 8.1l-9.4 6.8a1 1 0 0 1-1.2 0L2 8.1v9.4c0 .28.22.5.5.5h19a.5.5 0 0 0 .5-.5V8.1z"/></svg>
-        </a>
+        <a href="https://www.linkedin.com/in/camila-guajardo" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico" style="--i:url(../media/iconos/linkedin.png)"></span></a>
+        <a href="mailto:camiguajardo08@gmail.com" aria-label="Mail"><span class="ico" style="--i:url(../media/iconos/mail.png)"></span></a>
       </nav>
     </header>
     <div class="about-body" id="aboutBody">
