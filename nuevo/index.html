@@ -229,6 +229,7 @@
   .cat-row:first-of-type { margin-top: 5vw; }
   .cat-pieces { display: flex; gap: 1.1vw; align-items: flex-start; margin: 0 auto; }
   .piece { flex: var(--r) 1 0; min-width: 0; margin: 0; }
+  .piece:only-child { flex-grow: 1; }   /* una pieza sola ocupa todo el ancho de su fila */
   .piece .media {
     position: relative; aspect-ratio: var(--r); border-radius: .7vw; overflow: hidden;
     background: #111; cursor: zoom-in; transition: transform .35s cubic-bezier(.2,.8,.2,1);
@@ -262,9 +263,9 @@
   .sl-prev:hover { transform: translateX(-2px); } .sl-next:hover { transform: translateX(2px); }
   .piece.contain .sl-arrow::before { border-color: #333; filter: none; }
   .cat-intro strong { color: #fff; font-weight: 700; }
-  /* Tema claro (prueba en El director) */
+  /* Tema claro (por defecto): fondo crudo, texto negro, títulos, negritas y textos de piezas en naranjo */
   .cat-view.claro { background: var(--bg); color: #111; }
-  .cat-view.claro .cat-title { color: #111; }
+  .cat-view.claro .cat-title { color: var(--orange); }
   .cat-view.claro .cat-logo img { filter: brightness(0); }
   .cat-view.claro .cat-intro { color: #111; }
   .cat-view.claro .cat-intro strong { color: var(--orange); }
@@ -686,7 +687,6 @@ const CONTENIDO = {
   'el-director': {
     portada: '../media/portadas/el-director.webp',
     titulo: 'El Director',
-    tema: 'claro',   // prueba: fondo claro, logo y texto en negro, negritas y textos de piezas en naranjo
     logo: '../media/categorias/el-director/logo-el-director.webp',   // en las películas va el logo en vez del título
     intro: [
       'Grafismos para postproducción y diseño de material promocional para la película El Director, largometraje dirigido por Dani de la Orden y producido por Sábado Time en conjunto con Beta Fiction Spain, estrenada en noviembre 2026.',
@@ -701,8 +701,10 @@ const CONTENIDO = {
       { etiqueta: 'Grafismo', piezas: [
         { tipo: 'video', r: 1.777, texto: 'Grafismo de pantalla de móvil para montaje en postproducción', src: 'el-director/grafismo-pantalla' },
       ]},
-      { etiqueta: 'Promoción', piezas: [
+      { etiqueta: 'Post', piezas: [
         { tipo: 'slides', r: 0.75, texto: 'Post para redes', carpeta: 'el-director', imgs: ['post-festival-sevilla'] },
+      ]},
+      { etiqueta: 'Newsletter', piezas: [
         { tipo: 'slides', r: 0.56, texto: 'Newsletter promocional', carpeta: 'el-director', imgs: ['newsletter'] },
       ]},
     ],
@@ -842,7 +844,7 @@ const CONTENIDO = {
   function makeExpander(src, r) {
     const ex = document.createElement('div'); ex.className = 'expander';
     ex.innerHTML = `<img src="${src}" alt="">`;
-    if (current && CONTENIDO[current].tema === 'claro') ex.style.setProperty('--shade-c', 'var(--bg)');
+    if (current && CONTENIDO[current].tema !== 'oscuro') ex.style.setProperty('--shade-c', 'var(--bg)');
     Object.assign(ex.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(document.querySelector('.card')).borderRadius });
     document.body.appendChild(ex); return ex;
   }
@@ -860,7 +862,7 @@ const CONTENIDO = {
   window.openCategory = (id, fromEl, instant) => {
     if (!CONTENIDO[id] || window.catOpen) return;
     window.catOpen = true; current = id;
-    view.classList.toggle('claro', CONTENIDO[id].tema === 'claro');
+    view.classList.toggle('claro', CONTENIDO[id].tema !== 'oscuro');   // tema claro por defecto (tema: 'oscuro' para volver a negro)
     render(id); view.scrollTop = 0; view.setAttribute('aria-hidden', 'false');
     if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     if (instant || !fromEl) { view.classList.add('open'); return; }
