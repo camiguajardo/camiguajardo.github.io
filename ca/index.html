@@ -889,10 +889,12 @@ const hit = document.getElementById('dollHit');
 let hideTimer;
 const show = () => { clearTimeout(hideTimer); doll.classList.add('show'); };
 const hide = () => { hideTimer = setTimeout(() => doll.classList.remove('show'), 250); };
-hit.addEventListener('pointerenter', show);
-hit.addEventListener('pointerleave', hide);
-doll.querySelector('.bubble').addEventListener('pointerenter', show);
-doll.querySelector('.bubble').addEventListener('pointerleave', hide);
+// solo con ratón: en el móvil, mostrar el globo al tocar hacía que el primer toque no abriera "Quién soy"
+const conRaton = f => e => { if (e.pointerType === 'mouse') f(); };
+hit.addEventListener('pointerenter', conRaton(show));
+hit.addEventListener('pointerleave', conRaton(hide));
+doll.querySelector('.bubble').addEventListener('pointerenter', conRaton(show));
+doll.querySelector('.bubble').addEventListener('pointerleave', conRaton(hide));
 /* ===== Abrir / cerrar "Quién soy" ===== */
 const page = document.querySelector('.page');
 const body = document.getElementById('aboutBody');
